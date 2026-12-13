@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SAM GAMING STUDIO - Admin</title>
+<style>
+:root{--bg:#0d1330;--card:#161e42;--line:#2a3566;--cy:#19d3ff;--pu:#8a5cff;--txt:#e9efff;--mut:#8f9bc4;--red:#ff5d7a;--ok:#34d399}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--txt);font-family:system-ui,Segoe UI,Roboto,Arial,sans-serif;font-size:13px;min-height:100vh;padding-bottom:40px}
+button,input,select,textarea{font-family:inherit}button{cursor:pointer}
+.top{display:flex;align-items:center;gap:10px;padding:12px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg);z-index:5}
+.logo{width:42px;height:42px;border-radius:12px;background:linear-gradient(135deg,var(--cy),var(--pu));display:grid;place-items:center;font-weight:900;color:#fff}
+.top b{font-size:14px}.top small{display:block;color:var(--mut);font-size:10px}
+.wrap{max-width:760px;margin:0 auto;padding:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:12px}
+.card h2{font-size:15px;margin-bottom:10px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.stat{background:#0b1130;border:1px solid var(--line);border-radius:14px;padding:12px;text-align:center}
+.stat b{display:block;font-size:22px;color:var(--cy)}.stat span{color:var(--mut);font-size:11px}
+label{display:block;color:var(--mut);font-size:11px;margin:10px 0 4px;font-weight:700}
+input,select,textarea{width:100%;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:#0b1130;color:var(--txt);outline:none}
+.btn{background:linear-gradient(90deg,var(--cy),var(--pu));color:#fff;border:0;padding:10px 14px;border-radius:12px;font-weight:800;font-size:12px}
+.btn.ghost{background:var(--card);border:1px solid var(--line);color:var(--txt)}
+.btn.bad{background:#3b1a2a;border:1px solid var(--red);color:#ffd0da}
+.btn.ok{background:#0f3b2c;border:1px solid var(--ok);color:#c8f7e3}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.tabs button{background:var(--card);border:1px solid var(--line);color:var(--txt);padding:9px 12px;border-radius:12px;font-weight:700;font-size:12px}
+.tabs button.on{background:linear-gradient(90deg,var(--cy),var(--pu));border:0;color:#fff}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.row:last-child{border-bottom:0}
+.row small{color:var(--mut);display:block;font-size:11px}
+.badge{font-size:10.5px;font-weight:800;padding:4px 9px;border-radius:99px}
+.b-on{background:#0f3b2c;color:#c8f7e3}.b-off{background:#3b1a2a;color:#ffd0da}
+.muted{color:var(--mut);font-size:12px;padding:8px 0}
+.gate{max-width:380px;margin:60px auto;padding:0 12px}
+.msg{color:var(--red);font-size:12px;min-height:16px;margin-top:8px}
+.shots{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}.shots img{width:110px;border-radius:10px;border:1px solid var(--line)}
+.toast{display:none;position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--card);border:1px solid var(--cy);padding:10px 14px;border-radius:12px;z-index:99;max-width:90%;text-align:center;font-weight:700}
+</style>
+</head>
+<body>
+
+<div id="gate" class="gate card">
+  <h2>SAM ADMIN — INGIA</h2>
+  <label>Email ya admin</label><input id="aEmail" type="email">
+  <label>Nenosiri</label><input id="aPass" type="password">
+  <button id="aLogin" class="btn" style="margin-top:12px;width:100%" type="button">INGIA</button>
+  <div id="aMsg" class="msg"></div>
+</div>
+
+<div id="panel" class="hidden">
+  <header class="top">
+    <div class="logo">SG</div>
+    <div><b>SAM GAMING STUDIO</b><small>ADMIN DASHBOARD</small></div>
+    <button id="logout" class="btn ghost" style="margin-left:auto" type="button">TOKA</button>
+  </header>
+  <main class="wrap">
+    <div class="stats" style="margin-bottom:12px">
+      <div class="stat"><b id="sTotal">0</b><span>Waliojisajili</span></div>
+      <div class="stat"><b id="sMem">0</b><span>Wanachama hai</span></div>
+    </div>
+
+    <div class="tabs">
+      <button data-t="members" class="on" type="button">WANACHAMA</button>
+      <button data-t="grant" type="button">TOA BURE</button>
+      <button data-t="pays" type="button">MALIPO</button>
+      <button data-t="mods" type="button">MODS/MAPS</button>
+    </div>
+
+    <section id="t-members" class="card">
+      <h2>Waliojisajili</h2>
+      <div id="memList"></div>
+    </section>
+
+    <section id="t-grant" class="card hidden">
+      <h2>Toa uanachama wa bure</h2>
+      <label>Email ya mtumiaji</label><input id="gEmail" type="email" placeholder="mfano@gmail.com">
+      <label>Muda</label>
+      <select id="gDays"><option value="1">Masaa 24</option><option value="7">Wiki 1</option><option value="14">Wiki 2</option><option value="30">Mwezi 1</option></select>
+      <button id="gGo" class="btn" style="margin-top:12px" type="button">MPE UANACHAMA</button>
+      <div id="gMsg" class="msg"></div>
+    </section>
+
+    <section id="t-pays" class="card hidden">
+      <h2>Maombi ya malipo ya uanachama</h2>
+      <div id="payList"></div>
+    </section>
+
+    <section id="t-mods" class="card hidden">
+      <h2>Weka Mod / Map</h2>
+      <label>Jina</label><input id="mTitle">
+      <label>Aina</label>
+      <select id="mType"><option value="Mod">Mod</option><option value="Map">Map</option></select>
+      <label>Maelezo</label><textarea id="mDesc" rows="3"></textarea>
+      <label>Link ya download (https://...)</label><input id="mUrl" type="url">
+      <label>Picha</label><input id="mImg" type="file" accept="image/*">
+      <button id="mSave" class="btn" style="margin-top:12px" type="button">WEKA</button>
+      <div id="mMsg" class="msg"></div>
+    </section>
+  </main>
+</div>
+
+<div id="toast" class="toast"></div>
+<script type="module" src="admin.js?v=1"></script>
+</body>
+</html>
