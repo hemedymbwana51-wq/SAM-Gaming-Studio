@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0d1330">
+<title>SAM GAMING STUDIO</title>
+<style>
+:root{--bg:#0d1330;--card:#161e42;--line:#2a3566;--cy:#19d3ff;--pu:#8a5cff;--txt:#e9efff;--mut:#8f9bc4;--red:#ff5d7a}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--txt);font-family:system-ui,Segoe UI,Roboto,Arial,sans-serif;font-size:13px;padding-bottom:86px;min-height:100vh}
+button,input,select,textarea{font-family:inherit}
+button{cursor:pointer}
+.hidden{display:none!important}
+.view{display:none}.view.active{display:block}
+.top{display:flex;align-items:center;gap:10px;padding:12px;background:var(--bg);position:sticky;top:0;z-index:20;border-bottom:1px solid var(--line)}
+.logo{width:44px;height:44px;border-radius:12px;background:linear-gradient(135deg,var(--cy),var(--pu));display:grid;place-items:center;font-weight:900;color:#fff}
+.brand b{display:block;font-size:14px;letter-spacing:.04em}.brand small{color:var(--mut);font-size:10px}
+.ibtn{margin-left:auto;width:38px;height:38px;border-radius:12px;background:var(--card);border:1px solid var(--line);color:var(--txt)}
+.wrap{padding:12px;max-width:760px;margin:0 auto}
+.search{width:100%;padding:12px 14px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--txt);outline:none;margin-bottom:12px}
+.hero{border-radius:18px;padding:20px;background:linear-gradient(120deg,#1d2a66,#4a2a8a);border:1px solid var(--line);margin-bottom:12px}
+.hero small{color:var(--cy);font-weight:700}.hero h1{font-size:20px;margin:6px 0}
+.btn{background:linear-gradient(90deg,var(--cy),var(--pu));color:#fff;border:0;padding:10px 14px;border-radius:12px;font-weight:800;font-size:12px;width:100%}
+.btn.lock{background:var(--card);border:1px solid var(--line);color:var(--txt)}
+.chips{display:flex;gap:8px;overflow:auto;margin:10px 0}
+.chip{background:var(--card);border:1px solid var(--line);color:var(--txt);padding:8px 14px;border-radius:99px;font-weight:700;white-space:nowrap}
+.chip.on{background:var(--cy);color:#06112a;border-color:var(--cy)}
+.mcard{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;margin-bottom:12px}
+.mimg{position:relative;aspect-ratio:16/9;background:#0b1130}
+.mimg img{width:100%;height:100%;object-fit:cover}
+.mimg .tag{position:absolute;left:10px;top:10px;background:var(--pu);color:#fff;font-size:10px;font-weight:800;padding:4px 10px;border-radius:99px}
+.minfo{padding:12px}.minfo h3{font-size:15px;margin-bottom:4px}.minfo p{color:var(--mut);font-size:12px;margin-bottom:10px;line-height:1.5}
+.box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:12px}
+.box h2{font-size:16px;margin-bottom:8px}
+label{display:block;color:var(--mut);font-size:11px;margin:10px 0 4px;font-weight:700}
+input,select{width:100%;padding:11px 12px;border-radius:12px;border:1px solid var(--line);background:#0b1130;color:var(--txt);outline:none;font-size:13px}
+.row{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid var(--line);font-size:12px}
+.row:last-child{border-bottom:0}
+.muted{color:var(--mut);font-size:12px;padding:8px 0;text-align:center}
+.paybox{background:#0b1130;border:1px dashed var(--cy);border-radius:12px;padding:12px;margin:10px 0;font-size:12px;line-height:1.7}
+.paybox b{color:var(--cy)}
+.bnav{position:fixed;left:10px;right:10px;bottom:10px;background:var(--card);border:1px solid var(--line);border-radius:22px;display:grid;grid-template-columns:repeat(4,1fr);padding:6px;z-index:30;max-width:560px;margin:0 auto}
+.bnav button{background:none;border:0;color:var(--mut);padding:8px 2px;border-radius:16px;font-size:10.5px;font-weight:700;display:flex;flex-direction:column;align-items:center;gap:2px}
+.bnav button i{font-style:normal;font-size:16px}
+.bnav button.on{background:linear-gradient(90deg,var(--cy),var(--pu));color:#fff}
+.wall{position:fixed;inset:0;z-index:90;background:var(--bg);display:none;align-items:center;justify-content:center;padding:16px}
+body.locked .wall{display:flex}
+body.locked .top,body.locked .wrap,body.locked .bnav{display:none!important}
+.wcard{width:100%;max-width:380px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px}
+.wcard h1{font-size:18px;text-align:center;margin-bottom:6px}
+.wcard p{color:var(--mut);text-align:center;font-size:12px;margin-bottom:10px}
+.tabs2{display:flex;gap:8px;margin:8px 0}.tabs2 button{flex:1;padding:10px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--mut);font-weight:800}
+.tabs2 button.on{background:var(--cy);color:#06112a;border-color:var(--cy)}
+.wmsg{color:var(--red);font-size:12px;min-height:16px;margin-top:8px;text-align:center}
+.toast{display:none;position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--card);border:1px solid var(--cy);padding:10px 14px;border-radius:12px;z-index:99;max-width:90%;text-align:center;font-weight:700}
+</style>
+</head>
+<body class="locked">
+
+<div class="wall">
+  <div class="wcard">
+    <h1>SAM GAMING STUDIO</h1>
+    <p>Jisajili au ingia kwanza ili uendelee.</p>
+    <div class="tabs2">
+      <button id="wTabReg" class="on" type="button">JISAJILI</button>
+      <button id="wTabLogin" type="button">INGIA</button>
+    </div>
+    <div id="wNameRow"><label>Jina</label><input id="wName" placeholder="Jina lako"></div>
+    <label>Email</label><input id="wEmail" type="email" placeholder="mfano@gmail.com">
+    <label>Nenosiri (herufi 6+)</label><input id="wPass" type="password" placeholder="••••••">
+    <button id="wGo" class="btn" style="margin-top:12px" type="button">JISAJILI NA UENDELEE</button>
+    <div id="wMsg" class="wmsg"></div>
+  </div>
+</div>
+
+<header class="top">
+  <div class="logo">SG</div>
+  <div class="brand"><b>SAM GAMING STUDIO</b><small>BUS SIM • MODS • MAPS • ETS2</small></div>
+  <button class="ibtn" id="logoutBtn" type="button" aria-label="Toka">⎋</button>
+</header>
+
+<main class="wrap">
+
+  <section id="v-home" class="view active">
+    <div class="hero">
+      <small>JAMII YA WACHEZAJI WA BUS SIM</small>
+      <h1>MODS &amp; MAPS ZA BUS SIM</h1>
+      <div id="memStatus" style="color:var(--mut);font-size:12px;margin-bottom:10px"></div>
+      <button class="btn" data-tab="join" type="button" style="width:auto;padding:10px 18px">JIUNGE SASA</button>
+    </div>
+    <input id="search" class="search" placeholder="Tafuta mods, maps...">
+    <div class="chips">
+      <button class="chip on" data-filter="all" type="button">Zote</button>
+      <button class="chip" data-filter="Mod" type="button">Mods</button>
+      <button class="chip" data-filter="Map" type="button">Maps</button>
+    </div>
+    <div id="modList"></div>
+  </section>
+
+  <section id="v-join" class="view">
+    <div class="box">
+      <h2>Jiunge (Uanachama)</h2>
+      <div id="memStatus2" style="color:var(--mut);font-size:12px">Ada: <b id="jPrice" style="color:var(--cy)"></b></div>
+    </div>
+    <div class="box">
+      <h2>Jinsi ya kulipa</h2>
+      <div class="paybox">
+        <b>Jinsi ya kulipia:</b>
+        <ol style="margin:8px 0 0 18px">
+          <li>Chagua idadi ya wiki hapa chini, kisha tuma kiasi kinachoonyeshwa kwenda <b id="jNet">Tigo Pesa</b>.</li>
+          <li>Namba ya kutuma: <b id="jNum"></b></li>
+          <li>Jina la mpokeaji: <b id="jNm"></b></li>
+          <li>Baada ya kutuma, utapokea SMS yenye <b>namba ya muamala</b> na <b>jina lako</b>.</li>
+          <li>Jaza fomu: jina lako kama kwenye SMS, namba yako ya simu, namba ya muamala, na pakia picha ya SMS.</li>
+          <li>Picha lazima ionyeshe <b>jina</b>, <b>namba ya muamala</b> na <b>kiasi</b>. Picha isiyoonyesha haitakubaliwa.</li>
+          <li>Bonyeza <b>NIMELIPA ✓</b>, kisha subiri admin athibitishe. Utaona hali yako kwenye "Maombi yangu".</li>
+        </ol>
+      </div>
+      <label>Wiki ngapi?</label>
+      <select id="jWeeks"><option value="1">Wiki 1</option><option value="2">Wiki 2</option><option value="4">Wiki 4</option></select>
+      <label>Jina lako kama kwenye muamala</label><input id="jName" placeholder="Mfano: Abdul Salai">
+      <label>Namba yako ya simu</label><input id="jPhone" placeholder="07XXXXXXXX" inputmode="tel">
+      <label>Namba ya muamala</label><input id="jTxn" placeholder="Transaction ID">
+      <label>Picha ya muamala</label><input id="jImg" type="file" accept="image/*">
+      <button id="jSend" class="btn" style="margin-top:12px" type="button">NIMELIPA ✓</button>
+    </div>
+    <div class="box"><h2>Maombi yangu</h2><div id="myPays"></div></div>
+  </section>
+
+  <section id="v-more" class="view">
+    <div class="box"><h2>Akaunti yangu</h2><div id="accBox" class="muted">Ingia ili uone akaunti yako.</div></div>
+  </section>
+</main>
+
+<nav class="bnav">
+  <button class="on" data-tab="home" type="button"><i>🏠</i>Nyumbani</button>
+  <button data-tab="join" type="button"><i>⭐</i>Jiunge</button>
+  <button data-tab="more" type="button"><i>👤</i>Akaunti</button>
+  <button id="adminLinkBtn" type="button" onclick="location.href='admin.html'"><i>🛠️</i>Admin</button>
+</nav>
+
+<div id="toast" class="toast"></div>
+
+<script type="module" src="app.js?v=1"></script>
+</body>
+</html>
