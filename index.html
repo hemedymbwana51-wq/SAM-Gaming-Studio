@@ -1,0 +1,860 @@
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0d1330">
+<title>SAM GAMING STUDIO</title>
+<meta name="description" content="SAM GAMING STUDIO: magemu ya PPSSPP, Android na PC, pamoja na movie. Jisajili na upakue sasa.">
+<meta property="og:title" content="SAM GAMING STUDIO">
+<meta property="og:description" content="Magemu ya PPSSPP, Android na PC, pamoja na movie. Jisajili na upakue sasa.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" sizes="128x128" href="data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 128 128%22><rect width=%22128%22 height=%22128%22 rx=%2228%22 fill=%22%238a5cff%22/><text x=%2264%22 y=%2276%22 font-size=%2248%22 text-anchor=%22middle%22 fill=%22white%22 font-family=%22Arial%22 font-weight=%22900%22>SG</text></svg>">
+<link rel="apple-touch-icon" href="data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 128 128%22><rect width=%22128%22 height=%22128%22 rx=%2228%22 fill=%22%238a5cff%22/><text x=%2264%22 y=%2276%22 font-size=%2248%22 text-anchor=%22middle%22 fill=%22white%22 font-family=%22Arial%22 font-weight=%22900%22>SG</text></svg>">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="SAM">
+<style>
+:root{
+  --bg:#0d1330;
+  --bg2:#161e42;
+  --card:#1b2550;
+  --chip:#1f2a5c;
+  --line:#2a3566;
+  --text:#ffffff;
+  --mut:#9aa5b8;
+  --blue:#8be9ff;
+  --coral:#19d3ff;
+  --coral2:#8be9ff;
+  --green:#25d366;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{font-size:12px;scroll-behavior:smooth;color-scheme:dark}
+body{background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;line-height:1.4;min-height:100vh;padding-bottom:calc(84px + env(safe-area-inset-bottom,0px));-webkit-font-smoothing:antialiased}
+button,input,select,textarea{font-family:inherit}
+button{cursor:pointer}
+a{color:inherit;text-decoration:none}
+.hidden{display:none!important}
+
+/* topbar */
+.topbar{position:sticky;top:var(--ib,0px);z-index:20;background:rgba(19,28,40,.92);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding:9px 12px;padding-top:calc(9px + env(safe-area-inset-top,0px))}
+.brand{display:flex;align-items:center;gap:9px;max-width:1100px;margin:0 auto}
+img.logo{width:38px;height:38px;object-fit:cover;display:block;border-radius:11px;flex:0 0 auto}
+.brand-text{font-size:13px;font-weight:800;letter-spacing:.01em;line-height:1.2}
+.brand-text b{color:var(--coral)}
+.brand-text small{display:block;font-size:9px;color:var(--mut);font-weight:600;letter-spacing:.06em}
+
+main{max-width:1100px;margin:0 auto;padding:10px 12px}
+.view{display:none}
+.view.active{display:block}
+
+/* banner ya APK */
+.apk-banner{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:space-between;max-width:1100px;margin:10px auto 0;padding:10px 12px;border-radius:12px;background:var(--card);border:1px solid var(--line)}
+.apk-banner .apk-text{font-size:12px;font-weight:700}
+.apk-banner .apk-text small{display:block;font-size:10px;font-weight:500;color:var(--mut);margin-top:2px}
+.apk-banner a{display:inline-block;background:var(--coral);color:#ffffff;padding:8px 14px;border-radius:9px;font-weight:800;font-size:11px}
+
+/* search */
+.searchbar{position:relative;margin:4px 0 10px}
+.searchbar svg{position:absolute;left:12px;top:50%;transform:translateY(-50%);width:15px;height:15px;color:var(--mut)}
+#search{width:100%;padding:10px 12px 10px 36px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--text);font-size:12px;outline:none}
+#search:focus{border-color:var(--coral)}
+#search::placeholder{color:var(--mut)}
+
+/* carousel */
+#carousel{position:relative;aspect-ratio:16/9;border-radius:14px;overflow:hidden;margin-bottom:10px;border:1px solid var(--line);background:var(--card)}
+#carousel .slide{position:absolute;inset:0;opacity:0;transition:opacity .6s}
+#carousel .slide.on{opacity:1}
+#carousel .slide img{width:100%;height:100%;object-fit:cover;display:block}
+#carousel .slide::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(15,24,34,.95) 0%,rgba(15,24,34,.1) 60%,transparent 100%)}
+.slide-info{position:absolute;left:12px;right:12px;bottom:30px;z-index:2}
+.trend{display:inline-block;background:var(--coral);color:#ffffff;font-size:9px;font-weight:800;padding:3px 8px;border-radius:99px;margin-bottom:5px}
+.slide-info h3{font-size:14px;font-weight:800;margin-bottom:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.slide-btn{background:var(--coral);color:#ffffff;border:0;padding:7px 12px;border-radius:9px;font-weight:800;font-size:11px}
+#carousel .arrow{position:absolute;top:50%;transform:translateY(-50%);z-index:3;width:30px;height:30px;border-radius:50%;background:rgba(15,24,34,.75);border:1px solid var(--line);color:#fff;font-size:17px;line-height:1}
+#carousel .arrow.l{left:6px}
+#carousel .arrow.r{right:6px}
+#carousel .dots{position:absolute;bottom:8px;left:0;right:0;display:flex;justify-content:center;gap:5px;z-index:3}
+#carousel .dot{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.35)}
+#carousel .dot.on{background:var(--coral)}
+#carousel .empty{padding:50px 0;text-align:center;color:var(--mut)}
+
+/* pills za kategoria */
+.categories{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.categories button{background:var(--chip);color:var(--text);border:1px solid var(--line);padding:6px 12px;border-radius:99px;font-size:11px;font-weight:700;white-space:nowrap;line-height:1.2}
+.categories button.on{background:var(--coral);border-color:var(--coral);color:#ffffff}
+.section-title{display:flex;align-items:center;justify-content:space-between;margin:4px 2px 8px}
+.section-title h2{font-size:13px;font-weight:800}
+.section-title h2 span{color:var(--coral)}
+.section-title span.hint{font-size:10px;color:var(--mut)}
+
+/* kadi: zinasimama wima, picha kubwa juu, maelezo chini */
+.game-grid{display:grid;grid-template-columns:1fr;gap:12px}
+.game-card{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;min-width:0}
+.cover-wrap{position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;background:var(--bg2)}
+.cover{display:block;width:100%;height:100%;object-fit:cover;object-position:center}
+.badge{position:absolute;left:10px;top:10px;background:var(--coral);color:#ffffff;font-weight:800;font-size:10px;padding:3px 9px;border-radius:99px}
+.badge.paid{background:var(--blue);color:#0d1330}
+.game-info{padding:12px 14px 14px;display:flex;flex-direction:column;flex:1;min-width:0}
+.game-info h3{font-size:14px;font-weight:800;line-height:1.3;margin-bottom:1px}
+.game-info .date{font-size:10px;color:var(--mut);font-style:italic}
+.game-info p{font-size:11.5px;color:var(--mut);margin:6px 0 8px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;line-height:1.5}
+.chips{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:10px}
+.chip{font-size:10px;background:var(--chip);border:1px solid var(--line);color:var(--blue);padding:3px 8px;border-radius:99px}
+.open-game{width:100%;background:var(--coral);color:#ffffff;border:0;padding:9px 10px;border-radius:10px;font-weight:800;font-size:11.5px;margin-bottom:8px}
+.card-actions{display:flex;justify-content:space-between;align-items:center;gap:6px;margin-top:auto;border-top:1px solid var(--line);padding-top:10px}
+.dl-pill,.view-pill,.maoni-btn,.share-game{border-radius:9px;padding:7px 10px;font-size:11px;font-weight:700;border:1px solid var(--line);background:var(--chip);color:var(--text)}
+.dl-pill{color:var(--blue)}
+.view-pill{color:var(--text)}
+.maoni-btn{flex:1;text-align:center}
+.share-game{color:var(--coral);background:none;border-color:var(--coral)}
+.empty{color:var(--mut);text-align:center;padding:24px 0;font-size:12px}
+.muted{color:var(--mut);font-size:11.5px;text-align:center;padding:6px 0}
+
+/* msaada / duka */
+.help{margin-top:14px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;text-align:center}
+.help h3{font-size:13px;font-weight:800}
+.help p{color:var(--mut);font-size:11px;margin:4px 0 10px}
+.wa{display:inline-flex;align-items:center;gap:6px;background:var(--green);color:#fff;padding:9px 14px;border-radius:10px;font-weight:800;font-size:11px}
+.wa-btn{display:inline-block;margin-top:8px;background:var(--green);color:#fff;padding:7px 10px;border-radius:9px;font-weight:800;font-size:11px}
+.store-head h2{font-size:14px;font-weight:800;margin-bottom:4px}
+.store-head h2 span{color:var(--coral)}
+.store-head p{color:var(--mut);font-size:11px;margin-bottom:10px}
+#sellBox{margin-bottom:12px}
+
+/* chat */
+.chat-head{margin-bottom:8px}
+.chat-head h2{font-size:14px;font-weight:800}
+.chat-head h2 span{color:var(--coral)}
+.chat-head p{color:var(--mut);font-size:11px}
+.ctabs{display:flex;gap:6px;margin-bottom:8px}
+.ctab{flex:1;background:var(--chip);border:1px solid var(--line);color:var(--mut);padding:8px;border-radius:10px;font-weight:800;font-size:10.5px}
+.ctab.on{background:var(--coral);border-color:var(--coral);color:#ffffff}
+.msgs{height:58vh;min-height:280px;overflow:auto;padding:10px;display:flex;flex-direction:column;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:14px}
+.chatform{display:flex;gap:6px;margin-top:10px;align-items:center}
+#chatInput{flex:1;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--text);font-size:12px;outline:none;min-width:0}
+#chatInput:focus{border-color:var(--coral)}
+#chatSend{background:var(--coral);color:#ffffff;border:0;padding:10px 14px;border-radius:12px;font-weight:800;font-size:11px}
+
+/* profile */
+.pcard{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 16px;max-width:520px;margin:0 auto;text-align:left}
+.pcard h3{display:flex;flex-direction:column;align-items:center;text-align:center;font-size:13px;font-weight:800;margin-bottom:12px}
+.pcard h3::before{content:"MD";display:grid;place-items:center;width:64px;height:64px;margin:0 auto 8px;border-radius:50%;background:var(--coral);color:#ffffff;font-weight:900;font-size:16px}
+.pcard label{display:block;font-size:10.5px;color:var(--mut);margin-top:10px;font-weight:700}
+.pcard input,.pcard textarea{width:100%;padding:10px 11px;margin:5px 0 3px;background:var(--bg2);color:var(--text);border:1px solid var(--line);border-radius:10px;font-size:12px;outline:none}
+.pcard input:focus,.pcard textarea:focus{border-color:var(--coral)}
+.pcard input:disabled{opacity:.6}
+.pcard .muted{margin:4px 0 12px}
+.pcard .primary,.pcard #pAuth,.pcard #pSave,.pcard #pDaily,.pcard #sbAuth,.pcard #spSend,.pcard #sfSend{width:100%;margin-top:10px;background:var(--coral);color:#ffffff;border:0;padding:10px;border-radius:10px;font-weight:800;font-size:11.5px}
+.pcard #pLogout{width:100%;margin-top:8px;background:transparent;color:var(--coral);border:1px solid var(--coral);padding:10px;border-radius:10px;font-weight:700;font-size:11.5px}
+.paytable{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:4px 12px;margin:10px 0}
+.payrow{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:9px 0;border-bottom:1px solid var(--line);font-size:11.5px}
+.payrow:last-child{border-bottom:0}
+.payrow span{color:var(--mut)}
+.payrow b{color:var(--coral);font-family:ui-monospace,Menlo,Consolas,monospace;text-align:right}
+.contactrow{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:10px 0;padding:10px;border:1px solid var(--line);border-radius:12px;background:var(--bg2)}
+.contactrow>span{flex:1 1 100%;color:var(--mut);font-size:10.5px}
+.pill{display:inline-flex;align-items:center;gap:5px;padding:7px 11px;border-radius:99px;border:1px solid var(--coral);color:var(--coral);font-weight:700;font-size:11px;background:none}
+.pill.wa{border-color:var(--green);color:#7ef0a6}
+
+/* bar ya chini */
+.bnav{position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:30;display:grid;grid-template-columns:repeat(5,1fr);background:var(--bg2);border:1px solid var(--line);border-radius:20px;padding:5px;box-shadow:0 8px 24px rgba(0,0,0,.45);max-width:520px;margin:0 auto}
+.bnav button{background:none;border:0;color:var(--mut);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;padding:6px 2px;border-radius:14px;font-size:14px}
+.bnav button span{font-size:8.5px;font-weight:800;letter-spacing:.03em}
+.bnav button.on{background:var(--coral);color:#ffffff}
+.bnav button.on span{color:#ffffff}
+
+/* modali */
+.modal{position:fixed;inset:0;z-index:40;background:rgba(5,9,14,.85);display:grid;place-items:center;padding:12px}
+.modal-card{position:relative;width:min(100%,440px);max-height:90vh;overflow:auto;padding:18px;border-radius:16px;background:var(--card);border:1px solid var(--line)}
+.modal-card h2{font-size:13px;font-weight:800;margin-bottom:4px;padding-right:28px}
+.modal-card p{font-size:11.5px;color:var(--mut);margin:5px 0}
+.modal-card label{display:block;margin-top:10px;color:var(--mut);font-size:10.5px;font-weight:700}
+.modal-card input,.modal-card textarea,.modal-card select{width:100%;padding:10px 11px;margin:5px 0 8px;border:1px solid var(--line);border-radius:10px;background:var(--bg2);color:var(--text);font-size:12px;outline:none}
+.modal-card input:focus{border-color:var(--coral)}
+.modal-card .primary{width:100%;margin-top:8px;background:var(--coral);color:#ffffff;border:0;padding:10px;border-radius:10px;font-weight:800;font-size:12px}
+.modal-card .secondary{background:var(--chip);color:var(--text);border:1px solid var(--line);padding:10px;border-radius:10px;font-weight:800;font-size:12px}
+.btnrow{display:grid;grid-template-columns:1fr 1.4fr;gap:8px;margin-top:6px}
+.close{position:absolute;right:10px;top:8px;background:none;border:0;color:var(--text);font-size:20px;line-height:1}
+.paybox{padding:10px;margin:10px 0;background:var(--bg2);border:1px dashed var(--coral);border-radius:10px;font-size:11.5px;line-height:1.5}
+.tabs2{display:flex;gap:6px;margin:4px 0 8px}
+.tab{flex:1;background:var(--chip);border:1px solid var(--line);color:var(--mut);padding:8px;border-radius:10px;font-weight:800;font-size:11px}
+.tab.on{background:var(--coral);color:#ffffff;border-color:var(--coral)}
+.loginmsg{margin-top:8px;font-size:11px;color:#ffb3a8;min-height:1em}
+.shots{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}
+.shots img{width:120px;max-width:100%;border-radius:8px;border:1px solid var(--line)}
+.vw-row{padding:7px 8px;border-bottom:1px solid var(--line);font-size:11.5px}
+#vwBody h3{font-size:11.5px;margin:10px 0 4px;color:var(--coral)}
+
+/* toast */
+.toast{display:none;position:fixed;z-index:60;left:50%;transform:translateX(-50%);bottom:84px;width:calc(100% - 26px);max-width:440px;padding:10px 14px;background:var(--card);color:var(--text);border:1px solid var(--coral);border-radius:12px;font-weight:700;font-size:11.5px;text-align:center}
+
+footer{text-align:center;padding:18px 12px 8px;color:var(--mut);font-size:10px}
+footer b{color:var(--text)}
+
+
+/* ---------- Mapovu ya chat (jumuiya + binafsi) ---------- */
+.bub{max-width:80%;padding:7px 10px;border-radius:12px;font-size:11.5px;line-height:1.4;word-wrap:break-word;white-space:pre-wrap;align-self:flex-start;background:var(--chip);color:var(--text);border:1px solid var(--line)}
+.bub.me{align-self:flex-end;background:var(--coral);color:#ffffff;border:0}
+.bub.adm{border:1px solid #ffd54a;background:rgba(255,213,74,.10);color:#fff7d6}
+.bub small{display:block;font-size:9.5px;letter-spacing:.04em;opacity:.85;margin-bottom:2px;font-weight:800}
+.bub.adm small{color:#ffd54a}
+.cmform{display:flex;gap:6px;margin-top:8px}
+.cmform input{flex:1;padding:10px 11px;border-radius:10px;border:1px solid var(--line);background:var(--bg2);color:var(--text);font-size:12px;outline:none;min-width:0}
+.cmform input:focus{border-color:var(--coral)}
+.cm-send{background:var(--coral);color:#ffffff;border:0;padding:10px 14px;border-radius:10px;font-weight:800;font-size:11.5px}
+.cmlist{max-height:50vh;overflow:auto;margin:10px 0;display:flex;flex-direction:column;gap:8px}
+.cm-item{background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:8px 10px}
+.cm-item strong{color:var(--text);font-size:11.5px}
+.cm-item small{color:var(--mut);font-size:9.5px;margin-left:5px}
+.cm-item p{color:var(--text);font-size:11.5px;margin-top:3px;white-space:pre-wrap;word-break:break-word}
+.cm-del{margin-top:4px;background:none;border:0;color:var(--coral);font-size:10.5px;font-weight:700;padding:0}
+#cmTitle{font-size:13px;font-weight:800}
+.ad-slot{margin:0 0 10px;min-height:0;text-align:center}
+.ad-slot:empty{display:none}
+@media(min-width:760px){
+  .game-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+  .slide-info h3{font-size:18px}
+}
+@media(min-width:1000px){
+  .game-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+/* ---------- Install bar: juu kabisa, kama kwenye video ---------- */
+#installBar{position:fixed;top:0;left:0;right:0;z-index:70;display:flex;align-items:center;gap:10px;padding:8px 12px;padding-top:calc(8px + env(safe-area-inset-top,0px));background:#161e42;border-bottom:1px solid #2a3566;box-shadow:0 6px 18px rgba(0,0,0,.45);height:58px}
+#installBar img{width:40px;height:40px;border-radius:10px;object-fit:cover;flex:0 0 auto}
+#installBar .ib-text{flex:1;min-width:0}
+#installBar .ib-title{font-size:12.5px;font-weight:800;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#installBar .ib-sub{font-size:10px;color:#9aa5b8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#installBar .ib-btn{background:#19d3ff;color:#ffffff;border:0;padding:8px 14px;border-radius:9px;font-weight:800;font-size:11.5px;flex:0 0 auto}
+#installBar .ib-close{background:none;border:0;color:#9aa5b8;font-size:18px;line-height:1;padding:4px 6px;flex:0 0 auto}
+#installBar.hidden{display:none!important}
+
+/* ---------- Ukurasa wa tangazo wa kwanza ---------- */
+#adGate{position:fixed;inset:0;z-index:95;background:#0d1330;display:none;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:20px}
+#adGate.show{display:flex}
+#adGate .ag-top{font-weight:800;font-size:15px;color:#fff;letter-spacing:.02em}
+#adGate .ag-top b{color:#19d3ff}
+#adGate .ad-box{width:100%;max-width:728px;display:flex;justify-content:center;overflow:hidden}
+#adGate button{background:#19d3ff;color:#ffffff;border:0;padding:12px 22px;border-radius:12px;font-weight:800;font-size:12px}
+#adGate button:disabled{opacity:.5;cursor:not-allowed}
+@media(max-width:760px){#adGate .ad-box{transform:scale(.55);transform-origin:center}}
+
+/* ---------- Salio la token, kitufe cha mipangilio, zawadi ya siku, mandhari ya Mwanga ---------- */
+.coin{margin-left:auto;background:linear-gradient(90deg,#ffd54a,#ff9f1c);color:#2a1700;font-weight:900;font-size:11px;padding:6px 11px;border-radius:99px;white-space:nowrap}
+.coin.hidden{display:none!important}
+.iconbtn{margin-left:8px;background:var(--chip);border:1px solid var(--line);color:var(--text);width:34px;height:34px;border-radius:10px;font-size:15px;flex:0 0 auto}
+.dgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:10px 0}
+.dday{background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:8px 4px;text-align:center;display:flex;flex-direction:column;gap:2px}
+.dday small{font-size:9px;color:var(--mut)}
+.dday b{font-size:15px}
+.dday span{font-size:11px;font-weight:800}
+.dday.done{border-color:#4caf7a}
+.dday.cur{border-color:var(--coral);box-shadow:0 0 10px rgba(25,211,255,.5)}
+.dday.lock{opacity:.55}
+body.light{--bg:#f4f7fb;--bg2:#ffffff;--card:#ffffff;--chip:#eef2f7;--line:#dde3ec;--text:#0d1330;--mut:#5b6b80;--blue:#2563a8}
+body.light .topbar{background:rgba(255,255,255,.95)}
+body.light .bnav{background:#ffffff}
+body.light #installBar{background:#ffffff}
+body.light .modal-card{background:#ffffff}
+body.light .msgs{background:#ffffff}
+body.light .bub{color:#0d1330}
+
+/* ---------- Splash ya kuanza ---------- */
+#splash{position:fixed;inset:0;z-index:99;background:#0d1330;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;transition:opacity .5s,visibility .5s}
+#splash.hide{opacity:0;visibility:hidden}
+#splash img{width:120px;height:120px;border-radius:26px;object-fit:cover;box-shadow:0 0 30px rgba(25,211,255,.35);animation:spPop .8s ease-out both}
+#splash .sp-name{font-weight:800;font-size:15px;letter-spacing:.06em;color:#fff}
+#splash .sp-name b{color:#19d3ff}
+#splash .sp-bar{width:160px;height:4px;border-radius:4px;background:#1f2a5c;overflow:hidden}
+#splash .sp-bar span{display:block;height:100%;width:0;background:linear-gradient(90deg,#19d3ff,#8be9ff);animation:spLoad 5s ease-in-out forwards}
+@keyframes spPop{from{opacity:0;transform:scale(.85)}to{opacity:1;transform:scale(1)}}
+@keyframes spLoad{to{width:100%}}
+
+/* ---------- Matangazo ya kujitokeza ---------- */
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0 0 10px}
+.tile{display:flex;align-items:center;justify-content:center;height:70px;border-radius:12px;color:#fff;font-weight:800;font-size:12px;letter-spacing:.03em;text-align:center;border:1px solid var(--line)}
+.tile.tt{background:linear-gradient(135deg,#0b0b0b,#1f3b44)}
+.tile.tn{background:linear-gradient(135deg,#19d3ff,#a8584c)}
+.tile.yt{background:linear-gradient(135deg,#e53935,#8e1b15)}
+.bdot{position:absolute;top:4px;right:4px;width:9px;height:9px;border-radius:50%;background:#19d3ff;border:2px solid var(--bg)}
+.bdot.hidden{display:none}
+.iconbtn{position:relative}
+
+/* ---------- Taarifa + kisanduku cha tangazo chini ---------- */
+.bdot{position:absolute;top:-4px;right:-4px;width:auto;height:16px;min-width:16px;padding:0 4px;border-radius:99px;border:0;font-size:10px;line-height:16px;font-weight:900;color:#ffffff;background:#19d3ff;text-align:center}
+.bdot.hidden{display:none!important}
+.nlist{display:flex;flex-direction:column;gap:8px;margin-top:8px;max-height:60vh;overflow:auto}
+.nitem{background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:9px 11px;display:flex;flex-direction:column;gap:3px}
+.nitem b{font-size:12px}
+.nitem small{font-size:10.5px;color:var(--mut)}
+.nitem .ntime{font-style:italic}
+.nitem .primary{margin-top:6px}
+#adGate{inset:auto 0 0 0;display:flex;flex-direction:column;align-items:center;gap:8px;padding:10px 12px 14px;background:var(--bg2);border-top:1px solid var(--coral);border-radius:16px 16px 0 0;box-shadow:0 -8px 24px rgba(0,0,0,.5);transform:translateY(110%);transition:transform .5s ease;z-index:95}
+#adGate.show{transform:translateY(0)}
+#adGate .ag-top{align-self:flex-start;font-size:10px;letter-spacing:.1em;color:var(--mut)}
+#adGate .ag-top b{color:var(--coral)}
+.authbtn{margin-left:auto;background:var(--coral);color:#ffffff;border:0;padding:7px 11px;border-radius:99px;font-weight:800;font-size:10.5px;white-space:nowrap}
+.authbtn.hidden{display:none!important}
+.coin{margin-left:0}
+
+/* ---------- Profile ya Mumbi ---------- */
+.pheader{display:flex;align-items:center;gap:10px;margin:4px 0 14px}
+.pheader b{display:block;font-size:14px;font-weight:800}
+.pheader small{display:block;font-size:10px;color:var(--mut)}
+.pback{width:32px;height:32px;border-radius:9px;background:var(--chip);border:1px solid var(--line);color:var(--text);font-size:14px;flex:0 0 auto}
+.phero{display:flex;align-items:center;gap:14px;margin:6px 0 14px}
+.pavatar{width:72px;height:72px;border-radius:50%;background:linear-gradient(135deg,var(--coral),#8a4a9e);color:#fff;font-weight:900;font-size:20px;display:flex;align-items:center;justify-content:center;flex:0 0 auto;box-shadow:0 0 0 3px rgba(25,211,255,.35)}
+.pinfo{min-width:0}
+.pname{font-size:15px;font-weight:800;margin-bottom:3px}
+.pmail{font-size:11px;color:var(--text);word-break:break-all}
+.pmeta{font-size:10.5px;color:var(--mut);margin-top:2px}
+.pchips{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;margin-bottom:12px;scrollbar-width:none}
+.pchips::-webkit-scrollbar{display:none}
+.pchip{flex:0 0 auto;background:var(--chip);border:1px solid var(--line);color:var(--text);padding:7px 12px;border-radius:10px;font-size:11px;font-weight:700}
+.pchip.on{background:linear-gradient(90deg,var(--coral),#8a4a9e);border-color:transparent;color:#fff}
+.pcard2{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px}
+.pcard2 h3{font-size:12.5px;font-weight:800;margin-bottom:10px}
+.pcardhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+.pcardhead h3{margin:0}
+.pedit{background:none;border:0;color:var(--coral);font-size:11px;font-weight:800}
+.pstats{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.pstat{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:12px 8px;text-align:center}
+.pstat .pn{font-size:16px;font-weight:900}
+.pstat .pl{font-size:10px;color:var(--mut);margin-top:3px}
+.pmini{margin-top:8px;background:var(--coral);color:#ffffff;border:0;padding:6px 10px;border-radius:8px;font-weight:800;font-size:10px}
+.pcard2 label{display:block;font-size:10.5px;color:var(--mut);margin:8px 0 2px;font-weight:700}
+.pcard2 input{width:100%;padding:10px 11px;background:var(--bg2);color:var(--text);border:1px solid var(--line);border-radius:10px;font-size:12px;outline:none}
+.pcard2 input:focus{border-color:var(--coral)}
+.prow{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);font-size:11.5px}
+.prow:last-of-type{border-bottom:0}
+.prow span{color:var(--mut)}
+.prow b{text-align:right;word-break:break-all}
+.plogout{width:100%;margin-top:10px;background:transparent;color:var(--coral);border:1px solid var(--coral);padding:9px;border-radius:10px;font-weight:800;font-size:11.5px}
+.pbtn{width:100%;margin-top:8px;background:var(--coral);color:#ffffff;border:0;padding:10px;border-radius:10px;font-weight:800;font-size:11.5px}
+.pmuted{font-size:11px;color:var(--mut);margin:4px 0}
+.pguest{text-align:center}
+.pguest .pavatar{margin:0 auto 10px}
+.pguest .pname{text-align:center}
+
+/* ---------- Ukuta wa kujisajili ---------- */
+#authModal.wall{z-index:96;background:var(--bg)}
+#authModal.wall .close{display:none}
+#authModal .wallmsg{display:none;font-size:12px;color:var(--text);text-align:center;margin-bottom:10px;line-height:1.5}
+#authModal.wall .wallmsg{display:block}
+
+/* ---------- Ukuta wa kujisajili (mgeni hawezi kuona kitu) ---------- */
+#wall{display:none}
+body.locked #wall{display:flex;position:fixed;inset:0;z-index:97;background:var(--bg);flex-direction:column;align-items:center;justify-content:center;padding:18px}
+body.locked main,body.locked .bnav,body.locked .topbar,body.locked #installBar,body.locked .apk-banner,body.locked footer{display:none!important}
+.wcard{width:100%;max-width:360px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+.wlogo{font-size:15px;font-weight:900;text-align:center;margin-bottom:8px}
+.wlogo b{color:var(--coral)}
+.wtext{font-size:11.5px;color:var(--mut);text-align:center;margin-bottom:12px;line-height:1.5}
+#wall label{display:block;margin-top:10px;color:var(--mut);font-size:10.5px;font-weight:700}
+#wall input{width:100%;padding:11px 12px;margin:5px 0 4px;border:1px solid var(--line);border-radius:10px;background:var(--bg2);color:var(--text);font-size:12.5px;outline:none}
+#wall input:focus{border-color:var(--coral)}
+#wall .primary{width:100%;margin-top:12px;background:var(--coral);color:#ffffff;border:0;padding:12px;border-radius:10px;font-weight:800;font-size:12px}
+#wall .loginmsg{text-align:center;font-size:11px;color:#ffb3a8;min-height:1em;margin-top:8px}
+
+/* ---------- Kadi: kitufe cha DOWNLOAD ---------- */
+.dl-btn{width:100%;background:linear-gradient(90deg,#19d3ff,#8be9ff);color:#ffffff;border:0;padding:10px 12px;border-radius:10px;font-weight:800;font-size:12px;letter-spacing:.02em;margin-bottom:10px;box-shadow:0 6px 18px rgba(25,211,255,.35)}
+.dl-count{flex:0 0 auto;background:var(--chip);border:1px solid var(--line);color:var(--blue);padding:7px 10px;border-radius:9px;font-size:11px;font-weight:700}
+.card-open{cursor:pointer}
+
+/* ---------- Mtindo wa kifahari: dhahabu, mng'ao, mapambo ---------- */
+body{background:radial-gradient(ellipse at 20% 0%,rgba(25,211,255,.10),transparent 45%),radial-gradient(ellipse at 90% 100%,rgba(138,92,255,.10),transparent 50%),#0d1330 !important}
+.topbar,.bnav{background:linear-gradient(180deg,rgba(18,14,28,.96),rgba(12,9,20,.96))!important;border-color:rgba(25,211,255,.45)!important;box-shadow:0 6px 24px rgba(25,211,255,.12)!important}
+.game-card,.pcard2,.wcard,.modal-card,.help,.banner,.dgrid .dday{border:1px solid rgba(25,211,255,.28)!important;box-shadow:0 8px 28px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.06)!important}
+.game-card:hover{box-shadow:0 14px 34px rgba(25,211,255,.22)!important;border-color:rgba(25,211,255,.6)!important}
+.section-title h2 span,.wlogo b,.brand-text b,.pchip.on{background:linear-gradient(90deg,#8be9ff,#19d3ff,#8a5cff);-webkit-background-clip:text;background-clip:text;color:transparent!important}
+.pchip.on{-webkit-text-fill-color:#ffffff}
+.dl-btn,.primary,.ib-btn,.pbtn,.slide-btn,#chatSend,.cm-send,.pmini,.tab.on,.bnav button.on,.categories button.on,.ctab.on,.pchip.on,.share-game,.dl-count,.pedit,.open-game,#wGo,.authbtn{color:#ffffff!important;-webkit-text-fill-color:#ffffff}
+.dl-btn,.primary,.pbtn,#wGo,#chatSend,.cm-send{background:linear-gradient(90deg,#8be9ff,#19d3ff,#4d6bff)!important;box-shadow:0 8px 22px rgba(25,211,255,.35),inset 0 1px 0 rgba(255,255,255,.35)!important;font-weight:900!important;letter-spacing:.03em}
+.bnav button.on{background:linear-gradient(90deg,#8be9ff,#19d3ff)!important;box-shadow:0 6px 18px rgba(25,211,255,.45)!important}
+.coin,.authbtn{background:linear-gradient(90deg,#8be9ff,#19d3ff)!important;box-shadow:0 0 14px rgba(25,211,255,.45)}
+.badge,.trend{background:linear-gradient(90deg,#8be9ff,#4d6bff)!important;color:#ffffff!important}
+.chip{border-color:rgba(25,211,255,.45)!important;color:#8be9ff!important}
+.share-game{border-color:rgba(25,211,255,.6)!important;color:#8be9ff!important;background:transparent!important}
+/* mng'ao unaopepea */
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;background-image:radial-gradient(1.5px 1.5px at 12% 18%,rgba(25,211,255,.5),transparent),radial-gradient(1px 1px at 78% 32%,rgba(25,211,255,.35),transparent),radial-gradient(1.5px 1.5px at 42% 74%,rgba(25,211,255,.4),transparent),radial-gradient(1px 1px at 91% 88%,rgba(25,211,255,.35),transparent),radial-gradient(1px 1px at 26% 52%,rgba(25,211,255,.3),transparent);animation:sparkle 6s ease-in-out infinite alternate}
+@keyframes sparkle{from{opacity:.5}to{opacity:1}}
+/* kengele inawaka */
+#bellBtn.ring{animation:ringBell 1s ease-in-out infinite;box-shadow:0 0 0 0 rgba(25,211,255,.7)}
+#bellBtn.ring #bellDot{animation:dotBlink .8s steps(2,start) infinite}
+@keyframes ringBell{0%,100%{transform:rotate(0);box-shadow:0 0 0 0 rgba(25,211,255,.7)}25%{transform:rotate(-14deg)}50%{transform:rotate(12deg);box-shadow:0 0 0 10px rgba(25,211,255,0)}75%{transform:rotate(-6deg)}}
+@keyframes dotBlink{50%{opacity:.25}}
+.ad-slot,#adGate{border-top:1px solid rgba(25,211,255,.7)!important}
+#splash{background:radial-gradient(circle at 50% 35%,#1a1408,#0d1330 70%)!important}
+#splash .sp-bar{background:rgba(25,211,255,.12)!important}
+#splash img{box-shadow:0 0 42px rgba(25,211,255,.45)!important}
+
+/* ---------- Mapendekezo, vipendwa, tathmini, walioongoza ---------- */
+.searchbar{position:relative}
+.sugbox{display:none;position:absolute;left:0;right:0;top:100%;margin-top:6px;z-index:30;background:var(--bg2);border:1px solid var(--line);border-radius:12px;overflow:hidden;box-shadow:0 14px 30px rgba(0,0,0,.5)}
+.sugbox.show{display:block}
+.sug-item{padding:10px 12px;font-size:12px;border-bottom:1px solid var(--line);cursor:pointer}
+.sug-item:last-child{border-bottom:0}
+.sug-item:hover{background:rgba(25,211,255,.08)}
+.sug-item small{float:right;color:var(--mut)}
+.fav-btn{background:var(--chip);border:1px solid var(--line);color:var(--pink);width:36px;height:34px;border-radius:9px;font-size:16px;flex:0 0 auto}
+.fav-btn.on{background:rgba(138,92,255,.15);border-color:var(--pink)}
+.ratebox{margin:12px 0 4px;padding:10px;border:1px solid var(--line);border-radius:12px;background:var(--bg2);text-align:center}
+.rb-top{font-size:14px;font-weight:800;margin-bottom:6px}
+.rb-top small{color:var(--mut);font-weight:500}
+.stars{display:flex;justify-content:center;gap:4px}
+.star{background:none;border:0;color:#4a4268;font-size:22px;line-height:1}
+.star.on{color:#ffd54a;text-shadow:0 0 10px rgba(255,213,74,.6)}
+.brow{display:grid;grid-template-columns:28px 1fr auto;gap:8px;align-items:center;padding:8px 6px;border-bottom:1px solid var(--line);font-size:12px}
+.brow b{color:var(--blue)}
+.brow em{font-style:normal;font-weight:800;color:#ffd54a}
+.brow.me{background:rgba(138,92,255,.10);border-radius:8px}
+.wa2{margin-top:8px;background:#128c7e}
+
+/* ---------- Chat ya faragha ---------- */
+.threads{display:flex;flex-direction:column;gap:6px;margin-bottom:10px;max-height:34vh;overflow:auto}
+.threads.hidden{display:none!important}
+.thread-item{position:relative;text-align:left;background:var(--card);border:1px solid var(--line);color:var(--text);padding:10px 12px;border-radius:12px;font-size:12px}
+.thread-item.on{border-color:var(--pink);box-shadow:0 0 12px rgba(138,92,255,.25)}
+.thread-item strong{display:block;font-size:12.5px}
+.thread-item small{display:block;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-right:36px}
+.unread{position:absolute;right:10px;top:10px;background:var(--pink);color:#fff;border-radius:99px;padding:2px 7px;font-size:10px;font-weight:900}
+
+/* ---------- Taarifa: picha, game, like, maoni ---------- */
+.nimg{width:100%;border-radius:10px;border:1px solid var(--line);margin-bottom:6px;display:block}
+.ngame{align-self:flex-start;margin-top:6px;background:var(--chip);border:1px solid var(--pink);color:var(--text);padding:6px 10px;border-radius:9px;font-size:11px;font-weight:700}
+.nact{display:flex;gap:8px;margin-top:8px}
+.nlike,.ncom{background:var(--chip);border:1px solid var(--line);color:var(--text);padding:6px 10px;border-radius:9px;font-size:11px;font-weight:700}
+.nlike.on{background:rgba(138,92,255,.18);border-color:var(--pink)}
+.ncomments{margin-top:8px;border-top:1px solid var(--line);padding-top:8px;display:flex;flex-direction:column;gap:6px}
+.ncomments.hidden{display:none}
+.ncitem{font-size:11.5px;background:var(--bg2);border-radius:9px;padding:6px 8px;position:relative}
+.ncitem b{color:var(--blue)}
+.ncdel{background:none;border:0;color:var(--pink);font-size:11px;margin-left:6px}
+.ncform{display:flex;gap:6px;margin-top:4px}
+.ncform input{flex:1;padding:8px 10px;border-radius:9px;border:1px solid var(--line);background:var(--bg2);color:var(--text);font-size:11.5px;outline:none;min-width:0}
+.ncsend{background:var(--pink);color:#fff;border:0;padding:8px 12px;border-radius:9px;font-weight:800;font-size:11px}
+
+/* ---------- Alama ya MPYA na nukta ya chat ---------- */
+.game-card.isnew{animation:newPulse 1.6s ease-in-out infinite;border-color:#8be9ff!important}
+@keyframes newPulse{0%,100%{box-shadow:0 0 0 0 rgba(25,211,255,.55)}50%{box-shadow:0 0 0 9px rgba(25,211,255,0)}}
+.newtag{position:absolute;right:10px;top:10px;background:linear-gradient(90deg,#19d3ff,#8a5cff);color:#fff;font-size:10px;font-weight:900;padding:4px 9px;border-radius:99px;animation:blinkTag 1s steps(2,start) infinite}
+@keyframes blinkTag{50%{opacity:.35}}
+.bnav button{position:relative}
+.bnav button.newdot::after{content:"";position:absolute;top:6px;right:22%;width:9px;height:9px;border-radius:50%;background:#8a5cff;box-shadow:0 0 8px #8a5cff;animation:blinkTag .9s steps(2,start) infinite}
+
+/* ---------- Links za download na video ya kuseti ---------- */
+.dl-list{display:flex;flex-direction:column;gap:8px;margin:10px 0}
+.vidwrap{position:relative;padding-top:56.25%;border-radius:12px;overflow:hidden;margin-top:10px;border:1px solid var(--line)}
+.vidwrap iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+
+/* ---------- Stories ---------- */
+.stories{display:flex;gap:12px;overflow-x:auto;padding:4px 2px 12px;scrollbar-width:none}
+.stories::-webkit-scrollbar{display:none}
+.story{flex:0 0 auto;background:none;border:0;color:var(--text);display:flex;flex-direction:column;align-items:center;gap:6px;width:68px}
+.story img{width:62px;height:62px;border-radius:50%;object-fit:cover;border:2px solid var(--pink);padding:2px;background:var(--bg2);box-shadow:0 0 12px rgba(138,92,255,.45)}
+.story span{font-size:10px;font-weight:700;max-width:68px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.story-full{width:100%;border-radius:12px;margin-bottom:10px;border:1px solid var(--line)}
+#storyBody h2{font-size:14px;margin-top:8px}
+#storyBody p{font-size:12px;color:var(--mut);margin:6px 0}
+
+/* ---------- Sehemu ya kulipia: picha, tokeni, jedwali ---------- */
+.gm-cover{width:calc(100% + 40px);margin:-20px -20px 14px;display:block;border-radius:18px 18px 0 0;max-height:220px;object-fit:cover}
+.tokbox{display:flex;align-items:center;gap:10px;padding:12px;margin:12px 0;border:1px solid var(--line);border-left:3px solid var(--pink);border-radius:12px;background:var(--bg2)}
+.tk-ico{font-size:22px}
+.tk-txt{flex:1;min-width:0}
+.tk-txt b{display:block;font-size:12.5px}
+.tk-txt small{color:var(--mut);font-size:10.5px}
+.tk-btn{background:transparent;border:1px solid var(--text);color:var(--text);padding:8px 12px;border-radius:10px;font-weight:800;font-size:11.5px;white-space:nowrap}
+.pmuted{font-size:11.5px;color:var(--mut);margin:6px 0 4px;line-height:1.5}
+
+/* ---------- Maelekezo ya kulipia ---------- */
+.paysteps{background:var(--bg2);border:1px solid var(--line);border-left:3px solid var(--blue);border-radius:12px;padding:12px 14px;margin:12px 0;font-size:12px;line-height:1.55}
+.paysteps b{color:var(--text)}
+.paysteps ol{margin:8px 0 6px 18px;color:var(--mut)}
+.paysteps li{margin-bottom:4px}
+.paysteps small{color:var(--pink);font-size:11px}
+
+/* ---------- SAM: muundo tofauti (kama picha) ---------- */
+.sg-tile{width:44px;height:44px;border-radius:12px;background:linear-gradient(135deg,#19d3ff,#8a5cff);display:inline-grid;place-items:center;color:#fff;font-weight:900;font-size:15px;letter-spacing:.04em;box-shadow:0 6px 18px rgba(25,211,255,.25);flex:0 0 auto}
+.sg-tile.big{width:110px;height:110px;border-radius:26px;font-size:36px}
+.topbar{background:#0d1330!important;border-bottom:1px solid #2a3566!important}
+.topbar .brand-text{font-size:14px;font-weight:800;letter-spacing:.06em;color:#e9efff}
+.topbar .brand-text small{color:#8f9bc4!important;letter-spacing:.08em}
+.topbar .iconbtn{background:#161e42!important;border:1px solid #2a3566!important;border-radius:12px!important}
+.searchbar{border-radius:16px!important;background:#161e42!important;border:1px solid #2a3566!important}
+.hero-sam{padding:16px;border-radius:18px;background:linear-gradient(120deg,#1d2a66,#4a2a8a);border:1px solid #2a3566;margin-bottom:12px}
+</style>
+</head>
+<body class="locked">
+<div id="splash" aria-hidden="true">
+  <div class="sg-tile big">SG</div>
+  <div class="sp-name">SAM GAMING STUDIO</div>
+  <div class="sp-bar"><span></span></div>
+</div>
+<!-- Ukuta wa kujisajili: lazima mtu ajisajili kabla ya kitu kingine chochote -->
+<div id="wall" role="dialog" aria-label="Jisajili kwanza">
+  <div class="wcard">
+    <div class="wlogo">SAM GAMING STUDIO</div>
+    <p class="wtext">Jisajili au ingia kwanza ili uendelee kwenye website. Baada ya hapo unaweza kuona magemu, ku-download, na kuchati.</p>
+    <div class="tabs2">
+      <button class="tab on" id="wTabReg" type="button">JISAJILI</button>
+      <button class="tab" id="wTabLogin" type="button">INGIA</button>
+    </div>
+    <div id="wNameRow">
+      <label>Jina</label>
+      <input id="wName" placeholder="Jina lako">
+    </div>
+    <label>Email</label>
+    <input id="wEmail" type="email" placeholder="mfano@gmail.com" autocomplete="email">
+    <label>Nenosiri (angalau herufi 6)</label>
+    <input id="wPass" type="password" placeholder="••••••" autocomplete="new-password">
+    <button class="primary" id="wGo" type="button">JISAJILI NA UENDELEE</button>
+    <div id="wMsg" class="loginmsg"></div>
+  </div>
+</div>
+
+<div id="adGate" role="dialog" aria-label="Tangazo">
+  <div class="ag-top"><b>TANGAZO</b></div>
+  <div class="ad-box" id="adHolder"></div>
+  <button id="agGo" type="button" disabled>FUNGA (5)</button>
+</div>
+<div id="installBar" class="hidden" role="region" aria-label="Install App">
+  <div class="sg-tile big">SG</div>
+  <div class="ib-text">
+    <div class="ib-title">Install SAM GAMING STUDIO App</div>
+    <div class="ib-sub" id="ibHint">Install App</div>
+  </div>
+  <button class="ib-btn" id="ibBtn" type="button">INSTALL</button>
+  <button class="ib-close" id="ibClose" type="button" aria-label="Funga">×</button>
+</div>
+
+<header class="topbar">
+  <div class="brand">
+    <div class="logo sg-tile">SG</div>
+    <div class="brand-text">SAM GAMING STUDIO<small>BUS SIM • MODS • MAPS • ETS2</small></div>
+    <span id="coinBar" class="coin hidden">🪙 0</span>
+    <button id="topAuth" class="authbtn" type="button">INGIA / JISAJILI</button>
+    <button id="bellBtn" class="iconbtn" type="button" aria-label="Taarifa">🔔<span id="bellDot" class="bdot hidden"></span></button>
+    <button id="menuBtn" class="iconbtn" type="button" aria-label="Mipangilio">☰</button>
+  </div>
+</header>
+
+<main>
+
+  <!-- HOME -->
+  <section id="view-home" class="view active">
+    <div class="searchbar">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+      <input id="search" type="search" placeholder="Tafuta games..." aria-label="Tafuta games">
+      <div id="sugBox" class="sugbox"></div>
+    </div>
+
+    <div id="storyBar" class="stories"></div>
+    <div id="carousel"><div class="empty">Inapakia...</div></div>
+    <div class="tiles">
+      <a class="tile tt" href="https://www.tiktok.com/" target="_blank" rel="noopener">TikTok</a>
+      <a class="tile tn" href="https://wa.me/255771641624" target="_blank" rel="noopener">Tournament</a>
+      <a class="tile yt" href="https://www.youtube.com/@HemedyMbwana-f7b" target="_blank" rel="noopener">YouTube</a>
+    </div>
+
+    <!-- NAFASI YA MATANGAZO: bandika hapa msimbo wa Adsterra utakaopewa -->
+    <nav class="categories" aria-label="Chagua aina ya game">
+      <button type="button" class="on" data-filter="all">Zote</button>
+      <button type="button" data-filter="PC">PC</button>
+      <button type="button" data-filter="PPSSPP">PS</button>
+      <button type="button" data-filter="Android">Android</button>
+    </nav>
+
+    <div class="section-title">
+      <h2>Magemu <span>Mapya</span></h2>
+      <span class="hint">Yaliyoongezwa hivi karibuni</span>
+    </div>
+
+    <div id="gameGrid" class="game-grid">
+      <div class="empty">Inapakia magemu...</div>
+    </div>
+
+    <div class="help">
+      <h3>Unahitaji msaada?</h3>
+      <p>Wasiliana na Admin wa SAM GAMING STUDIO.</p>
+      <a class="wa" href="https://wa.me/255771641624">💬 WHATSAPP ADMIN</a>
+      <a class="wa wa2" href="https://chat.whatsapp.com/" target="_blank" rel="noopener">👥 JIUNGE KIKUNDI CHA WHATSAPP</a>
+    </div>
+  </section>
+
+  <!-- MOVIE -->
+  <section id="view-movies" class="view">
+    <div class="section-title">
+      <h2>Movie <span>Mpya</span></h2>
+      <span class="hint">Movie zilizowekwa na Admin</span>
+    </div>
+    <div id="movieGrid" class="game-grid">
+      <div class="empty">Inapakia movie...</div>
+    </div>
+  </section>
+
+  <!-- DUKA -->
+  <section id="view-store" class="view">
+    <div class="store-head">
+      <h2>Duka <span>la SAM</span></h2>
+      <p>Bidhaa za wauzaji waliolipia ada. Bonyeza WASILIANA kuwasiliana na muuzaji.</p>
+    </div>
+    <div id="sellBox"></div>
+    <div id="productGrid" class="game-grid">
+      <div class="empty">Inapakia bidhaa...</div>
+    </div>
+  </section>
+
+  <!-- JUMUIYA (chat ya kikundi) -->
+  <section id="view-chat" class="view">
+    <div class="chat-head">
+      <h2 id="chatHead">Chat na Admin</h2>
+      <p>Zungumza na wengine. Admin anajibu hapa hapa.</p>
+    </div>
+    <div id="threadList" class="threads hidden"></div>
+    <div id="chatMsgs" class="msgs"></div>
+    <div class="chatform">
+      <input id="chatInput" placeholder="Andika ujumbe..." aria-label="Andika ujumbe">
+      <button id="chatSend" type="button">TUMA</button>
+    </div>
+  </section>
+
+  <!-- PROFILE (watumiaji waliosajiliwa tu, si admin) -->
+  <section id="view-profile" class="view">
+    <div id="profileBox"></div>
+  </section>
+
+  <footer><b>SAM GAMING STUDIO</b><br>Made in Tanzania for gamers everywhere.</footer>
+</main>
+
+<!-- Bar ya chini -->
+<nav class="bnav" aria-label="Menyu kuu">
+  <button type="button" data-view="home" class="on">🏠<span>HOME</span></button>
+  <button type="button" data-view="chat">💬<span>CHAT</span></button>
+  <button type="button" data-view="store">🛍️<span>DUKA</span></button>
+  <button type="button" data-view="movies">📺<span>MAPS</span></button>
+  <button type="button" data-view="profile">👤<span>PROFILE</span></button>
+</nav>
+
+<!-- Modal ya game -->
+<div id="gameModal" class="modal hidden">
+  <div class="modal-card">
+    <button class="close" data-close="gameModal" aria-label="Funga">×</button>
+    <div id="gameDetails"></div>
+  </div>
+</div>
+
+<!-- Modal ya kuingia / kujisajili -->
+<div id="authModal" class="modal hidden">
+  <div class="modal-card">
+    <button class="close" data-close="authModal" aria-label="Funga">×</button>
+    <p id="wallMsg" class="wallmsg">Jisajili au ingia kwanza ili uendelee kwenye SAM GAMING STUDIO.</p>
+    <div class="tabs2">
+      <button class="tab on" id="tabLogin" type="button">INGIA</button>
+      <button class="tab" id="tabReg" type="button">JISAJILI</button>
+    </div>
+    <div id="authForm"></div>
+  </div>
+</div>
+
+<!-- Modal ya maoni -->
+<div id="commentsModal" class="modal hidden">
+  <div class="modal-card">
+    <button class="close" data-close="commentsModal" aria-label="Funga">×</button>
+    <h2 id="cmTitle">Maoni</h2>
+    <div id="cmList" class="cmlist"></div>
+    <div class="cmform">
+      <input id="cmInput" placeholder="Andika maoni yako..." maxlength="500" >
+      <button id="cmSend" type="button" class="cm-send">TUMA</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal ya waliotazama na waliodownload -->
+<div id="viewersModal" class="modal hidden">
+  <div class="modal-card">
+    <button class="close" data-close="viewersModal" aria-label="Funga">×</button>
+    <h2 id="vwTitle">Watazamaji</h2>
+    <div id="vwBody"></div>
+  </div>
+</div>
+
+<!-- Zawadi ya Kila Siku -->
+<div id="dailyModal" class="modal hidden">
+  <div class="modal-card">
+    <button class="close" data-close="dailyModal" aria-label="Funga">×</button>
+    <h2>🎁 Zawadi ya Kila Siku</h2>
+    <p>Ingia kila siku bila kukosa, zawadi inaongezeka.</p>
+    <div id="dailyGrid" class="dgrid"></div>
+    <button class="primary" id="dailyClaim" type="button">✅ DAI</button>
+  </div>
+</div>
+
+<!-- Mipangilio -->
+<div id="settingsModal" class="modal hidden">
+  <div class="modal-card">
+    <button class="close" data-close="settingsModal" aria-label="Funga">×</button>
+    <h2>Mipangilio</h2>
+    <label>Mandhari</label>
+    <div class="tabs2">
+      <button class="tab" id="thDark" type="button">GIZA</button>
+      <button class="tab" id="thLight" type="button">MWANGA</button>
+    </div>
+  </div>
+</div>
+
+<!-- Taarifa (kengele) -->
+<div id="notifModal" class="modal hidden">
+  <div class="modal-card">
+    <button class="close" data-close="notifModal" aria-label="Funga">×</button>
+    <h2>🔔 Taarifa</h2>
+    <div id="notifBody" class="nlist"></div>
+  </div>
+</div>
+
+<!-- Story: picha kamili -->
+<div id="storyModal" class="modal hidden">
+  <div class="modal-card">
+    <button class="close" data-close="storyModal" aria-label="Funga">×</button>
+    <div id="storyBody"></div>
+  </div>
+</div>
+
+<div id="toast" class="toast"></div>
+
+<script type="module" src="app.js?v=59"></script>
+<script>
+// Kuonyesha kategoria iliyochaguliwa
+document.querySelectorAll(".categories button").forEach(function(b){
+  b.addEventListener("click",function(){
+    document.querySelectorAll(".categories button").forEach(function(x){x.classList.remove("on")});
+    b.classList.add("on");
+  });
+});
+</script>
+<script>
+// Service worker: ukurasa kufunguka hata bila mtandao
+if ("serviceWorker" in navigator && location.protocol === "https:") {
+  window.addEventListener("load", function(){
+    navigator.serviceWorker.register("sw.js").catch(function(e){ console.warn("SW:", e); });
+  });
+}
+</script>
+<script>
+// Install bar: inaonekana juu mara browser inaporuhusu usakinishaji
+(function(){
+  var bar=document.getElementById("installBar");
+  var btn=document.getElementById("ibBtn");
+  var hint=document.getElementById("ibHint");
+  if (hint) hint.textContent = location.host;
+  var deferred=null;
+  var standalone = window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
+  if (standalone) return;
+
+  function show(){ bar.classList.remove("hidden"); document.documentElement.style.setProperty("--ib","58px"); }
+  function hide(){ bar.classList.add("hidden"); document.documentElement.style.setProperty("--ib","0px"); }
+
+  window.addEventListener("beforeinstallprompt", function(e){
+    e.preventDefault();
+    deferred=e;
+    btn.textContent="INSTALL";
+    show();
+  });
+  window.addEventListener("appinstalled", hide);
+
+  btn.addEventListener("click", function(){
+    if (deferred) {
+      deferred.prompt();
+      deferred.userChoice.then(function(){ deferred=null; hide(); });
+    } else {
+      hint.textContent="Bonyeza ⋮ juu kulia kisha chagua Install app";
+    }
+  });
+  document.getElementById("ibClose").addEventListener("click", hide);
+
+  // Browser isipotoa prompt (Android Chrome), onyesha maelekezo
+  setTimeout(function(){
+    if (!deferred && /Android/i.test(navigator.userAgent) && !standalone) show();
+  }, 4000);
+})();
+</script>
+<script>
+// Splash, kisha kisanduku cha tangazo kinajifunua baada ya kuingia (mara moja kwa kila kikao)
+(function(){
+  var splash=document.getElementById("splash");
+  var gate=document.getElementById("adGate");
+  var btn=document.getElementById("agGo");
+
+  function showAd(){
+    var seen=false;
+    try { seen = sessionStorage.getItem("medico-ad") === "1"; } catch(e) {}
+    if (seen) return;
+    try { sessionStorage.setItem("medico-ad","1"); } catch(e) {}
+
+    gate.classList.add("show");
+    var holder = document.getElementById("adHolder");
+    if (holder && !holder.dataset.loaded) {
+      holder.dataset.loaded = "1";
+      var s1 = document.createElement("script");
+      s1.text = "atOptions = {'key':'4917ace2bebaa12d4155635de8a5f7ef','format':'iframe','height':90,'width':728,'params':{}};";
+      holder.appendChild(s1);
+      var s2 = document.createElement("script");
+      s2.setAttribute("data-cfasync","false");
+      s2.src = "https://bicea.org/22/4917ace2bebaa12d4155635de8a5f7ef";
+      holder.appendChild(s2);
+    }
+    var left=5;
+    btn.disabled=true;
+    btn.textContent="FUNGA ("+left+")";
+    var t=setInterval(function(){
+      left--;
+      if (left>0) { btn.textContent="FUNGA ("+left+")"; }
+      else { clearInterval(t); btn.disabled=false; btn.textContent="FUNGA ×"; }
+    },1000);
+    btn.addEventListener("click", function(){
+      gate.classList.remove("show");
+    });
+  }
+
+  window.medicoShowAd = showAd;
+  setTimeout(function(){
+    splash.classList.add("hide");
+  }, 5000);
+})();
+</script>
+<script>
+// Mandhari (Giza/Mwanga) na kitufe cha mipangilio
+(function(){
+  function applyTheme(t){
+    document.body.classList.toggle("light", t === "light");
+    try { localStorage.setItem("medico-theme", t); } catch(e) {}
+  }
+  var saved = "dark";
+  try { saved = localStorage.getItem("medico-theme") || "dark"; } catch(e) {}
+  applyTheme(saved);
+
+  var menu = document.getElementById("menuBtn");
+  if (menu) menu.addEventListener("click", function(){
+    document.getElementById("settingsModal").classList.remove("hidden");
+  });
+  var d = document.getElementById("thDark");
+  var l = document.getElementById("thLight");
+  if (d) d.addEventListener("click", function(){ applyTheme("dark"); });
+  if (l) l.addEventListener("click", function(){ applyTheme("light"); });
+})();
+</script>
+<script>
+(function(){
+  function show(m){ var el=document.getElementById('wMsg'); if(el){ el.textContent='⚠️ '+m; } }
+  window.addEventListener('error', function(e){ show('Kosa: ' + (e.message || (e.error && e.error.message) || 'haijulikani')); });
+  window.addEventListener('unhandledrejection', function(e){ var r=e.reason; show('Kosa ya Firebase: ' + ((r && (r.code||r.message)) || r)); });
+  setTimeout(function(){ if(!window.__samReady){ show('Msimbo wa app haujapakia. Hakikisha app.js na firebase-config.js ziko kwenye mzizi wa repository.'); } }, 6000);
+})();
+</script>
+</body>
+</html>
