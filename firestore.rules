@@ -1,0 +1,41 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isUser() {
+      return request.auth != null && request.auth.token.firebase.sign_in_provider != 'anonymous';
+    }
+
+    function isAdmin() {
+      return isUser() && request.auth.uid == 'tBsxf2kpxbbnXgE7pTU2sq1YYlv1';
+    }
+
+    function isMember() {
+      return isUser() && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.membershipUntil > request.time.toMillis();
+    }
+
+    match /users/{uid} {
+      allow read: if isAdmin() || (isUser() && request.auth.uid == uid);
+      allow create: if isUser() && request.auth.uid == uid;
+      allow update: if isAdmin() || (isUser() && request.auth.uid == uid
+                    && !request.resource.data.diff(resource.data).affectedKeys().hasAny(['membershipUntil']));
+    }
+
+    match /mods/{mid} {
+      allow read: if true;
+      allow create, update, delete: if isAdmin();
+    }
+
+    match /modLinks/{mid} {
+      allow read: if isAdmin() || isMember();
+      allow write: if isAdmin();
+    }
+
+    match /paymentRequests/{rid} {
+      allow create: if isUser() && request.resource.data.uid == request.auth.uid;
+      allow read: if isAdmin() || (isUser() && resource.data.uid == request.auth.uid);
+      allow update, delete: if isAdmin();
+    }
+  }
+}
