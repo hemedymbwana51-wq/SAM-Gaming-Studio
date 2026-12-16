@@ -1,0 +1,4867 @@
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0d1330">
+<title>SAM GAMING STUDIO</title>
+<meta name="description" content="SAM GAMING STUDIO: magemu ya PPSSPP, Android na PC, pamoja na movie. Jisajili na upakue sasa.">
+<meta property="og:title" content="SAM GAMING STUDIO">
+<meta property="og:description" content="Magemu ya PPSSPP, Android na PC, pamoja na movie. Jisajili na upakue sasa.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" sizes="128x128" href="data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 128 128%22><rect width=%22128%22 height=%22128%22 rx=%2228%22 fill=%22%238a5cff%22/><text x=%2264%22 y=%2276%22 font-size=%2248%22 text-anchor=%22middle%22 fill=%22white%22 font-family=%22Arial%22 font-weight=%22900%22>SG</text></svg>">
+<link rel="apple-touch-icon" href="data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 128 128%22><rect width=%22128%22 height=%22128%22 rx=%2228%22 fill=%22%238a5cff%22/><text x=%2264%22 y=%2276%22 font-size=%2248%22 text-anchor=%22middle%22 fill=%22white%22 font-family=%22Arial%22 font-weight=%22900%22>SG</text></svg>">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="SAM">
+<style>
+:root{
+  --bg:#0d1330;
+  --bg2:#161e42;
+  --card:#1b2550;
+  --chip:#1f2a5c;
+  --line:#2a3566;
+  --text:#ffffff;
+  --mut:#9aa5b8;
+  --blue:#8be9ff;
+  --coral:#19d3ff;
+  --coral2:#8be9ff;
+  --green:#25d366;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{font-size:12px;scroll-behavior:smooth;color-scheme:dark}
+body{background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;line-height:1.4;min-height:100vh;padding-bottom:calc(84px + env(safe-area-inset-bottom,0px));-webkit-font-smoothing:antialiased}
+button,input,select,textarea{font-family:inherit}
+button{cursor:pointer}
+a{color:inherit;text-decoration:none}
+.hidden{display:none!important}
+
+/* topbar */
+.topbar{position:sticky;top:var(--ib,0px);z-index:20;background:rgba(19,28,40,.92);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding:9px 12px;padding-top:calc(9px + env(safe-area-inset-top,0px))}
+.brand{display:flex;align-items:center;gap:9px;max-width:1100px;margin:0 auto}
+img.logo{width:38px;height:38px;object-fit:cover;display:block;border-radius:11px;flex:0 0 auto}
+.brand-text{font-size:13px;font-weight:800;letter-spacing:.01em;line-height:1.2}
+.brand-text b{color:var(--coral)}
+.brand-text small{display:block;font-size:9px;color:var(--mut);font-weight:600;letter-spacing:.06em}
+
+main{max-width:1100px;margin:0 auto;padding:10px 12px}
+.view{display:none}
+.view.active{display:block}
+
+/* banner ya APK */
+.apk-banner{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:space-between;max-width:1100px;margin:10px auto 0;padding:10px 12px;border-radius:12px;background:var(--card);border:1px solid var(--line)}
+.apk-banner .apk-text{font-size:12px;font-weight:700}
+.apk-banner .apk-text small{display:block;font-size:10px;font-weight:500;color:var(--mut);margin-top:2px}
+.apk-banner a{display:inline-block;background:var(--coral);color:#ffffff;padding:8px 14px;border-radius:9px;font-weight:800;font-size:11px}
+
+/* search */
+.searchbar{position:relative;margin:4px 0 10px}
+.searchbar svg{position:absolute;left:12px;top:50%;transform:translateY(-50%);width:15px;height:15px;color:var(--mut)}
+#search{width:100%;padding:10px 12px 10px 36px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--text);font-size:12px;outline:none}
+#search:focus{border-color:var(--coral)}
+#search::placeholder{color:var(--mut)}
+
+/* carousel */
+#carousel{position:relative;aspect-ratio:16/9;border-radius:14px;overflow:hidden;margin-bottom:10px;border:1px solid var(--line);background:var(--card)}
+#carousel .slide{position:absolute;inset:0;opacity:0;transition:opacity .6s}
+#carousel .slide.on{opacity:1}
+#carousel .slide img{width:100%;height:100%;object-fit:cover;display:block}
+#carousel .slide::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(15,24,34,.95) 0%,rgba(15,24,34,.1) 60%,transparent 100%)}
+.slide-info{position:absolute;left:12px;right:12px;bottom:30px;z-index:2}
+.trend{display:inline-block;background:var(--coral);color:#ffffff;font-size:9px;font-weight:800;padding:3px 8px;border-radius:99px;margin-bottom:5px}
+.slide-info h3{font-size:14px;font-weight:800;margin-bottom:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.slide-btn{background:var(--coral);color:#ffffff;border:0;padding:7px 12px;border-radius:9px;font-weight:800;font-size:11px}
+#carousel .arrow{position:absolute;top:50%;transform:translateY(-50%);z-index:3;width:30px;height:30px;border-radius:50%;background:rgba(15,24,34,.75);border:1px solid var(--line);color:#fff;font-size:17px;line-height:1}
+#carousel .arrow.l{left:6px}
+#carousel .arrow.r{right:6px}
+#carousel .dots{position:absolute;bottom:8px;left:0;right:0;display:flex;justify-content:center;gap:5px;z-index:3}
+#carousel .dot{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.35)}
+#carousel .dot.on{background:var(--coral)}
+#carousel .empty{padding:50px 0;text-align:center;color:var(--mut)}
+
+/* pills za kategoria */
+.categories{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.categories button{background:var(--chip);color:var(--text);border:1px solid var(--line);padding:6px 12px;border-radius:99px;font-size:11px;font-weight:700;white-space:nowrap;line-height:1.2}
+.categories button.on{background:var(--coral);border-color:var(--coral);color:#ffffff}
+.section-title{display:flex;align-items:center;justify-content:space-between;margin:4px 2px 8px}
+.section-title h2{font-size:13px;font-weight:800}
+.section-title h2 span{color:var(--coral)}
+.section-title span.hint{font-size:10px;color:var(--mut)}
+
+/* kadi: zinasimama wima, picha kubwa juu, maelezo chini */
+.game-grid{display:grid;grid-template-columns:1fr;gap:12px}
+.game-card{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;min-width:0}
+.cover-wrap{position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;background:var(--bg2)}
+.cover{display:block;width:100%;height:100%;object-fit:cover;object-position:center}
+.badge{position:absolute;left:10px;top:10px;background:var(--coral);color:#ffffff;font-weight:800;font-size:10px;padding:3px 9px;border-radius:99px}
+.badge.paid{background:var(--blue);color:#0d1330}
+.game-info{padding:12px 14px 14px;display:flex;flex-direction:column;flex:1;min-width:0}
+.game-info h3{font-size:14px;font-weight:800;line-height:1.3;margin-bottom:1px}
+.game-info .date{font-size:10px;color:var(--mut);font-style:italic}
+.game-info p{font-size:11.5px;color:var(--mut);margin:6px 0 8px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;line-height:1.5}
+.chips{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:10px}
+.chip{font-size:10px;background:var(--chip);border:1px solid var(--line);color:var(--blue);padding:3px 8px;border-radius:99px}
+.open-game{width:100%;background:var(--coral);color:#ffffff;border:0;padding:9px 10px;border-radius:10px;font-weight:800;font-size:11.5px;margin-bottom:8px}
+.card-actions{display:flex;justify-content:space-between;align-items:center;gap:6px;margin-top:auto;border-top:1px solid var(--line);padding-top:10px}
+.dl-pill,.view-pill,.maoni-btn,.share-game{border-radius:9px;padding:7px 10px;font-size:11px;font-weight:700;border:1px solid var(--line);background:var(--chip);color:var(--text)}
+.dl-pill{color:var(--blue)}
+.view-pill{color:var(--text)}
+.maoni-btn{flex:1;text-align:center}
+.share-game{color:var(--coral);background:none;border-color:var(--coral)}
+.empty{color:var(--mut);text-align:center;padding:24px 0;font-size:12px}
+.muted{color:var(--mut);font-size:11.5px;text-align:center;padding:6px 0}
+
+/* msaada / duka */
+.help{margin-top:14px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;text-align:center}
+.help h3{font-size:13px;font-weight:800}
+.help p{color:var(--mut);font-size:11px;margin:4px 0 10px}
+.wa{display:inline-flex;align-items:center;gap:6px;background:var(--green);color:#fff;padding:9px 14px;border-radius:10px;font-weight:800;font-size:11px}
+.wa-btn{display:inline-block;margin-top:8px;background:var(--green);color:#fff;padding:7px 10px;border-radius:9px;font-weight:800;font-size:11px}
+.store-head h2{font-size:14px;font-weight:800;margin-bottom:4px}
+.store-head h2 span{color:var(--coral)}
+.store-head p{color:var(--mut);font-size:11px;margin-bottom:10px}
+#sellBox{margin-bottom:12px}
+
+/* chat */
+.chat-head{margin-bottom:8px}
+.chat-head h2{font-size:14px;font-weight:800}
+.chat-head h2 span{color:var(--coral)}
+.chat-head p{color:var(--mut);font-size:11px}
+.ctabs{display:flex;gap:6px;margin-bottom:8px}
+.ctab{flex:1;background:var(--chip);border:1px solid var(--line);color:var(--mut);padding:8px;border-radius:10px;font-weight:800;font-size:10.5px}
+.ctab.on{background:var(--coral);border-color:var(--coral);color:#ffffff}
+.msgs{height:58vh;min-height:280px;overflow:auto;padding:10px;display:flex;flex-direction:column;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:14px}
+.chatform{display:flex;gap:6px;margin-top:10px;align-items:center}
+#chatInput{flex:1;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--text);font-size:12px;outline:none;min-width:0}
+#chatInput:focus{border-color:var(--coral)}
+#chatSend{background:var(--coral);color:#ffffff;border:0;padding:10px 14px;border-radius:12px;font-weight:800;font-size:11px}
+
+/* profile */
+.pcard{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 16px;max-width:520px;margin:0 auto;text-align:left}
+.pcard h3{display:flex;flex-direction:column;align-items:center;text-align:center;font-size:13px;font-weight:800;margin-bottom:12px}
+.pcard h3::before{content:"MD";display:grid;place-items:center;width:64px;height:64px;margin:0 auto 8px;border-radius:50%;background:var(--coral);color:#ffffff;font-weight:900;font-size:16px}
+.pcard label{display:block;font-size:10.5px;color:var(--mut);margin-top:10px;font-weight:700}
+.pcard input,.pcard textarea{width:100%;padding:10px 11px;margin:5px 0 3px;background:var(--bg2);color:var(--text);border:1px solid var(--line);border-radius:10px;font-size:12px;outline:none}
+.pcard input:focus,.pcard textarea:focus{border-color:var(--coral)}
+.pcard input:disabled{opacity:.6}
+.pcard .muted{margin:4px 0 12px}
+.pcard .primary,.pcard #pAuth,.pcard #pSave,.pcard #pDaily,.pcard #sbAuth,.pcard #spSend,.pcard #sfSend{width:100%;margin-top:10px;background:var(--coral);color:#ffffff;border:0;padding:10px;border-radius:10px;font-weight:800;font-size:11.5px}
+.pcard #pLogout{width:100%;margin-top:8px;background:transparent;color:var(--coral);border:1px solid var(--coral);padding:10px;border-radius:10px;font-weight:700;font-size:11.5px}
+.paytable{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:4px 12px;margin:10px 0}
+.payrow{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:9px 0;border-bottom:1px solid var(--line);font-size:11.5px}
+.payrow:last-child{border-bottom:0}
+.payrow span{color:var(--mut)}
+.payrow b{color:var(--coral);font-family:ui-monospace,Menlo,Consolas,monospace;text-align:right}
+.contactrow{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:10px 0;padding:10px;border:1px solid var(--line);border-radius:12px;background:var(--bg2)}
+.contactrow>span{flex:1 1 100%;color:var(--mut);font-size:10.5px}
+.pill{display:inline-flex;align-items:center;gap:5px;padding:7px 11px;border-radius:99px;border:1px solid var(--coral);color:var(--coral);font-weight:700;font-size:11px;background:none}
+.pill.wa{border-color:var(--green);color:#7ef0a6}
+
+/* bar ya chini */
+.bnav{position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:30;display:grid;grid-template-columns:repeat(5,1fr);background:var(--bg2);border:1px solid var(--line);border-radius:20px;padding:5px;box-shadow:0 8px 24px rgba(0,0,0,.45);max-width:520px;margin:0 auto}
+.bnav button{background:none;border:0;color:var(--mut);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;padding:6px 2px;border-radius:14px;font-size:14px}
+.bnav button span{font-size:8.5px;font-weight:800;letter-spacing:.03em}
+.bnav button.on{background:var(--coral);color:#ffffff}
+.bnav button.on span{color:#ffffff}
+
+/* modali */
+.modal{position:fixed;inset:0;z-index:40;background:rgba(5,9,14,.85);display:grid;place-items:center;padding:12px}
+.modal-card{position:relative;width:min(100%,440px);max-height:90vh;overflow:auto;padding:18px;border-radius:16px;background:var(--card);border:1px solid var(--line)}
+.modal-card h2{font-size:13px;font-weight:800;margin-bottom:4px;padding-right:28px}
+.modal-card p{font-size:11.5px;color:var(--mut);margin:5px 0}
+.modal-card label{display:block;margin-top:10px;color:var(--mut);font-size:10.5px;font-weight:700}
+.modal-card input,.modal-card textarea,.modal-card select{width:100%;padding:10px 11px;margin:5px 0 8px;border:1px solid var(--line);border-radius:10px;background:var(--bg2);color:var(--text);font-size:12px;outline:none}
+.modal-card input:focus{border-color:var(--coral)}
+.modal-card .primary{width:100%;margin-top:8px;background:var(--coral);color:#ffffff;border:0;padding:10px;border-radius:10px;font-weight:800;font-size:12px}
+.modal-card .secondary{background:var(--chip);color:var(--text);border:1px solid var(--line);padding:10px;border-radius:10px;font-weight:800;font-size:12px}
+.btnrow{display:grid;grid-template-columns:1fr 1.4fr;gap:8px;margin-top:6px}
+.close{position:absolute;right:10px;top:8px;background:none;border:0;color:var(--text);font-size:20px;line-height:1}
+.paybox{padding:10px;margin:10px 0;background:var(--bg2);border:1px dashed var(--coral);border-radius:10px;font-size:11.5px;line-height:1.5}
+.tabs2{display:flex;gap:6px;margin:4px 0 8px}
+.tab{flex:1;background:var(--chip);border:1px solid var(--line);color:var(--mut);padding:8px;border-radius:10px;font-weight:800;font-size:11px}
+.tab.on{background:var(--coral);color:#ffffff;border-color:var(--coral)}
+.loginmsg{margin-top:8px;font-size:11px;color:#ffb3a8;min-height:1em}
+.shots{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}
+.shots img{width:120px;max-width:100%;border-radius:8px;border:1px solid var(--line)}
+.vw-row{padding:7px 8px;border-bottom:1px solid var(--line);font-size:11.5px}
+#vwBody h3{font-size:11.5px;margin:10px 0 4px;color:var(--coral)}
+
+/* toast */
+.toast{display:none;position:fixed;z-index:60;left:50%;transform:translateX(-50%);bottom:84px;width:calc(100% - 26px);max-width:440px;padding:10px 14px;background:var(--card);color:var(--text);border:1px solid var(--coral);border-radius:12px;font-weight:700;font-size:11.5px;text-align:center}
+
+footer{text-align:center;padding:18px 12px 8px;color:var(--mut);font-size:10px}
+footer b{color:var(--text)}
+
+
+/* ---------- Mapovu ya chat (jumuiya + binafsi) ---------- */
+.bub{max-width:80%;padding:7px 10px;border-radius:12px;font-size:11.5px;line-height:1.4;word-wrap:break-word;white-space:pre-wrap;align-self:flex-start;background:var(--chip);color:var(--text);border:1px solid var(--line)}
+.bub.me{align-self:flex-end;background:var(--coral);color:#ffffff;border:0}
+.bub.adm{border:1px solid #ffd54a;background:rgba(255,213,74,.10);color:#fff7d6}
+.bub small{display:block;font-size:9.5px;letter-spacing:.04em;opacity:.85;margin-bottom:2px;font-weight:800}
+.bub.adm small{color:#ffd54a}
+.cmform{display:flex;gap:6px;margin-top:8px}
+.cmform input{flex:1;padding:10px 11px;border-radius:10px;border:1px solid var(--line);background:var(--bg2);color:var(--text);font-size:12px;outline:none;min-width:0}
+.cmform input:focus{border-color:var(--coral)}
+.cm-send{background:var(--coral);color:#ffffff;border:0;padding:10px 14px;border-radius:10px;font-weight:800;font-size:11.5px}
+.cmlist{max-height:50vh;overflow:auto;margin:10px 0;display:flex;flex-direction:column;gap:8px}
+.cm-item{background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:8px 10px}
+.cm-item strong{color:var(--text);font-size:11.5px}
+.cm-item small{color:var(--mut);font-size:9.5px;margin-left:5px}
+.cm-item p{color:var(--text);font-size:11.5px;margin-top:3px;white-space:pre-wrap;word-break:break-word}
+.cm-del{margin-top:4px;background:none;border:0;color:var(--coral);font-size:10.5px;font-weight:700;padding:0}
+#cmTitle{font-size:13px;font-weight:800}
+.ad-slot{margin:0 0 10px;min-height:0;text-align:center}
+.ad-slot:empty{display:none}
+@media(min-width:760px){
+  .game-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+  .slide-info h3{font-size:18px}
+}
+@media(min-width:1000px){
+  .game-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+/* ---------- Install bar: juu kabisa, kama kwenye video ---------- */
+#installBar{position:fixed;top:0;left:0;right:0;z-index:70;display:flex;align-items:center;gap:10px;padding:8px 12px;padding-top:calc(8px + env(safe-area-inset-top,0px));background:#161e42;border-bottom:1px solid #2a3566;box-shadow:0 6px 18px rgba(0,0,0,.45);height:58px}
+#installBar img{width:40px;height:40px;border-radius:10px;object-fit:cover;flex:0 0 auto}
+#installBar .ib-text{flex:1;min-width:0}
+#installBar .ib-title{font-size:12.5px;font-weight:800;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#installBar .ib-sub{font-size:10px;color:#9aa5b8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#installBar .ib-btn{background:#19d3ff;color:#ffffff;border:0;padding:8px 14px;border-radius:9px;font-weight:800;font-size:11.5px;flex:0 0 auto}
+#installBar .ib-close{background:none;border:0;color:#9aa5b8;font-size:18px;line-height:1;padding:4px 6px;flex:0 0 auto}
+#installBar.hidden{display:none!important}
+
+/* ---------- Ukurasa wa tangazo wa kwanza ---------- */
+#adGate{position:fixed;inset:0;z-index:95;background:#0d1330;display:none;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:20px}
+#adGate.show{display:flex}
+#adGate .ag-top{font-weight:800;font-size:15px;color:#fff;letter-spacing:.02em}
+#adGate .ag-top b{color:#19d3ff}
+#adGate .ad-box{width:100%;max-width:728px;display:flex;justify-content:center;overflow:hidden}
+#adGate button{background:#19d3ff;color:#ffffff;border:0;padding:12px 22px;border-radius:12px;font-weight:800;font-size:12px}
+#adGate button:disabled{opacity:.5;cursor:not-allowed}
+@media(max-width:760px){#adGate .ad-box{transform:scale(.55);transform-origin:center}}
+
+/* ---------- Salio la token, kitufe cha mipangilio, zawadi ya siku, mandhari ya Mwanga ---------- */
+.coin{margin-left:auto;background:linear-gradient(90deg,#ffd54a,#ff9f1c);color:#2a1700;font-weight:900;font-size:11px;padding:6px 11px;border-radius:99px;white-space:nowrap}
+.coin.hidden{display:none!important}
+.iconbtn{margin-left:8px;background:var(--chip);border:1px solid var(--line);color:var(--text);width:34px;height:34px;border-radius:10px;font-size:15px;flex:0 0 auto}
+.dgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:10px 0}
+.dday{background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:8px 4px;text-align:center;display:flex;flex-direction:column;gap:2px}
+.dday small{font-size:9px;color:var(--mut)}
+.dday b{font-size:15px}
+.dday span{font-size:11px;font-weight:800}
+.dday.done{border-color:#4caf7a}
+.dday.cur{border-color:var(--coral);box-shadow:0 0 10px rgba(25,211,255,.5)}
+.dday.lock{opacity:.55}
+body.light{--bg:#f4f7fb;--bg2:#ffffff;--card:#ffffff;--chip:#eef2f7;--line:#dde3ec;--text:#0d1330;--mut:#5b6b80;--blue:#2563a8}
+body.light .topbar{background:rgba(255,255,255,.95)}
+body.light .bnav{background:#ffffff}
+body.light #installBar{background:#ffffff}
+body.light .modal-card{background:#ffffff}
+body.light .msgs{background:#ffffff}
+body.light .bub{color:#0d1330}
+
+/* ---------- Splash ya kuanza ---------- */
+#splash{position:fixed;inset:0;z-index:99;background:#0d1330;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;transition:opacity .5s,visibility .5s}
+#splash.hide{opacity:0;visibility:hidden}
+#splash img{width:120px;height:120px;border-radius:26px;object-fit:cover;box-shadow:0 0 30px rgba(25,211,255,.35);animation:spPop .8s ease-out both}
+#splash .sp-name{font-weight:800;font-size:15px;letter-spacing:.06em;color:#fff}
+#splash .sp-name b{color:#19d3ff}
+#splash .sp-bar{width:160px;height:4px;border-radius:4px;background:#1f2a5c;overflow:hidden}
+#splash .sp-bar span{display:block;height:100%;width:0;background:linear-gradient(90deg,#19d3ff,#8be9ff);animation:spLoad 5s ease-in-out forwards}
+@keyframes spPop{from{opacity:0;transform:scale(.85)}to{opacity:1;transform:scale(1)}}
+@keyframes spLoad{to{width:100%}}
+
+/* ---------- Matangazo ya kujitokeza ---------- */
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0 0 10px}
+.tile{display:flex;align-items:center;justify-content:center;height:70px;border-radius:12px;color:#fff;font-weight:800;font-size:12px;letter-spacing:.03em;text-align:center;border:1px solid var(--line)}
+.tile.tt{background:linear-gradient(135deg,#0b0b0b,#1f3b44)}
+.tile.tn{background:linear-gradient(135deg,#19d3ff,#a8584c)}
+.tile.yt{background:linear-gradient(135deg,#e53935,#8e1b15)}
+.bdot{position:absolute;top:4px;right:4px;width:9px;height:9px;border-radius:50%;background:#19d3ff;border:2px solid var(--bg)}
+.bdot.hidden{display:none}
+.iconbtn{position:relative}
+
+/* ---------- Taarifa + kisanduku cha tangazo chini ---------- */
+.bdot{position:absolute;top:-4px;right:-4px;width:auto;height:16px;min-width:16px;padding:0 4px;border-radius:99px;border:0;font-size:10px;line-height:16px;font-weight:900;color:#ffffff;background:#19d3ff;text-align:center}
+.bdot.hidden{display:none!important}
+.nlist{display:flex;flex-direction:column;gap:8px;margin-top:8px;max-height:60vh;overflow:auto}
+.nitem{background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:9px 11px;display:flex;flex-direction:column;gap:3px}
+.nitem b{font-size:12px}
+.nitem small{font-size:10.5px;color:var(--mut)}
+.nitem .ntime{font-style:italic}
+.nitem .primary{margin-top:6px}
+#adGate{inset:auto 0 0 0;display:flex;flex-direction:column;align-items:center;gap:8px;padding:10px 12px 14px;background:var(--bg2);border-top:1px solid var(--coral);border-radius:16px 16px 0 0;box-shadow:0 -8px 24px rgba(0,0,0,.5);transform:translateY(110%);transition:transform .5s ease;z-index:95}
+#adGate.show{transform:translateY(0)}
+#adGate .ag-top{align-self:flex-start;font-size:10px;letter-spacing:.1em;color:var(--mut)}
+#adGate .ag-top b{color:var(--coral)}
+.authbtn{margin-left:auto;background:var(--coral);color:#ffffff;border:0;padding:7px 11px;border-radius:99px;font-weight:800;font-size:10.5px;white-space:nowrap}
+.authbtn.hidden{display:none!important}
+.coin{margin-left:0}
+
+/* ---------- Profile ya Mumbi ---------- */
+.pheader{display:flex;align-items:center;gap:10px;margin:4px 0 14px}
+.pheader b{display:block;font-size:14px;font-weight:800}
+.pheader small{display:block;font-size:10px;color:var(--mut)}
+.pback{width:32px;height:32px;border-radius:9px;background:var(--chip);border:1px solid var(--line);color:var(--text);font-size:14px;flex:0 0 auto}
+.phero{display:flex;align-items:center;gap:14px;margin:6px 0 14px}
+.pavatar{width:72px;height:72px;border-radius:50%;background:linear-gradient(135deg,var(--coral),#8a4a9e);color:#fff;font-weight:900;font-size:20px;display:flex;align-items:center;justify-content:center;flex:0 0 auto;box-shadow:0 0 0 3px rgba(25,211,255,.35)}
+.pinfo{min-width:0}
+.pname{font-size:15px;font-weight:800;margin-bottom:3px}
+.pmail{font-size:11px;color:var(--text);word-break:break-all}
+.pmeta{font-size:10.5px;color:var(--mut);margin-top:2px}
+.pchips{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;margin-bottom:12px;scrollbar-width:none}
+.pchips::-webkit-scrollbar{display:none}
+.pchip{flex:0 0 auto;background:var(--chip);border:1px solid var(--line);color:var(--text);padding:7px 12px;border-radius:10px;font-size:11px;font-weight:700}
+.pchip.on{background:linear-gradient(90deg,var(--coral),#8a4a9e);border-color:transparent;color:#fff}
+.pcard2{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px}
+.pcard2 h3{font-size:12.5px;font-weight:800;margin-bottom:10px}
+.pcardhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+.pcardhead h3{margin:0}
+.pedit{background:none;border:0;color:var(--coral);font-size:11px;font-weight:800}
+.pstats{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.pstat{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:12px 8px;text-align:center}
+.pstat .pn{font-size:16px;font-weight:900}
+.pstat .pl{font-size:10px;color:var(--mut);margin-top:3px}
+.pmini{margin-top:8px;background:var(--coral);color:#ffffff;border:0;padding:6px 10px;border-radius:8px;font-weight:800;font-size:10px}
+.pcard2 label{display:block;font-size:10.5px;color:var(--mut);margin:8px 0 2px;font-weight:700}
+.pcard2 input{width:100%;padding:10px 11px;background:var(--bg2);color:var(--text);border:1px solid var(--line);border-radius:10px;font-size:12px;outline:none}
+.pcard2 input:focus{border-color:var(--coral)}
+.prow{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);font-size:11.5px}
+.prow:last-of-type{border-bottom:0}
+.prow span{color:var(--mut)}
+.prow b{text-align:right;word-break:break-all}
+.plogout{width:100%;margin-top:10px;background:transparent;color:var(--coral);border:1px solid var(--coral);padding:9px;border-radius:10px;font-weight:800;font-size:11.5px}
+.pbtn{width:100%;margin-top:8px;background:var(--coral);color:#ffffff;border:0;padding:10px;border-radius:10px;font-weight:800;font-size:11.5px}
+.pmuted{font-size:11px;color:var(--mut);margin:4px 0}
+.pguest{text-align:center}
+.pguest .pavatar{margin:0 auto 10px}
+.pguest .pname{text-align:center}
+
+/* ---------- Ukuta wa kujisajili ---------- */
+#authModal.wall{z-index:96;background:var(--bg)}
+#authModal.wall .close{display:none}
+#authModal .wallmsg{display:none;font-size:12px;color:var(--text);text-align:center;margin-bottom:10px;line-height:1.5}
+#authModal.wall .wallmsg{display:block}
+
+/* ---------- Ukuta wa kujisajili (mgeni hawezi kuona kitu) ---------- */
+#wall{display:none}
+body.locked #wall{display:flex;position:fixed;inset:0;z-index:97;background:var(--bg);flex-direction:column;align-items:center;justify-content:center;padding:18px}
+body.locked main,body.locked .bnav,body.locked .topbar,body.locked #installBar,body.locked .apk-banner,body.locked footer{display:none!important}
+.wcard{width:100%;max-width:360px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+.wlogo{font-size:15px;font-weight:900;text-align:center;margin-bottom:8px}
+.wlogo b{color:var(--coral)}
+.wtext{font-size:11.5px;color:var(--mut);text-align:center;margin-bottom:12px;line-height:1.5}
+#wall label{display:block;margin-top:10px;color:var(--mut);font-size:10.5px;font-weight:700}
+#wall input{width:100%;padding:11px 12px;margin:5px 0 4px;border:1px solid var(--line);border-radius:10px;background:var(--bg2);color:var(--text);font-size:12.5px;outline:none}
+#wall input:focus{border-color:var(--coral)}
+#wall .primary{width:100%;margin-top:12px;background:var(--coral);color:#ffffff;border:0;padding:12px;border-radius:10px;font-weight:800;font-size:12px}
+#wall .loginmsg{text-align:center;font-size:11px;color:#ffb3a8;min-height:1em;margin-top:8px}
+
+/* ---------- Kadi: kitufe cha DOWNLOAD ---------- */
+.dl-btn{width:100%;background:linear-gradient(90deg,#19d3ff,#8be9ff);color:#ffffff;border:0;padding:10px 12px;border-radius:10px;font-weight:800;font-size:12px;letter-spacing:.02em;margin-bottom:10px;box-shadow:0 6px 18px rgba(25,211,255,.35)}
+.dl-count{flex:0 0 auto;background:var(--chip);border:1px solid var(--line);color:var(--blue);padding:7px 10px;border-radius:9px;font-size:11px;font-weight:700}
+.card-open{cursor:pointer}
+
+/* ---------- Mtindo wa kifahari: dhahabu, mng'ao, mapambo ---------- */
+body{background:radial-gradient(ellipse at 20% 0%,rgba(25,211,255,.10),transparent 45%),radial-gradient(ellipse at 90% 100%,rgba(138,92,255,.10),transparent 50%),#0d1330 !important}
+.topbar,.bnav{background:linear-gradient(180deg,rgba(18,14,28,.96),rgba(12,9,20,.96))!important;border-color:rgba(25,211,255,.45)!important;box-shadow:0 6px 24px rgba(25,211,255,.12)!important}
+.game-card,.pcard2,.wcard,.modal-card,.help,.banner,.dgrid .dday{border:1px solid rgba(25,211,255,.28)!important;box-shadow:0 8px 28px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.06)!important}
+.game-card:hover{box-shadow:0 14px 34px rgba(25,211,255,.22)!important;border-color:rgba(25,211,255,.6)!important}
+.section-title h2 span,.wlogo b,.brand-text b,.pchip.on{background:linear-gradient(90deg,#8be9ff,#19d3ff,#8a5cff);-webkit-background-clip:text;background-clip:text;color:transparent!important}
+.pchip.on{-webkit-text-fill-color:#ffffff}
+.dl-btn,.primary,.ib-btn,.pbtn,.slide-btn,#chatSend,.cm-send,.pmini,.tab.on,.bnav button.on,.categories button.on,.ctab.on,.pchip.on,.share-game,.dl-count,.pedit,.open-game,#wGo,.authbtn{color:#ffffff!important;-webkit-text-fill-color:#ffffff}
+.dl-btn,.primary,.pbtn,#wGo,#chatSend,.cm-send{background:linear-gradient(90deg,#8be9ff,#19d3ff,#4d6bff)!important;box-shadow:0 8px 22px rgba(25,211,255,.35),inset 0 1px 0 rgba(255,255,255,.35)!important;font-weight:900!important;letter-spacing:.03em}
+.bnav button.on{background:linear-gradient(90deg,#8be9ff,#19d3ff)!important;box-shadow:0 6px 18px rgba(25,211,255,.45)!important}
+.coin,.authbtn{background:linear-gradient(90deg,#8be9ff,#19d3ff)!important;box-shadow:0 0 14px rgba(25,211,255,.45)}
+.badge,.trend{background:linear-gradient(90deg,#8be9ff,#4d6bff)!important;color:#ffffff!important}
+.chip{border-color:rgba(25,211,255,.45)!important;color:#8be9ff!important}
+.share-game{border-color:rgba(25,211,255,.6)!important;color:#8be9ff!important;background:transparent!important}
+/* mng'ao unaopepea */
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;background-image:radial-gradient(1.5px 1.5px at 12% 18%,rgba(25,211,255,.5),transparent),radial-gradient(1px 1px at 78% 32%,rgba(25,211,255,.35),transparent),radial-gradient(1.5px 1.5px at 42% 74%,rgba(25,211,255,.4),transparent),radial-gradient(1px 1px at 91% 88%,rgba(25,211,255,.35),transparent),radial-gradient(1px 1px at 26% 52%,rgba(25,211,255,.3),transparent);animation:sparkle 6s ease-in-out infinite alternate}
+@keyframes sparkle{from{opacity:.5}to{opacity:1}}
+/* kengele inawaka */
+#bellBtn.ring{animation:ringBell 1s ease-in-out infinite;box-shadow:0 0 0 0 rgba(25,211,255,.7)}
+#bellBtn.ring #bellDot{animation:dotBlink .8s steps(2,start) infinite}
+@keyframes ringBell{0%,100%{transform:rotate(0);box-shadow:0 0 0 0 rgba(25,211,255,.7)}25%{transform:rotate(-14deg)}50%{transform:rotate(12deg);box-shadow:0 0 0 10px rgba(25,211,255,0)}75%{transform:rotate(-6deg)}}
+@keyframes dotBlink{50%{opacity:.25}}
+.ad-slot,#adGate{border-top:1px solid rgba(25,211,255,.7)!important}
+#splash{background:radial-gradient(circle at 50% 35%,#1a1408,#0d1330 70%)!important}
+#splash .sp-bar{background:rgba(25,211,255,.12)!important}
+#splash img{box-shadow:0 0 42px rgba(25,211,255,.45)!important}
+
+/* ---------- Mapendekezo, vipendwa, tathmini, walioongoza ---------- */
+.searchbar{position:relative}
+.sugbox{display:none;position:absolute;left:0;right:0;top:100%;margin-top:6px;z-index:30;background:var(--bg2);border:1px solid var(--line);border-radius:12px;overflow:hidden;box-shadow:0 14px 30px rgba(0,0,0,.5)}
+.sugbox.show{display:block}
+.sug-item{padding:10px 12px;font-size:12px;border-bottom:1px solid var(--line);cursor:pointer}
+.sug-item:last-child{border-bottom:0}
+.sug-item:hover{background:rgba(25,211,255,.08)}
+.sug-item small{float:right;color:var(--mut)}
+.fav-btn{background:var(--chip);border:1px solid var(--line);color:var(--pink);width:36px;height:34px;border-radius:9px;font-size:16px;flex:0 0 auto}
+.fav-btn.on{background:rgba(138,92,255,.15);border-color:var(--pink)}
+.ratebox{margin:12px 0 4px;padding:10px;border:1px solid var(--line);border-radius:12px;background:var(--bg2);text-align:center}
+.rb-top{font-size:14px;font-weight:800;margin-bottom:6px}
+.rb-top small{color:var(--mut);font-weight:500}
+.stars{display:flex;justify-content:center;gap:4px}
+.star{background:none;border:0;color:#4a4268;font-size:22px;line-height:1}
+.star.on{color:#ffd54a;text-shadow:0 0 10px rgba(255,213,74,.6)}
+.brow{display:grid;grid-template-columns:28px 1fr auto;gap:8px;align-items:center;padding:8px 6px;border-bottom:1px solid var(--line);font-size:12px}
+.brow b{color:var(--blue)}
+.brow em{font-style:normal;font-weight:800;color:#ffd54a}
+.brow.me{background:rgba(138,92,255,.10);border-radius:8px}
+.wa2{margin-top:8px;background:#128c7e}
+
+/* ---------- Chat ya faragha ---------- */
+.threads{display:flex;flex-direction:column;gap:6px;margin-bottom:10px;max-height:34vh;overflow:auto}
+.threads.hidden{display:none!important}
+.thread-item{position:relative;text-align:left;background:var(--card);border:1px solid var(--line);color:var(--text);padding:10px 12px;border-radius:12px;font-size:12px}
+.thread-item.on{border-color:var(--pink);box-shadow:0 0 12px rgba(138,92,255,.25)}
+.thread-item strong{display:block;font-size:12.5px}
+.thread-item small{display:block;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-right:36px}
+.unread{position:absolute;right:10px;top:10px;background:var(--pink);color:#fff;border-radius:99px;padding:2px 7px;font-size:10px;font-weight:900}
+
+/* ---------- Taarifa: picha, game, like, maoni ---------- */
+.nimg{width:100%;border-radius:10px;border:1px solid var(--line);margin-bottom:6px;display:block}
+.ngame{align-self:flex-start;margin-top:6px;background:var(--chip);border:1px solid var(--pink);color:var(--text);padding:6px 10px;border-radius:9px;font-size:11px;font-weight:700}
+.nact{display:flex;gap:8px;margin-top:8px}
+.nlike,.ncom{background:var(--chip);border:1px solid var(--line);color:var(--text);padding:6px 10px;border-radius:9px;font-size:11px;font-weight:700}
+.nlike.on{background:rgba(138,92,255,.18);border-color:var(--pink)}
+.ncomments{margin-top:8px;border-top:1px solid var(--line);padding-top:8px;display:flex;flex-direction:column;gap:6px}
+.ncomments.hidden{display:none}
+.ncitem{font-size:11.5px;background:var(--bg2);border-radius:9px;padding:6px 8px;position:relative}
+.ncitem b{color:var(--blue)}
+.ncdel{background:none;border:0;color:var(--pink);font-size:11px;margin-left:6px}
+.ncform{display:flex;gap:6px;margin-top:4px}
+.ncform input{flex:1;padding:8px 10px;border-radius:9px;border:1px solid var(--line);background:var(--bg2);color:var(--text);font-size:11.5px;outline:none;min-width:0}
+.ncsend{background:var(--pink);color:#fff;border:0;padding:8px 12px;border-radius:9px;font-weight:800;font-size:11px}
+
+/* ---------- Alama ya MPYA na nukta ya chat ---------- */
+.game-card.isnew{animation:newPulse 1.6s ease-in-out infinite;border-color:#8be9ff!important}
+@keyframes newPulse{0%,100%{box-shadow:0 0 0 0 rgba(25,211,255,.55)}50%{box-shadow:0 0 0 9px rgba(25,211,255,0)}}
+.newtag{position:absolute;right:10px;top:10px;background:linear-gradient(90deg,#19d3ff,#8a5cff);color:#fff;font-size:10px;font-weight:900;padding:4px 9px;border-radius:99px;animation:blinkTag 1s steps(2,start) infinite}
+@keyframes blinkTag{50%{opacity:.35}}
+.bnav button{position:relative}
+.bnav button.newdot::after{content:"";position:absolute;top:6px;right:22%;width:9px;height:9px;border-radius:50%;background:#8a5cff;box-shadow:0 0 8px #8a5cff;animation:blinkTag .9s steps(2,start) infinite}
+
+/* ---------- Links za download na video ya kuseti ---------- */
+.dl-list{display:flex;flex-direction:column;gap:8px;margin:10px 0}
+.vidwrap{position:relative;padding-top:56.25%;border-radius:12px;overflow:hidden;margin-top:10px;border:1px solid var(--line)}
+.vidwrap iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+
+/* ---------- Stories ---------- */
+.stories{display:flex;gap:12px;overflow-x:auto;padding:4px 2px 12px;scrollbar-width:none}
+.stories::-webkit-scrollbar{display:none}
+.story{flex:0 0 auto;background:none;border:0;color:var(--text);display:flex;flex-direction:column;align-items:center;gap:6px;width:68px}
+.story img{width:62px;height:62px;border-radius:50%;object-fit:cover;border:2px solid var(--pink);padding:2px;background:var(--bg2);box-shadow:0 0 12px rgba(138,92,255,.45)}
+.story span{font-size:10px;font-weight:700;max-width:68px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.story-full{width:100%;border-radius:12px;margin-bottom:10px;border:1px solid var(--line)}
+#storyBody h2{font-size:14px;margin-top:8px}
+#storyBody p{font-size:12px;color:var(--mut);margin:6px 0}
+
+/* ---------- Sehemu ya kulipia: picha, tokeni, jedwali ---------- */
+.gm-cover{width:calc(100% + 40px);margin:-20px -20px 14px;display:block;border-radius:18px 18px 0 0;max-height:220px;object-fit:cover}
+.tokbox{display:flex;align-items:center;gap:10px;padding:12px;margin:12px 0;border:1px solid var(--line);border-left:3px solid var(--pink);border-radius:12px;background:var(--bg2)}
+.tk-ico{font-size:22px}
+.tk-txt{flex:1;min-width:0}
+.tk-txt b{display:block;font-size:12.5px}
+.tk-txt small{color:var(--mut);font-size:10.5px}
+.tk-btn{background:transparent;border:1px solid var(--text);color:var(--text);padding:8px 12px;border-radius:10px;font-weight:800;font-size:11.5px;white-space:nowrap}
+.pmuted{font-size:11.5px;color:var(--mut);margin:6px 0 4px;line-height:1.5}
+
+/* ---------- Maelekezo ya kulipia ---------- */
+.paysteps{background:var(--bg2);border:1px solid var(--line);border-left:3px solid var(--blue);border-radius:12px;padding:12px 14px;margin:12px 0;font-size:12px;line-height:1.55}
+.paysteps b{color:var(--text)}
+.paysteps ol{margin:8px 0 6px 18px;color:var(--mut)}
+.paysteps li{margin-bottom:4px}
+.paysteps small{color:var(--pink);font-size:11px}
+
+/* ---------- SAM: muundo tofauti (kama picha) ---------- */
+.sg-tile{width:44px;height:44px;border-radius:12px;background:linear-gradient(135deg,#19d3ff,#8a5cff);display:inline-grid;place-items:center;color:#fff;font-weight:900;font-size:15px;letter-spacing:.04em;box-shadow:0 6px 18px rgba(25,211,255,.25);flex:0 0 auto}
+.sg-tile.big{width:110px;height:110px;border-radius:26px;font-size:36px}
+.topbar{background:#0d1330!important;border-bottom:1px solid #2a3566!important}
+.topbar .brand-text{font-size:14px;font-weight:800;letter-spacing:.06em;color:#e9efff}
+.topbar .brand-text small{color:#8f9bc4!important;letter-spacing:.08em}
+.topbar .iconbtn{background:#161e42!important;border:1px solid #2a3566!important;border-radius:12px!important}
+.searchbar{border-radius:16px!important;background:#161e42!important;border:1px solid #2a3566!important}
+.hero-sam{padding:16px;border-radius:18px;background:linear-gradient(120deg,#1d2a66,#4a2a8a);border:1px solid #2a3566;margin-bottom:12px}
+
+/* ---------- Uanachama: kizuizi kwa wasio wanachama ---------- */
+#memWall{display:none;position:fixed;inset:0;z-index:150;background:rgba(6,12,30,.94);overflow:auto;padding:18px;align-items:flex-start;justify-content:center}
+#memWall.show{display:flex}
+
+.mem-card{width:100%;max-width:420px;background:#161e42;border:1px solid #2a3566;border-radius:18px;padding:18px;margin:24px auto;color:#e9efff}
+.mem-card h2{font-size:18px;margin-bottom:6px;color:#19d3ff}
+.mem-card p{font-size:12.5px;color:#8f9bc4;line-height:1.6;margin-bottom:8px}
+.mem-card label{display:block;font-size:11px;color:#8f9bc4;margin:10px 0 4px;font-weight:700}
+.mem-card input,.mem-card select{width:100%;padding:11px 12px;border-radius:12px;border:1px solid #2a3566;background:#0b1130;color:#e9efff;font-size:13px;outline:none}
+.mem-steps{background:#0b1130;border:1px dashed #19d3ff;border-radius:12px;padding:12px;font-size:12px;line-height:1.7;color:#e9efff;margin:10px 0}
+.mem-steps b{color:#19d3ff}
+.mem-btn{width:100%;margin-top:12px;padding:12px;border-radius:12px;border:0;background:linear-gradient(90deg,#19d3ff,#8a5cff);color:#fff;font-weight:800;font-size:13px}
+.mem-msg{font-size:12px;color:#ff8a9a;min-height:16px;margin-top:8px;text-align:center}
+</style>
+</head>
+<body class="locked">
+<div id="splash" aria-hidden="true">
+  <div class="sg-tile big">SG</div>
+  <div class="sp-name">SAM GAMING STUDIO</div>
+  <div class="sp-bar"><span></span></div>
+</div>
+<!-- Ukuta wa kujisajili: lazima mtu ajisajili kabla ya kitu kingine chochote -->
+<div id="wall" role="dialog" aria-label="Jisajili kwanza">
+  <div class="wcard">
+    <div class="wlogo">SAM GAMING STUDIO</div>
+    <p class="wtext">Jisajili au ingia kwanza ili uendelee kwenye website. Baada ya hapo unaweza kuona magemu, ku-download, na kuchati.</p>
+    <div class="tabs2">
+      <button class="tab on" id="wTabReg" type="button">JISAJILI</button>
+      <button class="tab" id="wTabLogin" type="button">INGIA</button>
+    </div>
+    <div id="wNameRow">
+      <label>Jina</label>
+      <input id="wName" placeholder="Jina lako">
+    </div>
+    <label>Email</label>
+    <input id="wEmail" type="email" placeholder="mfano@gmail.com" autocomplete="email">
+    <label>Nenosiri (angalau herufi 6)</label>
+    <input id="wPass" type="password" placeholder="••••••" autocomplete="new-password">
+    <button class="primary" id="wGo" type="button">JISAJILI NA UENDELEE</button>
+    <div id="wMsg" class="loginmsg"></div>
+  </div>
+</div>
+
+<div id="adGate" role="dialog" aria-label="Tangazo">
+  <div class="ag-top"><b>TANGAZO</b></div>
+  <div class="ad-box" id="adHolder"></div>
+  <button id="agGo" type="button" disabled>FUNGA (5)</button>
+</div>
+<div id="installBar" class="hidden" role="region" aria-label="Install App">
+  <div class="sg-tile big">SG</div>
+  <div class="ib-text">
+    <div class="ib-title">Install SAM GAMING STUDIO App</div>
+    <div class="ib-sub" id="ibHint">Install App</div>
+  </div>
+  <button class="ib-btn" id="ibBtn" type="button">INSTALL</button>
+  <button class="ib-close" id="ibClose" type="button" aria-label="Funga">×</button>
+</div>
+
+<header class="topbar">
+  <div class="brand">
+    <div class="logo sg-tile">SG</div>
+    <div class="brand-text">SAM GAMING STUDIO<small>BUS SIM • MODS • MAPS • ETS2</small></div>
+    <span id="coinBar" class="coin hidden">🪙 0</span>
+    <button id="topAuth" class="authbtn" type="button">INGIA / JISAJILI</button>
+    <button id="bellBtn" class="iconbtn" type="button" aria-label="Taarifa">🔔<span id="bellDot" class="bdot hidden"></span></button>
+    <button id="menuBtn" class="iconbtn" type="button" aria-label="Mipangilio">☰</button>
+  </div>
+</header>
+
+<main>
+
+  <!-- HOME -->
+  <section id="view-home" class="view active">
+    <div class="searchbar">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+      <input id="search" type="search" placeholder="Tafuta games..." aria-label="Tafuta games">
+      <div id="sugBox" class="sugbox"></div>
+    </div>
+
+    <div id="storyBar" class="stories"></div>
+    <div id="carousel"><div class="empty">Inapakia...</div></div>
+    <div class="tiles">
+      <a class="tile tt" href="https://www.tiktok.com/" target="_blank" rel="noopener">TikTok</a>
+      <a class="tile tn" href="https://wa.me/255761344465" target="_blank" rel="noopener">Tournament</a>
+      <a class="tile yt" href="https://www.youtube.com/@HemedyMbwana-f7b" target="_blank" rel="noopener">YouTube</a>
+    </div>
+
+    <!-- NAFASI YA MATANGAZO: bandika hapa msimbo wa Adsterra utakaopewa -->
+    <nav class="categories" aria-label="Chagua aina ya game">
+      <button type="button" class="on" data-filter="all">Zote</button>
+      <button type="button" data-filter="PC">PC</button>
+      <button type="button" data-filter="PPSSPP">PS</button>
+      <button type="button" data-filter="Android">Android</button>
+    </nav>
+
+    <div class="section-title">
+      <h2>Magemu <span>Mapya</span></h2>
+      <span class="hint">Yaliyoongezwa hivi karibuni</span>
+    </div>
+
+    <div id="gameGrid" class="game-grid">
+      <div class="empty">Inapakia magemu...</div>
+    </div>
+
+    <div class="help">
+      <h3>Unahitaji msaada?</h3>
+      <p>Wasiliana na Admin wa SAM GAMING STUDIO.</p>
+      <a class="wa" href="https://wa.me/255761344465">💬 WHATSAPP ADMIN</a>
+      <a class="wa wa2" href="https://chat.whatsapp.com/" target="_blank" rel="noopener">👥 JIUNGE KIKUNDI CHA WHATSAPP</a>
+    </div>
+  </section>
+
+  <!-- MOVIE -->
+  <section id="view-movies" class="view">
+    <div class="section-title">
+      <h2>Movie <span>Mpya</span></h2>
+      <span class="hint">Movie zilizowekwa na Admin</span>
+    </div>
+    <div id="movieGrid" class="game-grid">
+      <div class="empty">Inapakia movie...</div>
+    </div>
+  </section>
+
+  <!-- DUKA -->
+  <section id="view-store" class="view">
+    <div class="store-head">
+      <h2>Duka <span>la SAM</span></h2>
+      <p>Bidhaa za wauzaji waliolipia ada. Bonyeza WASILIANA kuwasiliana na muuzaji.</p>
+    </div>
+    <div id="sellBox"></div>
+    <div id="productGrid" class="game-grid">
+      <div class="empty">Inapakia bidhaa...</div>
+    </div>
+  </section>
+
+  <!-- JUMUIYA (chat ya kikundi) -->
+  <section id="view-chat" class="view">
+    <div class="chat-head">
+      <h2 id="chatHead">Chat na Admin</h2>
+      <p>Zungumza na wengine. Admin anajibu hapa hapa.</p>
+    </div>
+    <div id="threadList" class="threads hidden"></div>
+    <div id="chatMsgs" class="msgs"></div>
+    <div class="chatform">
+      <input id="chatInput" placeholder="Andika ujumbe..." aria-label="Andika ujumbe">
+      <button id="chatSend" type="button">TUMA</button>
+    </div>
+  </section>
+
+  <!-- PROFILE (watumiaji waliosajiliwa tu, si admin) -->
+  <section id="view-profile" class="view">
+    <div id="profileBox"></div>
+  </section>
+
+  <footer><b>SAM GAMING STUDIO</b><br>Made in Tanzania for gamers everywhere.</footer>
+</main>
+
+<!-- Bar ya chini -->
+<nav class="bnav" aria-label="Menyu kuu">
+  <button type="button" data-view="home" class="on">🏠<span>HOME</span></button>
+  <button type="button" data-view="chat">💬<span>CHAT</span></button>
+  <button type="button" data-view="store">🛍️<span>DUKA</span></button>
+  <button type="button" data-view="movies">📺<span>MAPS</span></button>
+  <button type="button" data-view="profile">👤<span>PROFILE</span></button>
+</nav>
+
+<!-- Modal ya game -->
+<div id="gameModal" class="modal hidden">
+  <div class="modal-card">
+    <button class="close" data-close="gameModal" aria-label="Funga">×</button>
+    <div id="gameDetails"></div>
+  </div>
+</div>
+
+<!-- Modal ya kuingia / kujisajili -->
+<div id="authModal" class="modal hidden">
+  <div class="modal-card">
+    <button class="close" data-close="authModal" aria-label="Funga">×</button>
+    <p id="wallMsg" class="wallmsg">Jisajili au ingia kwanza ili uendelee kwenye SAM GAMING STUDIO.</p>
+    <div class="tabs2">
+      <button class="tab on" id="tabLogin" type="button">INGIA</button>
+      <button class="tab" id="tabReg" type="button">JISAJILI</button>
+    </div>
+    <div id="authForm"></div>
+  </div>
+</div>
+
+<!-- Modal ya maoni -->
+<div id="commentsModal" class="modal hidden">
+  <div class="modal-card">
+    <button class="close" data-close="commentsModal" aria-label="Funga">×</button>
+    <h2 id="cmTitle">Maoni</h2>
+    <div id="cmList" class="cmlist"></div>
+    <div class="cmform">
+      <input id="cmInput" placeholder="Andika maoni yako..." maxlength="500" >
+      <button id="cmSend" type="button" class="cm-send">TUMA</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal ya waliotazama na waliodownload -->
+<div id="viewersModal" class="modal hidden">
+  <div class="modal-card">
+    <button class="close" data-close="viewersModal" aria-label="Funga">×</button>
+    <h2 id="vwTitle">Watazamaji</h2>
+    <div id="vwBody"></div>
+  </div>
+</div>
+
+<!-- Zawadi ya Kila Siku -->
+<div id="dailyModal" class="modal hidden">
+  <div class="modal-card">
+    <button class="close" data-close="dailyModal" aria-label="Funga">×</button>
+    <h2>🎁 Zawadi ya Kila Siku</h2>
+    <p>Ingia kila siku bila kukosa, zawadi inaongezeka.</p>
+    <div id="dailyGrid" class="dgrid"></div>
+    <button class="primary" id="dailyClaim" type="button">✅ DAI</button>
+  </div>
+</div>
+
+<!-- Mipangilio -->
+<div id="settingsModal" class="modal hidden">
+  <div class="modal-card">
+    <button class="close" data-close="settingsModal" aria-label="Funga">×</button>
+    <h2>Mipangilio</h2>
+    <label>Mandhari</label>
+    <div class="tabs2">
+      <button class="tab" id="thDark" type="button">GIZA</button>
+      <button class="tab" id="thLight" type="button">MWANGA</button>
+    </div>
+  </div>
+</div>
+
+<!-- Taarifa (kengele) -->
+<div id="notifModal" class="modal hidden">
+  <div class="modal-card">
+    <button class="close" data-close="notifModal" aria-label="Funga">×</button>
+    <h2>🔔 Taarifa</h2>
+    <div id="notifBody" class="nlist"></div>
+  </div>
+</div>
+
+<!-- Story: picha kamili -->
+<div id="storyModal" class="modal hidden">
+  <div class="modal-card">
+    <button class="close" data-close="storyModal" aria-label="Funga">×</button>
+    <div id="storyBody"></div>
+  </div>
+</div>
+
+<div id="toast" class="toast"></div>
+
+<script type="module">
+const firebaseConfig = {
+  apiKey: "AIzaSyA-DDM-vWk_HpVnJpl35AdEsoNyd1L8ADs",
+  authDomain: "sam-gaming-studio.firebaseapp.com",
+  projectId: "sam-gaming-studio",
+  storageBucket: "sam-gaming-studio.firebasestorage.app",
+  messagingSenderId: "493855723611",
+  appId: "1:493855723611:web:127ca725346c3d0b532f7e"
+};
+const ADMIN_UID = "JOrQMe7XayedKjtWsiDFwrWtr7D3";
+const PAYMENT_NUMBER = "0623855367";
+const WEEK_PRICE = 1500;
+
+// SAM app.js v9 - magemu, usajili, profile, chat (kamili)
+
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+
+import {
+  getAuth,
+  onAuthStateChanged,
+  signInWithEmailAndPassword,
+  createUserWithEmailAndPassword,
+  updateProfile,
+  signOut,
+  signInAnonymously,
+  setPersistence,
+  browserLocalPersistence
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+
+import {
+  getFirestore,
+  initializeFirestore,
+  persistentLocalCache,
+  persistentMultipleTabManager,
+  collection,
+  getDocs,
+  addDoc,
+  doc,
+  getDoc,
+  updateDoc,
+  deleteDoc,
+  setDoc,
+  query,
+  where,
+  orderBy,
+  serverTimestamp,
+  onSnapshot,
+  increment,
+  deleteField,
+  limit
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+
+
+const app = initializeApp(firebaseConfig);
+window.__samReady = true;
+const auth = getAuth(app);
+setPersistence(auth, browserLocalPersistence).catch(e => console.error("persistence:", e));
+// Hifadhi ya ndani: uthibitisho unahifadhiwa ukiwa offline na kutumwa intaneti ikirudi
+let db;
+try {
+  db = initializeFirestore(app, {
+    localCache: persistentLocalCache({ tabManager: persistentMultipleTabManager() })
+  });
+} catch (e) {
+  console.warn("Hifadhi ya ndani haipatikani, inatumia mtandao tu:", e);
+  db = getFirestore(app);
+}
+
+
+// Taarifa za malipo zinazoonyeshwa kwa mteja. BADILISHA hapa.
+const PAY_INFO = {
+  network: "Halotel",
+  number: PAYMENT_NUMBER,
+  name: "Dominick Kabaga"
+};
+
+const $ = s => document.querySelector(s);
+
+// Ada ya kuweka duka (TZS). Badilisha hapa.
+const STORE_FEE = 3000;
+const TOKEN_PRICE = 500; // tokeni zinazohitajika kufungua game ya kulipia (mara moja kwa akaunti)
+
+// Direct Link ya Adsterra: tangazo linalofunguka kabla ya download. Acha tupu kama hutaki.
+const AD_DIRECT_URL = "";
+
+// ---- Token na balance: badilisha hapa. Kanuni za Firestore (firestore.rules) lazima zilingane. ----
+const TOKEN_SIGNUP = 10;    // token za kujisajili
+const TOKEN_DAILY = 2;      // token za kudai kila siku (mara moja kwa siku)
+const TOKEN_PER_VIEW = 1;   // token ya mtazamaji kwa kila game analoliangalia
+const ADMIN_PER_VIEW = 1000;   // TZS kwa kila mtu anayeangalia game (mara moja kwa game)
+const ADMIN_PER_SIGNUP = 1000; // TZS kwa kila mtu anayejisajili
+const ADMIN_PER_DAY = 1000;    // TZS kwa kila mtu aliyesajiliwa anayeingia kwenye website kila siku
+
+
+let profileUnsub = null;
+let walletUnsub = null;
+let walletBal = 0;
+let walletView = 0;
+let walletDl = 0;
+let walletSignup = 0;
+let walletDaily = 0;
+let chatMode = "group";
+let privateUnsub = null;
+
+let currentUser = null;
+let profile = null;
+let games = [];
+let activeFilter = "all";
+let gamesUnsub = null;
+let userChatUnsub = null;
+let adminUnsubs = [];
+let threadUnsub = null;
+
+/* ---------- Misaada ---------- */
+
+function toast(message) {
+  const t = $("#toast");
+  if (!t) {
+    alert(message);
+    return;
+  }
+  t.textContent = message;
+  t.style.display = "block";
+  setTimeout(() => { t.style.display = "none"; }, 3000);
+}
+
+function esc(s = "") {
+  return String(s).replace(/[&<>"']/g, c => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;"
+  }[c]));
+}
+
+function money(n) {
+  return "TZS " + Number(n || 0).toLocaleString();
+}
+
+function isAdmin() {
+  return !!currentUser && currentUser.uid === ADMIN_UID && !currentUser.isAnonymous;
+}
+
+function isRegistered() {
+  return !!currentUser && !currentUser.isAnonymous;
+}
+
+function authErrorText(e) {
+  const code = e && e.code ? e.code : "";
+  const map = {
+    "auth/email-already-in-use": "Email hii tayari imesajiliwa. Bonyeza INGIA badala yake.",
+    "auth/invalid-email": "Email haionekani sahihi. Mfano: jina@gmail.com.",
+    "auth/weak-password": "Nenosiri ni dhaifu. Tumia herufi 6 au zaidi.",
+    "auth/invalid-credential": "Email au nenosiri si sahihi. Angalia tena.",
+    "auth/wrong-password": "Nenosiri si sahihi. Angalia tena.",
+    "auth/user-not-found": "Akaunti hii haipo. Jisajili kwanza.",
+    "auth/too-many-requests": "Umejaribu mara nyingi. Subiri dakika chache kisha ujaribu tena.",
+    "auth/network-request-failed": "Hakuna mtandao. Angalia intaneti yako kisha ujaribu tena.",
+    "auth/operation-not-allowed": "Usajili wa email haujawashwa kwenye Firebase (Authentication → Sign-in method)."
+  };
+  return map[code] || ("Kuna tatizo: " + ((e && e.message) || "jaribu tena."));
+}
+
+function fmtDate(ts) {
+  try {
+    const d = ts && ts.toDate ? ts.toDate() : null;
+    return d
+      ? d.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" })
+      : "";
+  } catch (e) {
+    return "";
+  }
+}
+
+/* ---------- Mitindo ya chat na profile (inaingizwa na JS, inafanya kazi kwenye kurasa zote) ---------- */
+
+function injectStyles() {
+  if (!$("#isAdminPage")) return; // website inatumia index.html tu
+  if (document.getElementById("medico-extra-style")) return;
+  const s = document.createElement("style");
+  s.id = "medico-extra-style";
+  s.textContent = `
+    .msgs{height:55vh;max-height:430px;overflow:auto;padding:10px;display:flex;flex-direction:column;gap:8px;background:rgba(7,2,26,.6);border:1px solid rgba(25,211,255,.25);border-radius:12px}
+    .bub{max-width:80%;padding:8px 11px;border-radius:12px;font-size:.84rem;line-height:1.4;word-wrap:break-word;white-space:pre-wrap;align-self:flex-start;background:#1a0f40;color:#f5f7fb;border:1px solid rgba(154,147,201,.25)}
+    .bub.me{align-self:flex-end;background:linear-gradient(90deg,#19d3ff,#4d6bff);color:#0d1330;border:0}
+    .bub small{display:block;font-size:.6rem;letter-spacing:.08em;opacity:.85;margin-bottom:2px;font-weight:800}
+    .chatform{display:flex;gap:8px;margin-top:10px;align-items:center}
+    .chatform input{flex:1;margin:0!important}
+    .chatform .primary{width:auto;margin:0;padding:10px 14px;white-space:nowrap}
+    .threads{display:flex;flex-direction:column;gap:8px;margin:8px 0 12px;max-height:260px;overflow:auto}
+    .thread-item{position:relative;text-align:left;background:rgba(255,255,255,.04);color:#f5f7fb;border:1px solid rgba(25,211,255,.25);border-radius:10px;padding:10px 12px;font-family:inherit;font-size:.8rem}
+    .thread-item strong{display:block;font-size:.88rem;color:#fff}
+    .thread-item small{display:block;color:#9a93c9;font-size:.72rem;margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding-right:40px}
+    .thread-item:hover{border-color:#8be9ff}
+    .unread{position:absolute;right:10px;top:10px;background:#8be9ff;color:#fff;border-radius:99px;padding:2px 7px;font-size:.66rem;font-weight:900}
+    .pcard{background:rgba(20,10,55,.78);border:1px solid rgba(25,211,255,.25);border-radius:14px;padding:18px;max-width:520px;margin:0 auto}
+    .pcard label{display:block;font-size:.72rem;color:#19d3ff;margin-top:10px}
+    .pcard input{width:100%;padding:10px;margin:5px 0 8px;background:#08031d;color:#f5f7fb;border:1px solid rgba(25,211,255,.3);border-radius:8px;font-size:.85rem}
+    .muted{color:#9a93c9;font-size:.8rem}
+    .loginmsg{margin-top:10px;font-size:.8rem;color:#ffb3d9;min-height:1em}
+    .paybox{padding:12px;margin:12px 0;background:rgba(25,211,255,.08);border:1px dashed #19d3ff;border-radius:12px;font-size:.84rem;line-height:1.5}
+    .paytable{background:rgba(7,2,26,.6);border:1px solid rgba(25,211,255,.3);border-radius:14px;padding:6px 14px;margin:12px 0}
+    .payrow{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid rgba(255,255,255,.08);font-size:.86rem}
+    .payrow:last-child{border-bottom:0}
+    .payrow span{color:#9a93c9}
+    .payrow b{color:#ff8aa8;font-family:ui-monospace,Menlo,Consolas,monospace;text-align:right}
+    .contactrow{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:14px 0;padding:12px;border:1px solid rgba(25,211,255,.3);border-radius:14px;background:rgba(7,2,26,.5)}
+    .contactrow>span{flex:1 1 100%;color:#9a93c9;font-size:.76rem}
+    .pill{display:inline-flex;align-items:center;gap:6px;padding:8px 12px;border-radius:99px;border:1px solid #8be9ff;color:#ff8aa8;font-weight:800;font-size:.76rem;text-decoration:none;background:none}
+    .pill.wa{border-color:#25d366;color:#7ef0a6}
+    .btnrow{display:grid;grid-template-columns:1fr 1.4fr;gap:10px;margin-top:6px}
+    .btnrow button{padding:13px;border-radius:12px;font-weight:900;font-size:.9rem;border:0}
+    .btnrow .secondary{background:#1a2a41;color:#f5f7fb;border:1px solid rgba(154,147,201,.4)}
+    .btnrow .primary{background:linear-gradient(90deg,#19d3ff,#4d6bff);color:#0d1330}
+    .btnrow .primary:disabled{opacity:.6}
+    .shots{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+    .shots img{width:140px;max-width:100%;border-radius:10px;border:1px solid rgba(25,211,255,.3)}
+    .modal-card .primary{width:100%}
+    .modal-card label{display:block;margin-top:12px;color:#19d3ff;font-size:.76rem;font-weight:700}
+    .modal-card input[type=file]{padding:8px;font-size:.8rem}
+  `;
+  document.head.appendChild(s);
+}
+
+/* ---------- Kuingia / kutoka / akaunti ---------- */
+
+onAuthStateChanged(auth, async user => {
+  currentUser = user;
+  if (user && !user.isAnonymous && !$("#isAdminPage")) {
+    document.body.classList.remove("locked");
+  }
+
+  if (!user && !$("#isAdminPage")) {
+    try {
+      await signInAnonymously(auth);
+    } catch (e) {
+      console.error("signInAnonymously:", e.code, e.message);
+    }
+  }
+
+  await loadGames();
+  await loadProfile();
+
+  if (isAdmin() && $("#isAdminPage")) {
+    adminDashboard();
+  }
+});
+
+async function loadProfile() {
+  if (profileUnsub) {
+    profileUnsub();
+    profileUnsub = null;
+  }
+  profile = null;
+
+  if (isRegistered()) {
+    await ensureUserDoc();
+    profileUnsub = onSnapshot(doc(db, "users", currentUser.uid),
+      snap => {
+        profile = snap.exists()
+          ? snap.data()
+          : { name: currentUser.displayName || "", email: currentUser.email || "" };
+        renderProfile();
+        renderToken();
+        checkDailyVisit();
+        renderCoin();
+        autoDaily();
+        renderBell();
+        syncBoard();
+      },
+      e => console.error("profile:", e)
+    );
+  }
+
+  if (isAdmin()) startWallet(); else stopWallet();
+
+  if (isRegistered()) startNotifications(); else stopNotifications();
+  if (isRegistered()) startHeartbeat(); else stopHeartbeat();
+  if (isRegistered()) startFavs(); else stopFavs();
+  if (isRegistered()) startOwned(); else stopOwned();
+
+  if (!$("#isAdminPage")) {
+    if (isRegistered()) {
+      hideWall();
+      if (!isAdmin() && window.medicoShowAd) window.medicoShowAd();
+    } else {
+      showWall();
+    }
+  }
+
+  renderProfile();
+  renderCoin();
+  applyRoleNav();
+  renderGames();
+
+  if ($("#view-chat") && $("#view-chat").classList.contains("active")) {
+    startUserChat();
+  }
+}
+
+
+
+function openAuth(mode = "login") {
+  const m = $("#authModal");
+  if (!m) return;
+  m.classList.remove("hidden");
+  renderAuth(mode);
+}
+
+function renderAuth(mode) {
+  const form = $("#authForm");
+  if (!form) return;
+
+  $("#tabLogin").classList.toggle("on", mode === "login");
+  $("#tabReg").classList.toggle("on", mode === "register");
+  $("#tabLogin").onclick = () => renderAuth("login");
+  $("#tabReg").onclick = () => renderAuth("register");
+
+  form.innerHTML = `
+    ${mode === "register" ? `
+      <label>Jina</label>
+      <input id="aName" placeholder="Jina lako">
+    ` : ""}
+    <label>Email</label>
+    <input id="aEmail" type="email" placeholder="mfano@gmail.com" autocomplete="email">
+    <label>Nenosiri (angalau herufi 6)</label>
+    <input id="aPass" type="password" placeholder="••••••" autocomplete="${mode === "register" ? "new-password" : "current-password"}">
+    <button class="primary" id="aGo" type="button">${mode === "register" ? "JISAJILI" : "INGIA"}</button>
+    <div id="aMsg" class="loginmsg"></div>
+  `;
+
+  $("#aGo").onclick = () => (mode === "register" ? doRegister() : doLogin());
+}
+
+async function logout() {
+  try {
+    await signOut(auth);
+    toast("Umetoka.");
+    showView("home");
+  } catch (e) {
+    toast("KOSA: " + e.message);
+  }
+}
+
+/* ---------- Views (Home / Chat / Profile) ---------- */
+
+function showView(name) {
+  const cur = document.querySelector(".view.active");
+  if (cur && cur.id === "view-chat" && name !== "chat") { stopGroup(); stopPrivate(); }
+  if (cur && cur.id === "view-store" && name !== "store") stopStore();
+
+  document.querySelectorAll(".view").forEach(v => {
+    v.classList.toggle("active", v.id === "view-" + name);
+  });
+  document.querySelectorAll(".bnav [data-view]").forEach(b => {
+    b.classList.toggle("on", b.dataset.view === name);
+  });
+
+  if (name === "chat") { setChatSeen(); clearChatNew(); startUserChat(); }
+  if (name === "store") startStore();
+  if (name === "profile") renderProfile();
+  window.scrollTo(0, 0);
+}
+
+function renderProfile() {
+  const box = $("#profileBox");
+  if (!box) return;
+
+  if (!isRegistered()) {
+    box.innerHTML = `
+      <div class="pcard2 pguest">
+        <div class="pavatar">MD</div>
+        <div class="pname">Haujaingia</div>
+        <p class="pmuted">Jisajili au ingia ili uone profile yako.</p>
+        <button class="pbtn" id="pAuth" type="button">INGIA / JISAJILI</button>
+      </div>`;
+    $("#pAuth").onclick = () => openAuth("register");
+    return;
+  }
+
+  const name = (profile && profile.name) || currentUser.displayName || "Mteja";
+  const email = currentUser.email || "";
+  const tokens = Number((profile && profile.tokens) || 0);
+  const streak = Number((profile && profile.streak) || 0);
+  const since = profile && profile.createdAt ? fmtMonthYear(profile.createdAt) : "—";
+  const initials = (name.trim().split(/\s+/).slice(0, 2).map(w => w[0]).join("") || "MD").toUpperCase();
+
+  box.innerHTML = `
+    <div class="pheader">
+      <button class="pback" id="pBack" type="button" aria-label="Rudi">←</button>
+      <div><b>Profile Yangu</b><small>Akaunti yako SAM GAMING STUDIO</small></div>
+    </div>
+
+    <div class="phero">
+      <div class="pavatar">${esc(initials)}</div>
+      <div class="pinfo">
+        <div class="pname">${esc(name)}</div>
+        <div class="pmail">${esc(email)}</div>
+        <div class="pmeta">Tanzania</div>
+      </div>
+    </div>
+
+    <div class="pchips">
+      <button class="pchip on" data-jump="pSum" type="button">📊 Muhtasari</button>
+      <button class="pchip" data-jump="pAcc" type="button">👤 Akaunti</button>
+      <button class="pchip" data-jump="pOmba" type="button">🎮 Omba Game</button>
+    </div>
+
+    <div class="pcard2" id="pSum">
+      <h3>📊 Takwimu Zangu</h3>
+      <div class="pstats">
+        <div class="pstat">
+          <div class="pn">🪙 ${tokens.toLocaleString()}</div>
+          <div class="pl">Tokeni zako</div>
+        </div>
+        <div class="pstat">
+          <div class="pn">🔥 ${streak}</div>
+          <div class="pl">Siku mfululizo</div>
+          <button class="pmini" id="pDaily" type="button">DAI ZAWADI</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="pcard2" id="pAcc">
+      <div class="pcardhead">
+        <h3>👤 Akaunti</h3>
+        <button class="pedit" id="pSave" type="button">✏️ HIFADHI</button>
+      </div>
+      <label>Jina</label>
+      <input id="pName" value="${esc(name)}">
+      <div class="prow"><span>🌍 Taifa</span><b>Tanzania</b></div>
+      <div class="prow"><span>✉️ Email</span><b>${esc(email)}</b></div>
+      <div class="prow"><span>📅 Mwanachama tangu</span><b>${esc(since)}</b></div>
+      <button class="plogout" id="pLogout" type="button">TOKA</button>
+    </div>
+
+    <div class="pcard2" id="pHist">
+      <h3>📜 Historia Yangu</h3>
+      <div id="histBox" class="muted">Inapakia...</div>
+    </div>
+
+    <div class="pcard2" id="pBoard">
+      <h3>🏆 Walioongoza</h3>
+      <div id="boardBox" class="muted">Inapakia...</div>
+    </div>
+
+    <div class="pcard2" id="pFavs">
+      <h3>❤️ Vipendwa vyangu</h3>
+      <div id="favBox" class="muted">Inapakia...</div>
+    </div>
+
+    <div class="pcard2" id="pOmba">
+      <h3>🎮 Omba Game Unayoitaka</h3>
+      <p class="pmuted">Tuambie game gani uone ikiwekwa hapa</p>
+      <input id="omName" placeholder="Jina la game, mfano: GTA V">
+      <button class="pbtn" id="omSend" type="button">TUMA OMBI</button>
+    </div>
+  `;
+
+  $("#pBack").onclick = () => showView("home");
+  $("#pSave").onclick = saveProfileName;
+  $("#pDaily").onclick = openDaily;
+  $("#pLogout").onclick = logout;
+  $("#omSend").onclick = sendGameRequest;
+  loadBoard();
+  loadFavs();
+  loadHistory();
+  box.querySelectorAll("[data-jump]").forEach(b => {
+    b.onclick = () => {
+      box.querySelectorAll(".pchip").forEach(x => x.classList.remove("on"));
+      b.classList.add("on");
+      const target = document.getElementById(b.dataset.jump);
+      if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
+    };
+  });
+}
+
+async function saveProfileName() {
+  const name = $("#pName").value.trim();
+  if (!name) return toast("Weka jina lako.");
+
+  try {
+    await setDoc(doc(db, "users", currentUser.uid), {
+      name,
+      email: currentUser.email || "",
+      updatedAt: serverTimestamp()
+    }, { merge: true });
+    profile = { ...(profile || {}), name };
+    toast("Jina limehifadhiwa.");
+  } catch (e) {
+    toast("KOSA: " + e.message);
+  }
+}
+
+/* ---------- Chat: ujumbe ---------- */
+
+function renderMessages(box, msgs, role) {
+  if (!box) return;
+  box.innerHTML = msgs.length
+    ? msgs.map(m => {
+        const mine = m.from === role;
+        const label = m.from === "admin" ? "Admin" : (m.name || "Mteja");
+        return `<div class="bub ${mine ? "me" : ""}"><small>${esc(label)}</small>${esc(m.text)}</div>`;
+      }).join("")
+    : '<div class="muted">Hakuna ujumbe bado.</div>';
+  box.scrollTop = box.scrollHeight;
+}
+
+function stopUserChat() {
+  if (userChatUnsub) {
+    userChatUnsub();
+    userChatUnsub = null;
+  }
+}
+
+
+
+
+
+/* ---------- Magemu (home) ---------- */
+
+function loadGames() {
+  try {
+    if (gamesUnsub) gamesUnsub();
+
+    gamesInit = false;
+    gamesUnsub = onSnapshot(collection(db, "games"), snap => {
+      if (gamesInit) {
+        snap.docChanges().forEach(c => {
+          if (c.type === "added" && !c.doc.metadata.hasPendingWrites) {
+            playPing();
+            toast("🎮 Mpya imepostiwa: " + (c.doc.data().title || ""));
+          }
+        });
+      }
+      gamesInit = true;
+      games = snap.docs.map(d => ({
+        id: d.id,
+        ...d.data()
+      }));
+
+      renderGames();
+
+      if (isAdmin() && $("#adminGameList")) {
+        renderAdminGameList();
+      }
+    }, e => {
+      console.error("games snapshot:", e);
+      if ($("#gameGrid")) {
+        $("#gameGrid").innerHTML = "Imeshindikana kupakia magemu.";
+      }
+    });
+  } catch (e) {
+    console.error(e);
+  }
+}
+
+
+
+async function shareGame(id) {
+  const g = games.find(x => x.id === id);
+  if (!g) return;
+  const data = {
+    title: g.title,
+    text: g.title + " - SAM GAMING STUDIO",
+    url: location.href.split("#")[0]
+  };
+  try {
+    if (navigator.share) {
+      await navigator.share(data);
+    } else if (navigator.clipboard) {
+      await navigator.clipboard.writeText(data.url);
+      toast("Link imenakiliwa.");
+    }
+  } catch (e) {
+    /* mtumiaji amefunga dirisha la share */
+  }
+}
+
+let payUnsubs = [];
+let payState = { owned: false, status: null };
+let payGameId = null;
+
+function stopPayListeners() {
+  payUnsubs.forEach(u => { if (u) u(); });
+  payUnsubs = [];
+}
+
+function intlPhone(n) {
+  return "+255" + String(n).replace(/^0/, "");
+}
+
+function showGame(id) {
+  if (!canDownloadGame(games.find(x => x.id === id))) { openMemPay(); return; }
+  const g = games.find(x => x.id === id);
+  if (!g) return;
+
+  stopPayListeners();
+  payGameId = g.id;
+  markViewed(g.id);
+  payState = { owned: false, status: null };
+  $("#gameModal").classList.remove("hidden");
+
+  if (!g.paid) {
+    $("#gameDetails").innerHTML = `
+      <h2>${esc(g.title)}</h2>
+      <p>${esc(g.description || "")}</p>
+      <div class="paybox">Gemu hili ni bure.</div>
+      ${gameLinksHTML(g)}`;
+    bindGameActions(g);
+    return;
+  }
+
+  if (!isRegistered()) {
+    renderPaidGame(g);
+    return;
+  }
+
+  // Sikiliza malipo kwa wakati halisi: admin akithibitisha, kitufe cha download kinafunguka papo hapo
+  payUnsubs.push(onSnapshot(
+    doc(db, "entitlements", `${currentUser.uid}_${g.id}`),
+    snap => {
+      payState.owned = snap.exists();
+      renderPaidGame(g);
+    },
+    e => console.error("entitlement:", e)
+  ));
+
+  payUnsubs.push(onSnapshot(
+    query(
+      collection(db, "paymentRequests"),
+      where("uid", "==", currentUser.uid),
+      where("gameId", "==", g.id)
+    ),
+    snap => {
+      const statuses = snap.docs.map(d => d.data().status);
+      if (statuses.includes("pending")) payState.status = "pending";
+      else if (statuses.includes("rejected")) payState.status = "rejected";
+      else payState.status = null;
+      renderPaidGame(g);
+    },
+    e => console.error("requests:", e)
+  ));
+
+  renderPaidGame(g);
+}
+
+function renderPaidGame(g) {
+  const box = $("#gameDetails");
+  if (!box) return;
+
+  const cover = g.imageUrl ? `<img class="gm-cover" src="${esc(g.imageUrl)}" alt="${esc(g.title)}">` : "";
+  const head = `${cover}<h2>${esc(g.title)}</h2><p>${esc(g.description || "")}</p>`;
+
+  if (!isRegistered()) {
+    box.innerHTML = head + `
+      <div class="paybox">Jisajili kwanza ili ulipie gemu hili.</div>
+      <button class="primary" id="gJoin" type="button">INGIA / JISAJILI</button>`;
+    $("#gJoin").onclick = () => openAuth("register");
+    return;
+  }
+
+  if (payState.owned) {
+    box.innerHTML = head + `
+      <div class="paybox">Malipo yako yamethibitishwa. Bonyeza DOWNLOAD hapa chini.</div>
+      <button class="primary" id="paidDl" type="button">⬇ DOWNLOAD</button>`;
+    $("#paidDl").onclick = () => startDownload(g.id, 0);
+    return;
+  }
+
+  if (payState.status === "pending") {
+    box.innerHTML = head + `
+      <div class="paybox">Ombi lako limepokelewa. Admin anathibitisha malipo. Ukithibitishwa, kitufe cha download kitaonekana hapa hapa bila kufunga ukurasa.</div>`;
+    return;
+  }
+
+  const tokens = Number((profile && profile.tokens) || 0);
+  const tokBox = `
+    <div class="tokbox">
+      <div class="tk-ico">🪙</div>
+      <div class="tk-txt">
+        <b>Au tumia Token badala ya pesa</b>
+        <small>Una ${tokens.toLocaleString()}/${TOKEN_PRICE} — mara moja kwa kila akaunti</small>
+      </div>
+      ${tokens >= TOKEN_PRICE
+        ? `<button class="tk-btn" id="tkUse" type="button">TUMIA</button>`
+        : `<button class="tk-btn" id="tkGet" type="button">Pata Token</button>`}
+    </div>`;
+
+  const notice = payState.status === "rejected"
+    ? `<div class="paybox" style="border-color:#ff6b6b">Ombi lako lilikataliwa. Hakikisha picha ya muamala ni sahihi kisha tuma tena.</div>`
+    : "";
+
+  box.innerHTML = head + tokBox + notice + `
+    <div class="paysteps">
+      <b>Jinsi ya kulipia:</b>
+      <ol>
+        <li>Tuma <b>${money(g.price)}</b> kwenda Tigo Pesa, namba <b>${esc(PAY_INFO.number)}</b>, jina <b>${esc(PAY_INFO.name)}</b>.</li>
+        <li>Baada ya kutuma, utapokea SMS ya Tigo Pesa yenye <b>namba ya muamala</b> na <b>jina lako</b>.</li>
+        <li>Andika <b>namba yako ya simu</b> uliyotumia kutuma pesa.</li>
+        <li>Andika <b>jina lako</b> kama lilivyo kwenye SMS.</li>
+        <li>Andika <b>namba ya muamala</b> kutoka kwenye SMS.</li>
+        <li>Piga picha ya SMS hiyo, na uhakikishe picha inaonyesha <b>jina</b>, <b>namba ya muamala</b>, na <b>kiasi</b>.</li>
+        <li>Bonyeza <b>NIMELIPA</b>, kisha subiri admin athibitishe.</li>
+      </ol>
+      <small>Picha isiyoonyesha jina na namba ya muamala haitakubaliwa.</small>
+    </div>
+    <div class="paytable">
+      <div class="payrow"><span>Mtandao</span><b>${esc(PAY_INFO.network)}</b></div>
+      <div class="payrow"><span>Namba</span><b>${esc(PAY_INFO.number)}</b></div>
+      <div class="payrow"><span>Jina</span><b>${esc(PAY_INFO.name)}</b></div>
+      <div class="payrow"><span>Kiasi</span><b>${money(g.price)}</b></div>
+    </div>
+
+    <label>Namba uliyotumia kutuma pesa</label>
+    <input id="payPhone" placeholder="07XXXXXXXX" inputmode="tel">
+
+    <label>Jina lako kama lilivyo kwenye muamala (mfano: Abdul Salai)</label>
+    <input id="payName" placeholder="Jina kamili la mtumaji" autocomplete="off">
+
+    <label>Namba ya muamala (Transaction ID) kutoka SMS ya Tigo Pesa</label>
+    <input id="payTxn" placeholder="mfano: MP123ABC456" autocomplete="off">
+
+    <label>Picha ya 1 — screenshot ya muamala</label>
+    <input id="pay1" type="file" accept="image/*">
+
+    <label>Picha ya 2 — (si lazima)</label>
+    <input id="pay2" type="file" accept="image/*">
+
+    <div class="contactrow">
+      <span>Uthibitisho unachukua muda mrefu?</span>
+      <a class="pill" href="tel:${esc(intlPhone(PAY_INFO.number))}">📞 Piga Simu</a>
+      <a class="pill wa" href="https://wa.me/${esc(intlPhone(PAY_INFO.number).replace("+", ""))}?text=${encodeURIComponent("Habari, nimelipia " + g.title)}" target="_blank" rel="noopener">💬 WhatsApp</a>
+    </div>
+
+    <div class="btnrow">
+      <button class="secondary" type="button" data-close="gameModal">Funga</button>
+      <button class="primary" id="paySend" type="button">NIMELIPA ✓</button>
+    </div>`;
+
+  const tu = $("#tkUse");
+  if (tu) tu.onclick = () => payWithTokens(g);
+  const tg = $("#tkGet");
+  if (tg) tg.onclick = () => {
+    $("#gameModal").classList.add("hidden");
+    openDaily();
+  };
+
+  $("#paySend").onclick = () => submitPayment(g);
+  box.querySelectorAll("[data-close]").forEach(b => { b.onclick = closeGameModal; });
+}
+
+async function payWithTokens(g) {
+  if (!isRegistered()) return openAuth("register");
+  const tokens = Number((profile && profile.tokens) || 0);
+  if (tokens < TOKEN_PRICE) {
+    return toast("Huna tokeni za kutosha (" + tokens + "/" + TOKEN_PRICE + ").");
+  }
+  try {
+    // Kwanza tunafungua gemu (rules zinakagua tokeni), kisha tunatoa tokeni
+    await setDoc(doc(db, "entitlements", currentUser.uid + "_" + g.id), {
+      uid: currentUser.uid,
+      gameId: g.id,
+      viaTokens: true,
+      approvedAt: serverTimestamp()
+    });
+    await setDoc(doc(db, "users", currentUser.uid), { tokens: increment(-TOKEN_PRICE) }, { merge: true });
+    toast("Gemu imefunguliwa kwa tokeni!");
+  } catch (e) {
+    console.error("token pay:", e.code, e.message);
+    toast("KOSA: " + (e.code || "") + " " + e.message);
+  }
+}
+
+function closeGameModal() {
+  stopPayListeners();
+  $("#gameModal").classList.add("hidden");
+}
+
+async function submitPayment(g) {
+  const phone = $("#payPhone").value.trim();
+  const payName = ($("#payName") ? $("#payName").value : "").trim();
+  const txn = ($("#payTxn") ? $("#payTxn").value : "").trim();
+  const f1 = $("#pay1").files[0];
+  const f2 = $("#pay2").files[0];
+
+  if (!/^0\d{9}$/.test(phone)) {
+    return toast("Weka namba sahihi ya simu, mfano 07XXXXXXXX.");
+  }
+  if (payName.length < 3) {
+    return toast("Andika jina lako kama lilivyo kwenye muamala.");
+  }
+  if (txn.length < 6) {
+    return toast("Andika namba ya muamala kutoka SMS ya Tigo Pesa.");
+  }
+  if (!f1) {
+    return toast("Pakia picha ya ujumbe wa muamala.");
+  }
+  if (!isRegistered()) {
+    return openAuth("register");
+  }
+
+  const btn = $("#paySend");
+  btn.disabled = true;
+  btn.textContent = "INAHAKIKI PICHA...";
+
+  try {
+    let res;
+    try {
+      res = await picShowsPayment(f1, txn, payName);
+    } catch (e) {
+      throw new Error("Imeshindikana kusoma picha. Jaribu tena.");
+    }
+    if (!res.txnOk) {
+      throw new Error("Picha haionyeshi namba ya muamala uliyoandika. Tuma picha ya ujumbe wa malipo wa Tigo Pesa.");
+    }
+    if (!res.nameOk) {
+      throw new Error("Picha haionyeshi jina ulilioandika (" + payName + "). Hakikisha jina ni sahihi, au tuma picha iliyo wazi zaidi.");
+    }
+
+    const images = [await compressImage(f1, 800, 0.7)];
+    if (f2) images.push(await compressImage(f2, 800, 0.7));
+
+    const total = images.reduce((n, x) => n + x.length, 0);
+    if (total > 900000) {
+      throw new Error("Picha ni kubwa mno. Tumia screenshot ndogo zaidi.");
+    }
+
+    await addDoc(collection(db, "paymentRequests"), {
+      uid: currentUser.uid,
+      gameId: g.id,
+      gameTitle: g.title,
+      price: g.price,
+      payerName: payName,
+      payerPhone: phone,
+      txn,
+      images,
+      status: "pending",
+      createdAt: serverTimestamp()
+    });
+
+    toast("Ombi limetumwa. Admin atathibitisha.");
+  } catch (e) {
+    console.error("payment:", e.code, e.message);
+    toast("KOSA: " + e.message);
+  } finally {
+    btn.disabled = false;
+    btn.textContent = "NIMELIPA ✓";
+  }
+}
+
+async function download(gameId, idx = 0, preWin = null) {
+  const game = games.find(g => g.id === gameId);
+  if (!game) return toast("Game haipatikani.");
+  if (!isRegistered()) {
+    toast("Jisajili au ingia kwanza ili upakue.");
+    openAuth("register");
+    return;
+  }
+  if (!canDownloadGame(game)) {
+    openMemberWall();
+    return;
+  }
+
+  const w = preWin || window.open("", "_blank");
+  let urls = [];
+  try {
+    urls = await fetchLinks(gameId);
+  } catch (e) {
+    if (w) w.close();
+    return toast("Huruhusiwi kupakua: " + (e.code || e.message));
+  }
+  const url = urls[idx] || urls[0] || "";
+  if (!url) {
+    if (w) w.close();
+    return toast("Link ya download haipatikani.");
+  }
+  if (w) w.location.href = url;
+  else window.open(url, "_blank");
+
+  if (!isAdmin()) {
+    try { await recordView(game); } catch (e) { console.error("view:", e.code, e.message); }
+  }
+  armDownloadTracking(gameId);
+}
+
+/* ---------- Maoni ---------- */
+
+let cmUnsub = null;
+let cmGameId = null;
+
+function openComments(gameId) {
+  const g = games.find(x => x.id === gameId);
+  if (!g) return;
+
+  cmGameId = gameId;
+  $("#cmTitle").textContent = "Maoni: " + g.title;
+  $("#commentsModal").classList.remove("hidden");
+
+  $("#cmSend").onclick = sendComment;
+  $("#cmInput").onkeydown = e => { if (e.key === "Enter") sendComment(); };
+
+  if (cmUnsub) cmUnsub();
+  cmUnsub = onSnapshot(
+    query(collection(db, "comments"), where("gameId", "==", gameId)),
+    snap => {
+      const list = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+      list.sort((a, b) => {
+        const ta = a.createdAt && a.createdAt.toMillis ? a.createdAt.toMillis() : Date.now();
+        const tb = b.createdAt && b.createdAt.toMillis ? b.createdAt.toMillis() : Date.now();
+        return ta - tb;
+      });
+      renderComments(list, gameId);
+    },
+    e => {
+      console.error("comments:", e);
+      $("#cmList").innerHTML = '<div class="muted">Imeshindikana kupakia maoni: ' + esc(e.message) + "</div>";
+    }
+  );
+}
+
+function renderComments(list, gameId) {
+  const box = $("#cmList");
+  if (!box) return;
+
+  box.innerHTML = list.length
+    ? list.map(c => {
+        const canDelete = isAdmin() || (currentUser && c.uid === currentUser.uid);
+        return `
+          <div class="cm-item">
+            <strong>${esc(c.name || "Mteja")}</strong>
+            <small>${esc(fmtDate(c.createdAt))}</small>
+            <p>${esc(c.text)}</p>
+            ${canDelete ? `<button class="cm-del" data-cmdel="${esc(c.id)}" type="button">Futa</button>` : ""}
+          </div>`;
+      }).join("")
+    : '<div class="muted">Bado hakuna maoni. Kuwa wa kwanza kuandika!</div>';
+
+  box.querySelectorAll("[data-cmdel]").forEach(b => {
+    b.onclick = () => deleteComment(b.dataset.cmdel, gameId);
+  });
+}
+
+async function sendComment() {
+  const input = $("#cmInput");
+  const text = input.value.trim();
+  if (!text) return;
+
+  if (!isRegistered()) {
+    $("#commentsModal").classList.add("hidden");
+    toast("Jisajili kwanza ili uandike maoni.");
+    openAuth("register");
+    return;
+  }
+
+  if (text.length > 500) {
+    return toast("Maoni ni marefu mno (herufi 500 kiwango cha juu).");
+  }
+
+  input.value = "";
+
+  try {
+    await addDoc(collection(db, "comments"), {
+      gameId: cmGameId,
+      uid: currentUser.uid,
+      name: (profile && profile.name) || "Mteja",
+      text,
+      createdAt: serverTimestamp()
+    });
+
+    await updateDoc(doc(db, "games", cmGameId), { commentCount: increment(1) });
+
+  } catch (e) {
+    input.value = text;
+    toast("Maoni hayakutumwa: " + e.message);
+  }
+}
+
+async function deleteComment(id, gameId) {
+  if (!confirm("Futa maoni haya?")) return;
+
+  try {
+    await deleteDoc(doc(db, "comments", id));
+    await updateDoc(doc(db, "games", gameId), { commentCount: increment(-1) });
+    toast("Maoni yamefutwa.");
+  } catch (e) {
+    toast("KOSA: " + e.message);
+  }
+}
+
+/* ---------- Admin ---------- */
+
+function stopAdminListeners() {
+  adminUnsubs.forEach(u => { if (u) u(); });
+  adminUnsubs = [];
+  if (threadUnsub) {
+    threadUnsub();
+    threadUnsub = null;
+  }
+}
+
+function showAdmin() {
+  const modal = $("#adminModal");
+  const area = $("#adminArea");
+
+  if (!area) {
+    console.error("Kipengele #adminArea hakipo kwenye HTML.");
+    return toast("Hitilafu: #adminArea haipo kwenye ukurasa.");
+  }
+
+  if (modal) modal.classList.remove("hidden");
+
+  if (isAdmin()) {
+    adminDashboard();
+    return;
+  }
+
+  area.innerHTML = `
+    <h2>SAM ADMIN LOGIN</h2>
+    <p class="muted">Sehemu ya mmiliki pekee.</p>
+    <label>Email ya Admin</label>
+    <input id="adminEmail" type="email" placeholder="Email">
+    <label>Password</label>
+    <input id="adminPass" type="password" placeholder="Password">
+    <button class="primary" id="adminLogin" type="button">INGIA</button>
+    <div id="loginMsg" class="loginmsg"></div>
+  `;
+
+  $("#adminLogin").onclick = async () => {
+    const email = $("#adminEmail").value.trim();
+    const password = $("#adminPass").value;
+    const msg = $("#loginMsg");
+
+    if (!email || !password) {
+      msg.textContent = "Weka Email na Password.";
+      return;
+    }
+
+    msg.textContent = "Inaingia...";
+
+    try {
+      const result = await signInWithEmailAndPassword(auth, email, password);
+
+      if (result.user.uid !== ADMIN_UID) {
+        await signOut(auth);
+        msg.textContent = "Hii si akaunti ya Admin. (UID: " + result.user.uid + ")";
+        return;
+      }
+
+      adminDashboard();
+
+    } catch (e) {
+      console.error("admin login:", e.code, e.message);
+      msg.textContent = "KOSA: " + authErrorText(e) + " (" + (e.code || "") + ")";
+    }
+  };
+}
+
+function adminDashboard() {
+  $("#adminArea").innerHTML = `
+    <h2>SAM ADMIN PANEL</h2>
+    <p class="muted">Usimamizi wa magemu, malipo, mazungumzo na wateja.</p>
+
+    <div class="regbanner">
+      <div class="rb-label">👥 WATEJA WALIOJISAJILI</div>
+      <div class="rb-num" id="regCount">…</div>
+      <div class="rb-sub">Idadi hii inajisasisha yenyewe. Bonyeza WATEJA kuona orodha.</div>
+      <div id="diag" class="rb-sub" style="margin-top:8px;text-align:left"></div>
+      <button class="secondary" id="diagBtn" type="button" style="margin-top:8px">JARIBU TENA</button>
+    </div>
+
+    <div class="bal-box">
+      <h3>📊 TAKWIMU NA MAPATO HALISI</h3>
+      <div id="balanceCard">Inapakia...</div>
+    </div>
+
+    <div class="tabs">
+      <button class="secondary" id="tabGames" type="button">MAGEMU</button>
+      <button class="secondary" id="tabChat" type="button">CHAT</button>
+      <button class="secondary" id="tabNotes" type="button">TAARIFA</button>
+      <button class="secondary" id="tabUsers" type="button">WATEJA</button>
+      <button class="secondary" id="tabReq" type="button">OMBI</button>
+      <button class="secondary" id="tabMem" type="button">WANACHAMA</button>
+      <button class="secondary" id="adminLogout" type="button">TOKA</button>
+    </div>
+    <div id="adminContent"></div>
+  `;
+
+  $("#tabGames").onclick = adminGames;
+  $("#tabChat").onclick = adminChats;
+  $("#tabNotes").onclick = adminNotices;
+  $("#tabUsers").onclick = adminUsers;
+  $("#tabReq").onclick = adminRequests;
+  $("#tabMem").onclick = adminMembers;
+
+  $("#adminLogout").onclick = async () => {
+    stopAdminListeners();
+    stopWallet();
+    stopRegCount();
+    await signOut(auth);
+    showAdmin();
+  };
+
+  startRegCount();
+  loadStats();
+  adminGames();
+  $("#diagBtn").onclick = runAdminDiag;
+  runAdminDiag();
+}
+
+function adminGames() {
+  stopAdminListeners();
+
+  $("#adminContent").innerHTML = `
+    <h3>ONGEZA GAME AU MOVIE</h3>
+    <label>Aina</label>
+    <select id="gKind">
+      <option value="game">GAME</option>
+      <option value="movie">MOVIE</option>
+    </select>
+
+    <label>Jina</label>
+    <input id="gTitle" placeholder="Jina">
+
+    <label>Jamii (kwa game)</label>
+    <select id="gCat">
+      <option>PPSSPP</option>
+      <option>Android</option>
+      <option>PC</option>
+    </select>
+
+    <label>Maelezo</label>
+    <textarea id="gDesc"></textarea>
+
+    <label>Bei (0 = bure)</label>
+    <input id="gPrice" type="number" min="0">
+
+    <label>Picha (chagua kutoka simu)</label>
+    <input id="gImageFile" type="file" accept="image/*">
+    <img id="gPreview" alt="" style="display:none;max-width:100%;border-radius:8px;margin-bottom:10px">
+
+    <label>AU URL ya picha (hiari)</label>
+    <input id="gImage" placeholder="https://...">
+
+    <label>Google Drive Download Link</label>
+    <textarea id="gLinks" placeholder="Bandika link moja kwa kila mstari (1, 2, 3 au zaidi)" style="min-height:90px"></textarea>
+    <label>Video ya jinsi ya kuseti (YouTube, si lazima)</label>
+    <input id="gVideo" type="url" placeholder="https://www.youtube.com/watch?v=...">
+
+    <button class="primary" id="saveGame" type="button">HIFADHI</button>
+
+    <h3>YALIYOPO</h3>
+    <button class="secondary" id="migrateBtn" type="button">🔒 LINDA LINKS ZA ZAMANI</button>
+    <div id="adminGameList"></div>
+  `;
+
+  $("#saveGame").onclick = saveGame;
+  $("#migrateBtn").onclick = migrateLinks;
+
+  $("#gImageFile").onchange = async () => {
+    const f = $("#gImageFile").files[0];
+    const p = $("#gPreview");
+    if (!f) { p.style.display = "none"; return; }
+    try {
+      p.src = await compressImage(f);
+      p.style.display = "block";
+    } catch (e) {
+      toast(e.message);
+    }
+  };
+
+  renderAdminGameList();
+}
+
+function renderAdminGameList() {
+  const box = $("#adminGameList");
+  if (!box) return;
+
+  box.innerHTML = games.length
+    ? games.map(g => `
+      <div class="admin-list">
+        <strong>${g.kind === "movie" ? "🎬 " : "🎮 "}${esc(g.title)}</strong>
+        <small>${g.paid ? money(g.price) : "BURE"} • 👁 ${Number(g.views || 0)} • ⬇ ${Number(g.downloads || 0)}</small>
+        <button class="danger" data-delete-game="${esc(g.id)}" type="button">FUTA</button>
+      </div>`).join("")
+    : '<div class="muted">Hakuna bado.</div>';
+
+  box.querySelectorAll("[data-delete-game]").forEach(button => {
+    button.onclick = () => deleteGame(button.dataset.deleteGame);
+  });
+}
+
+function compressImage(file, maxW = 480, quality = 0.72) {
+  return new Promise((resolve, reject) => {
+    const url = URL.createObjectURL(file);
+    const img = new Image();
+    img.onload = () => {
+      const ratio = Math.min(1, maxW / img.width);
+      const w = Math.round(img.width * ratio);
+      const h = Math.round(img.height * ratio);
+      const cv = document.createElement("canvas");
+      cv.width = w;
+      cv.height = h;
+      cv.getContext("2d").drawImage(img, 0, 0, w, h);
+      URL.revokeObjectURL(url);
+      resolve(cv.toDataURL("image/jpeg", quality));
+    };
+    img.onerror = () => {
+      URL.revokeObjectURL(url);
+      reject(new Error("Picha haisomeki. Jaribu picha nyingine."));
+    };
+    img.src = url;
+  });
+}
+
+async function deleteGame(id) {
+  try {
+    if (!isAdmin()) {
+      alert("Huruhusiwi kufuta gemu. Ingia kama Admin.");
+      return;
+    }
+
+    const game = games.find(g => g.id === id);
+    if (!game) {
+      alert("Gemu halijapatikana.");
+      return;
+    }
+
+    if (!confirm("Una uhakika unataka kufuta " + game.title + "?")) return;
+
+    await deleteDoc(doc(db, "games", id));
+    toast("Gemu limefutwa.");
+
+  } catch (error) {
+    console.error("DELETE ERROR:", error);
+    alert("IMESHINDIKANA KUFUTA GEMU:\n" + (error.code || "") + "\n" + error.message);
+  }
+}
+
+async function saveGame() {
+  const title = $("#gTitle").value.trim();
+  const links = $("#gLinks").value.split(/\s+/).map(x => x.trim()).filter(x => /^https?:\/\//i.test(x));
+  const setupVideo = $("#gVideo") ? $("#gVideo").value.trim() : "";
+  const price = Number($("#gPrice").value || 0);
+  const kind = $("#gKind").value === "movie" ? "movie" : "game";
+
+  if (!title || links.length === 0) {
+    return toast("Weka jina na angalau link moja ya download (inayoanza na https://).");
+  }
+  if (!isAdmin()) {
+    return toast("Hujaingia kama Admin. Ingia tena kwa Email na Password.");
+  }
+
+  try {
+    const id = crypto.randomUUID();
+
+    let imageUrl = $("#gImage").value.trim();
+    const imgFile = $("#gImageFile") && $("#gImageFile").files[0];
+    if (imgFile) {
+      imageUrl = await compressImage(imgFile);
+    }
+    if (imageUrl.length > 700000) {
+      return toast("Picha ni kubwa mno. Chagua ndogo zaidi.");
+    }
+
+    await setDoc(doc(db, "gameLinks", id), { urls: links });
+
+    await setDoc(doc(db, "games", id), {
+      title,
+      kind,
+      category: $("#gCat").value,
+      description: $("#gDesc").value.trim(),
+      price,
+      paid: price > 0,
+      imageUrl,
+      linkCount: links.length,
+      setupVideo,
+      views: 0,
+      downloads: 0,
+      commentCount: 0,
+      createdAt: serverTimestamp()
+    });
+
+    await addDoc(collection(db, "notifications"), {
+      title: kind === "movie" ? "Movie mpya imepostiwa" : "Game mpya imepostiwa",
+      body: title,
+      image: imageUrl.length < 300000 ? imageUrl : "",
+      gameId: id,
+      kind: "game",
+      likeCount: 0,
+      commentCount: 0,
+      createdAt: serverTimestamp()
+    });
+
+    toast("Imehifadhiwa.");
+    adminGames();
+  } catch (e) {
+    console.error("saveGame error:", e.code, e.message);
+    toast("KOSA: " + (e.code || "") + " " + e.message);
+  }
+}
+
+/* ---------- Admin: chat ---------- */
+
+function adminChats() {
+  stopAdminListeners();
+
+  $("#adminContent").innerHTML = `
+    <h3>MAZUNGUMZO YA WATEJA</h3>
+    <div id="threadList" class="threads"></div>
+    <div id="threadBox"></div>
+  `;
+
+  const unsub = onSnapshot(
+    query(collection(db, "chats"), orderBy("lastAt", "desc")),
+    snap => {
+      const list = $("#threadList");
+      if (!list) return;
+
+      list.innerHTML = snap.docs.length
+        ? snap.docs.map(d => {
+            const c = d.data();
+            const name = c.name || "Mteja";
+            return `
+              <button class="thread-item" data-uid="${esc(d.id)}" data-name="${esc(name)}" type="button">
+                <strong>${esc(name)}</strong>
+                <small>${esc(c.email || "")}</small>
+                <small>${esc(c.lastText || "")}</small>
+                ${c.unreadAdmin ? `<span class="unread">${c.unreadAdmin}</span>` : ""}
+              </button>`;
+          }).join("")
+        : '<div class="muted">Hakuna mazungumzo bado.</div>';
+
+      list.querySelectorAll("[data-uid]").forEach(b => {
+        b.onclick = () => openAdminPanelThread(b.dataset.uid, b.dataset.name);
+      });
+    },
+    e => {
+      console.error("chats list:", e);
+      const list = $("#threadList");
+      if (list) list.innerHTML = "Imeshindikana kupakia mazungumzo: " + esc(e.message);
+    }
+  );
+
+  adminUnsubs.push(unsub);
+}
+
+function openAdminPanelThread(uid, name) {
+  if (threadUnsub) {
+    threadUnsub();
+    threadUnsub = null;
+  }
+
+  $("#threadBox").innerHTML = `
+    <h3>MAZUNGUMZO NA ${esc(name)}</h3>
+    <div id="chatMsgs" class="msgs"></div>
+    <div class="chatform">
+      <input id="replyInput" placeholder="Jibu ujumbe...">
+      <button class="primary" id="replySend" type="button">TUMA</button>
+    </div>
+  `;
+
+  setDoc(doc(db, "chats", uid), { unreadAdmin: 0 }, { merge: true })
+    .catch(e => console.error("mark read:", e));
+
+  threadUnsub = onSnapshot(
+    query(collection(db, "chats", uid, "messages"), orderBy("createdAt", "asc")),
+    snap => {
+      renderMessages($("#chatMsgs"), snap.docs.map(d => d.data()), "admin");
+    },
+    e => toast("Ujumbe haukupakiwa: " + e.message)
+  );
+
+  $("#replySend").onclick = () => sendAdminReply(uid);
+  $("#replyInput").onkeydown = e => { if (e.key === "Enter") sendAdminReply(uid); };
+}
+
+async function sendAdminReply(uid) {
+  const input = $("#replyInput");
+  const text = input.value.trim();
+  if (!text) return;
+
+  input.value = "";
+
+  try {
+    await addDoc(collection(db, "chats", uid, "messages"), {
+      uid,
+      from: "admin",
+      text,
+      createdAt: serverTimestamp()
+    });
+
+    await setDoc(doc(db, "chats", uid), {
+      lastText: text,
+      lastAt: serverTimestamp(),
+      unreadAdmin: 0
+    }, { merge: true });
+
+  } catch (e) {
+    input.value = text;
+    toast("Jibu halikutumwa: " + e.message);
+  }
+}
+
+/* ---------- Admin: malipo ---------- */
+
+let paymentsFilter = "all";
+let lastPayments = [];
+let payUnsubAdmin = null;
+
+const PAY_STATUS_TXT = {
+  pending: "⏳ Inasubiri",
+  approved: "✅ Imethibitishwa",
+  rejected: "❌ Imekataliwa"
+};
+
+function renderPaymentsNow() {
+  const box = $("#pList");
+  if (!box) return;
+
+  const counts = { pending: 0, approved: 0, rejected: 0 };
+  lastPayments.forEach(p => { if (counts[p.status] !== undefined) counts[p.status]++; });
+  const cEl = $("#pCounts");
+  if (cEl) cEl.textContent = `Zinasubiri: ${counts.pending} • Zimethibitishwa: ${counts.approved} • Zimekataliwa: ${counts.rejected} • Jumla: ${lastPayments.length}`;
+
+  document.querySelectorAll("[data-pf]").forEach(b => b.classList.toggle("on", b.dataset.pf === paymentsFilter));
+
+  const list = paymentsFilter === "all" ? lastPayments : lastPayments.filter(p => p.status === paymentsFilter);
+  box.innerHTML = list.length
+    ? list.map(p => `
+        <div class="admin-list">
+          <strong>${esc(p.gameTitle || "")} — ${money(p.price)}</strong>
+          <small>Mteja: ${esc(p.payerName || "")} • Simu: ${esc(p.payerPhone || "")}</small>
+          <small>Muamala: ${esc(p.txn || "haukuandikwa")}</small>
+          <small>Tarehe: ${esc(fmtDateTime(p.createdAt) || "")} • Hali: ${esc(PAY_STATUS_TXT[p.status] || p.status)}</small>
+          <div class="shots">${(p.images || []).map(src => `<img src="${src}" alt="Picha ya muamala">`).join("")}</div>
+          ${p.status === "approved" ? `<button class="danger" data-undo="${esc(p.id)}" type="button">BATILISHA UTHIBITISHO</button>` : ""}
+          ${p.status === "pending" ? `
+            <button class="primary" data-approve="${esc(p.id)}" type="button">THIBITISHA</button>
+            <button class="danger" data-reject="${esc(p.id)}" type="button">KATAA</button>` : ""}
+        </div>`).join("")
+    : '<div class="muted">Hakuna ombi kwenye kundi hili.</div>';
+
+  box.querySelectorAll("[data-approve]").forEach(b => { b.onclick = () => reviewAny(b.dataset.approve, true); });
+  box.querySelectorAll("[data-reject]").forEach(b => { b.onclick = () => reviewAny(b.dataset.reject, false); });
+  box.querySelectorAll("[data-undo]").forEach(b => { b.onclick = () => undoPayment(b.dataset.undo); });
+}
+
+function adminPayments() {
+  stopAdminListeners();
+  if (payUnsubAdmin) { payUnsubAdmin(); payUnsubAdmin = null; }
+
+  $("#adminContent").innerHTML = `
+    <h3>MAOMBI YA MALIPO (YOTE)</h3>
+    <div id="pCounts" class="muted" style="margin-bottom:8px">Inapakia...</div>
+    <div class="tabs">
+      <button class="secondary" data-pf="all" type="button">YOTE</button>
+      <button class="secondary" data-pf="pending" type="button">YANASUBIRI</button>
+      <button class="secondary" data-pf="approved" type="button">YALIYOTHIBITISHWA</button>
+      <button class="secondary" data-pf="rejected" type="button">YALIYOKATALIWA</button>
+    </div>
+    <div id="pList" style="margin-top:10px"></div>
+  `;
+
+  document.querySelectorAll("[data-pf]").forEach(b => {
+    b.onclick = () => {
+      paymentsFilter = b.dataset.pf;
+      renderPaymentsNow();
+    };
+  });
+
+  payUnsubAdmin = onSnapshot(
+    query(collection(db, "paymentRequests"), orderBy("createdAt", "desc"), limit(200)),
+    snap => {
+      lastPayments = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+      renderPaymentsNow();
+    },
+    e => {
+      console.error("payments:", e.code, e.message);
+      const box = $("#pList");
+      if (box) box.innerHTML = '<div class="muted">Imeshindikana kupakia malipo (' + esc(e.code || "") + "): " + esc(e.message) + "</div>";
+    }
+  );
+}
+
+async function reviewPayment(id, approve) {
+  try {
+    const r = await getDoc(doc(db, "paymentRequests", id));
+    if (!r.exists()) return;
+
+    const data = r.data();
+
+    await updateDoc(doc(db, "paymentRequests", id), {
+      status: approve ? "approved" : "rejected",
+      reviewedAt: serverTimestamp()
+    });
+
+    if (approve) {
+      if (data.kind === "store") {
+        await setDoc(doc(db, "sellers", data.uid), {
+          name: data.payerName || "Mteja",
+          active: true,
+          approvedAt: serverTimestamp()
+        });
+      } else {
+        await setDoc(doc(db, "entitlements", `${data.uid}_${data.gameId}`), {
+          uid: data.uid,
+          gameId: data.gameId,
+          approvedAt: serverTimestamp()
+        });
+      }
+    }
+
+    toast(approve ? "MALIPO YAMETHIBITISHWA" : "OMBI LIMEKATALIWA");
+    adminPayments();
+
+  } catch (e) {
+    toast(e.message);
+  }
+}
+
+
+/* ================= v12: carousel, token, jumuiya, duka, movie, watazamaji ================= */
+
+let slideIdx = 0;
+let slideTimer = null;
+let groupUnsub = null;
+let vwUnsub = null;
+let storeUnsubs = [];
+let sellerState = { active: false, pending: false, rejected: false };
+let products = [];
+
+function tsOf(g) {
+  return g && g.createdAt && g.createdAt.toMillis ? g.createdAt.toMillis() : 0;
+}
+
+function injectStyles2() {
+  if (!$("#isAdminPage")) return; // website inatumia index.html tu
+  if (document.getElementById("medico-v12-style")) return;
+  const st = document.createElement("style");
+  st.id = "medico-v12-style";
+  st.textContent = `
+    .bub.adm{border:1px solid #ffd54a;background:rgba(255,213,74,.10);color:#fff7d6}
+    .bub.adm small{color:#ffd54a}
+    .wa-btn{display:inline-block;margin-top:10px;background:#25d366;color:#fff;padding:9px 12px;border-radius:10px;font-weight:800;font-size:.8rem;text-decoration:none}
+    .vw-row{padding:8px 10px;border-bottom:1px solid rgba(255,255,255,.08);font-size:.86rem}
+    .pcard textarea{width:100%;padding:10px;margin:6px 0 10px;background:rgba(10,5,35,.85);color:#f5f7fb;border:1px solid rgba(25,211,255,.3);border-radius:10px;font-size:.88rem}
+    .pcard h3{font-size:1rem}
+    .bal-box{background:rgba(7,2,26,.6);border:1px solid rgba(255,213,74,.45);border-radius:14px;padding:14px 16px;margin:12px 0;box-shadow:0 0 16px rgba(255,213,74,.12)}
+    .bal-box h3{color:#ffd54a;font-size:.85rem;letter-spacing:.06em;margin:0 0 6px}
+    .bal-total{font-size:1.7rem;font-weight:900;color:#ffd54a;margin:4px 0 10px}
+    .bal-row{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.1);font-size:.86rem}
+    .bal-row:last-child{border-bottom:0}
+    .bal-row b{color:#fff}
+  `;
+  document.head.appendChild(st);
+}
+
+/* ---------- Kadi za magemu/movie ---------- */
+
+function cardHTML(g) {
+  return `
+    <article class="game-card ${isNewGame(g) ? "isnew" : ""}" data-gid="${esc(g.id)}">
+      <div class="cover-wrap card-open" data-game="${esc(g.id)}">
+        <img class="cover" loading="lazy" alt="${esc(g.title)}"
+          src="${esc(g.imageUrl || "https://placehold.co/640x360/20324a/ffffff?text=SAM+GAMING")}">
+        <span class="badge ${g.paid ? "paid" : ""}">${g.paid ? money(g.price) : "BURE"}</span>
+        ${isNewGame(g) ? '<span class="newtag">MPYA</span>' : ""}
+      </div>
+      <div class="game-info">
+        <h3 class="card-open" data-game="${esc(g.id)}">${esc(g.title)}</h3>
+        ${fmtDate(g.createdAt) ? `<small class="date">${fmtDate(g.createdAt)}</small>` : ""}
+        <p>${esc(g.description || "Download na ufurahie.")}</p>
+        <div class="chips"><span class="chip">${esc(g.category || "")}</span></div>
+        <button class="dl-btn" data-dl-start="${esc(g.id)}" type="button">${!canDownloadGame(g) ? "🔒 LIPIA" : "⬇ DOWNLOAD"}</button>
+        <div class="card-actions">
+          <button class="dl-count" data-dl="${esc(g.id)}" type="button">⬇ ${Number(g.downloads || 0)} waliodownload</button>
+          <button class="maoni-btn" data-comments="${esc(g.id)}" type="button">💬 Maoni (${Number(g.commentCount || 0)})</button>
+          <button class="fav-btn ${favSet.has(g.id) ? "on" : ""}" data-fav="${esc(g.id)}" type="button">${favSet.has(g.id) ? "♥" : "♡"}</button>
+          <button class="share-game" data-share="${esc(g.id)}" type="button">Share</button>
+        </div>
+      </div>
+    </article>`;
+}
+
+function bindCards() {
+  document.querySelectorAll("[data-game]").forEach(b => {
+    b.onclick = () => {
+      const g = games.find(x => x.id === b.dataset.game);
+      if (!canDownloadGame(g)) {
+        openMemPay();
+        return;
+      }
+      showGame(b.dataset.game);
+    };
+  });
+  document.querySelectorAll("[data-share]").forEach(b => { b.onclick = () => shareGame(b.dataset.share); });
+  document.querySelectorAll("[data-comments]").forEach(b => { b.onclick = () => openComments(b.dataset.comments); });
+  document.querySelectorAll("[data-dl]").forEach(b => { b.onclick = () => openViewers(b.dataset.dl, true); });
+  document.querySelectorAll("[data-dl-start]").forEach(b => { b.onclick = () => startDownload(b.dataset.dlStart); });
+  document.querySelectorAll("[data-fav]").forEach(b => { b.onclick = () => toggleFav(b.dataset.fav); });
+}
+
+function renderGames() {
+  renderCarousel();
+  renderToken();
+  if (!$("#search")) return;
+
+  const term = $("#search").value.toLowerCase();
+  const textOk = g => (`${g.title} ${g.description} ${g.category}`).toLowerCase().includes(term);
+  const catOk = g =>
+    activeFilter === "all" ||
+    g.category === activeFilter ||
+    (Array.isArray(g.tags) && g.tags.includes(activeFilter));
+
+  // Games za bure: zinaonekana kwenye Zote na kwenye kategoria zote.
+  // Games za kulipia: zinaonekana kwenye sehemu ya LIPIA pekee.
+  const homeList = games.filter(g =>
+    g.kind !== "movie" && textOk(g) && (activeFilter === "all" || g.category === activeFilter)
+  );
+
+  const movieList = games.filter(g => g.kind === "movie" && textOk(g) && catOk(g));
+
+  if ($("#gameGrid")) {
+    $("#gameGrid").innerHTML = homeList.length
+      ? homeList.map(cardHTML).join("")
+      : '<div class="empty">Hakuna gemu hapa bado.</div>';
+  }
+  if ($("#movieGrid")) {
+    $("#movieGrid").innerHTML = movieList.length
+      ? movieList.map(cardHTML).join("")
+      : '<div class="empty">Hakuna movie bado.</div>';
+  }
+  bindCards();
+  observeCards();
+}
+
+/* ---------- Carousel ---------- */
+
+function showSlide() {
+  const sl = document.querySelectorAll("#carousel .slide");
+  if (!sl.length) return;
+  slideIdx = (slideIdx + sl.length) % sl.length;
+  sl.forEach((el, i) => el.classList.toggle("on", i === slideIdx));
+  document.querySelectorAll("#carousel .dot").forEach((d, i) => d.classList.toggle("on", i === slideIdx));
+
+  const active = sl[slideIdx];
+  if (active && active.dataset.slideGid) markViewed(active.dataset.slideGid);
+}
+
+function moveSlide(step) {
+  slideIdx += step;
+  showSlide();
+}
+
+function renderCarousel() {
+  const box = $("#carousel");
+  if (!box) return;
+
+  const top = games.filter(g => g.paid && g.imageUrl).sort((a, b) => tsOf(b) - tsOf(a)).slice(0, 5);
+  if (!top.length) {
+    box.innerHTML = '<div class="empty">Hakuna gemu bado.</div>';
+    return;
+  }
+
+  box.innerHTML = top.map(g => `
+    <div class="slide" data-slide-gid="${esc(g.id)}">
+      <img src="${esc(g.imageUrl)}" alt="${esc(g.title)}">
+      <div class="slide-info">
+        <span class="trend">🔥 Trending</span>
+        <h3>${esc(g.title)}</h3>
+        <button class="slide-btn" data-game="${esc(g.id)}" type="button">LIPIA ${money(g.price)}</button>
+      </div>
+    </div>`).join("") + `
+    <button class="arrow l" type="button" aria-label="Nyuma">‹</button>
+    <button class="arrow r" type="button" aria-label="Mbele">›</button>
+    <div class="dots">${top.map((_, i) => `<span class="dot" data-dot="${i}"></span>`).join("")}</div>`;
+
+  box.querySelector(".arrow.l").onclick = () => moveSlide(-1);
+  box.querySelector(".arrow.r").onclick = () => moveSlide(1);
+  box.querySelectorAll("[data-dot]").forEach(d => {
+    d.onclick = () => { slideIdx = Number(d.dataset.dot); showSlide(); };
+  });
+  box.querySelectorAll("[data-game]").forEach(b => { b.onclick = () => { const g = games.find(x => x.id === b.dataset.game); if (!canDownloadGame(g)) { openMemberWall(); return; } showGame(b.dataset.game); }; });
+
+  showSlide();
+  if (!slideTimer) slideTimer = setInterval(() => moveSlide(1), 4000);
+}
+
+/* ---------- Token ya admin (kila mtazamo wa mtumiaji aliyesajiliwa = token 1) ---------- */
+
+function renderToken() {
+  const bar = $("#tokenBar");
+  if (bar) bar.classList.add("hidden");
+}
+
+/* ---------- Mionekano na watazamaji ---------- */
+
+async function recordView(g) {
+  if (!isRegistered() || isAdmin()) return;
+
+  try {
+    const ref = doc(db, "games", g.id, "viewers", currentUser.uid);
+    const snap = await getDoc(ref);
+    if (snap.exists() && snap.data().viewed) return;
+
+    await setDoc(ref, {
+      name: (profile && profile.name) || "Mteja",
+      viewed: true,
+      downloaded: snap.exists() ? !!snap.data().downloaded : false,
+      at: serverTimestamp()
+    }, { merge: true });
+
+    await updateDoc(doc(db, "games", g.id), { views: increment(1) });
+
+    await setDoc(doc(db, "users", currentUser.uid),
+      { tokens: increment(TOKEN_PER_VIEW) }, { merge: true });
+
+  } catch (e) {
+    console.error("view:", e.code, e.message);
+  }
+}
+
+function openViewers(gameId, onlyDl = false) {
+  const g = games.find(x => x.id === gameId);
+  if (!g) return;
+
+  $("#vwTitle").textContent = (onlyDl ? "Waliodownload: " : "Watazamaji: ") + g.title;
+  $("#viewersModal").classList.remove("hidden");
+
+  if (vwUnsub) vwUnsub();
+  vwUnsub = onSnapshot(collection(db, "games", gameId, "viewers"), snap => {
+    const list = snap.docs.map(d => d.data());
+    const watched = list.filter(x => x.viewed);
+    const dl = list.filter(x => x.downloaded);
+    const rows = arr => arr.length
+      ? arr.map(x => `<div class="vw-row">${esc(x.name || "Mteja")}</div>`).join("")
+      : '<div class="muted">Bado hakuna.</div>';
+
+    $("#vwBody").innerHTML = onlyDl
+      ? `<h3>⬇ Waliodownload (${dl.length})</h3>${rows(dl)}`
+      : `<h3>👁 Waliotazama (${watched.length})</h3>${rows(watched)}<h3>⬇ Waliodownload (${dl.length})</h3>${rows(dl)}`;
+  }, e => {
+    $("#vwBody").innerHTML = '<div class="muted">' + esc(e.message) + "</div>";
+  });
+}
+
+/* ---------- Jumuiya (chat ya kikundi) ---------- */
+
+function stopGroup() {
+  if (groupUnsub) {
+    groupUnsub();
+    groupUnsub = null;
+  }
+}
+
+function renderGroup(box, msgs) {
+  box.innerHTML = msgs.length
+    ? msgs.map(m => {
+        const mine = !!currentUser && m.uid === currentUser.uid;
+        const isAd = m.from === "admin";
+        return `<div class="bub ${mine ? "me" : ""} ${isAd ? "adm" : ""}"><small>${isAd ? "👑 Admin" : esc(m.name || "Mteja")}</small>${esc(m.text)}</div>`;
+      }).join("")
+    : '<div class="muted">Hakuna ujumbe bado. Anza mazungumzo!</div>';
+  box.scrollTop = box.scrollHeight;
+}
+
+function stopPrivate() {
+  if (privateUnsub) { privateUnsub(); privateUnsub = null; }
+  if (threadListUnsub) { threadListUnsub(); threadListUnsub = null; }
+  if (adminMsgUnsub) { adminMsgUnsub(); adminMsgUnsub = null; }
+}
+
+function setChatMode(mode) {
+  chatMode = mode;
+  document.querySelectorAll("[data-chat]").forEach(b => {
+    b.classList.toggle("on", b.dataset.chat === mode);
+  });
+  const inp = $("#chatInput");
+  if (inp) {
+    inp.placeholder = mode === "group" ? "Andika kwenye jumuiya..." : "Andika ujumbe kwa Admin...";
+  }
+  startUserChat();
+}
+
+function startUserChat() {
+  stopGroup();
+  stopPrivate();
+
+  const box = $("#chatMsgs");
+  const head = $("#chatHead");
+  const list = $("#threadList");
+  const inp = $("#chatInput");
+
+  if (list) { list.classList.add("hidden"); list.innerHTML = ""; }
+  if (head) head.textContent = "Jumuiya ya SAM";
+  if (inp) inp.placeholder = "Andika ujumbe kwenye jumuiya...";
+  if (!box) return;
+
+  if (!isRegistered()) {
+    box.innerHTML = '<div class="muted">Jisajili au ingia ili kuchati kwenye jumuiya.</div>';
+    return;
+  }
+
+  groupInit = false;
+  groupUnsub = onSnapshot(
+    query(collection(db, "groupMessages"), orderBy("createdAt", "asc")),
+    snap => {
+      const msgs = snap.docs.map(d => ({ id: d.id, ...d.data() })).slice(-150);
+      const me = currentUser && currentUser.uid;
+      const latestOther = msgs.reduce((m, x) => {
+        if (x.uid === me) return m;
+        const t = x.createdAt && x.createdAt.toMillis ? x.createdAt.toMillis() : Date.now();
+        return Math.max(m, t);
+      }, 0);
+      const active = document.querySelector(".view.active");
+      const onChat = active && active.id === "view-chat";
+      if (onChat) {
+        setChatSeen();
+        clearChatNew();
+      } else if (latestOther > chatSeenAt()) {
+        markChatNew();
+      } else {
+        clearChatNew();
+      }
+      groupInit = true;
+      renderGroup($("#chatMsgs"), msgs);
+    },
+    e => {
+      box.innerHTML = '<div class="muted">Imeshindikana kupakia: ' + esc(e.message) + "</div>";
+    }
+  );
+}
+
+function userThread() {
+  const box = $("#chatMsgs");
+  if (!box) return;
+  privateUnsub = onSnapshot(
+    query(collection(db, "chats", currentUser.uid, "messages"), orderBy("createdAt", "asc")),
+    snap => renderMessages($("#chatMsgs"), snap.docs.map(d => d.data()), "user"),
+    e => { box.innerHTML = '<div class="muted">Imeshindikana kupakia: ' + esc(e.message) + "</div>"; }
+  );
+}
+
+function adminChatList() {
+  const list = $("#threadList");
+  if (!list) return;
+  list.classList.remove("hidden");
+  threadListUnsub = onSnapshot(
+    query(collection(db, "chats"), orderBy("lastAt", "desc")),
+    snap => {
+      list.innerHTML = snap.docs.length
+        ? snap.docs.map(d => {
+            const c = d.data();
+            return `<button class="thread-item ${d.id === adminThreadUid ? "on" : ""}" data-uid="${esc(d.id)}" data-name="${esc(c.name || "Mteja")}" type="button">
+              <strong>${esc(c.name || "Mteja")}</strong>
+              <small>${esc(c.lastText || "")}</small>
+              ${c.unreadAdmin ? `<span class="unread">${c.unreadAdmin}</span>` : ""}
+            </button>`;
+          }).join("")
+        : '<div class="muted">Bado hakuna mazungumzo.</div>';
+      list.querySelectorAll("[data-uid]").forEach(b => {
+        b.onclick = () => openAdminThread(b.dataset.uid, b.dataset.name);
+      });
+    },
+    e => { list.innerHTML = '<div class="muted">Kosa: ' + esc(e.message) + "</div>"; }
+  );
+  if (adminThreadUid) openAdminThread(adminThreadUid, "");
+}
+
+function openAdminThread(uid, name) {
+  adminThreadUid = uid;
+  if (adminMsgUnsub) { adminMsgUnsub(); adminMsgUnsub = null; }
+
+  const head = $("#chatHead");
+  if (head && name) head.textContent = "Mazungumzo na " + name;
+
+  setDoc(doc(db, "chats", uid), { unreadAdmin: 0 }, { merge: true })
+    .catch(e => console.error("mark read:", e.code, e.message));
+
+  const box = $("#chatMsgs");
+  if (!box) return;
+  adminMsgUnsub = onSnapshot(
+    query(collection(db, "chats", uid, "messages"), orderBy("createdAt", "asc")),
+    snap => renderMessages($("#chatMsgs"), snap.docs.map(d => d.data()), "admin"),
+    e => { box.innerHTML = '<div class="muted">Imeshindikana kupakia: ' + esc(e.message) + "</div>"; }
+  );
+
+  document.querySelectorAll("#threadList .thread-item").forEach(el => {
+    el.classList.toggle("on", el.dataset.uid === uid);
+  });
+}
+
+async function sendUserMessage() {
+  const input = $("#chatInput");
+  const text = input.value.trim();
+  if (!text) return;
+
+  if (!isRegistered()) {
+    openAuth("register");
+    return;
+  }
+  if (text.length > 500) {
+    return toast("Ujumbe ni mrefu (herufi 500 kiwango cha juu).");
+  }
+
+  const admin = isAdmin();
+  input.value = "";
+
+  try {
+    await addDoc(collection(db, "groupMessages"), {
+      uid: currentUser.uid,
+      name: admin ? "Admin" : ((profile && profile.name) || "Mteja"),
+      from: admin ? "admin" : "user",
+      text,
+      createdAt: serverTimestamp()
+    });
+  } catch (e) {
+    input.value = text;
+    console.error("send:", e.code, e.message);
+    toast("Ujumbe haukutumwa (" + (e.code || "kosa") + "): " + e.message);
+  }
+}
+
+/* ---------- Duka ---------- */
+
+function stopStore() {
+  storeUnsubs.forEach(u => { if (u) u(); });
+  storeUnsubs = [];
+}
+
+function startStore() {
+  stopStore();
+
+  storeUnsubs.push(onSnapshot(
+    query(collection(db, "products"), where("status", "==", "active")),
+    snap => {
+      products = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+      renderProducts();
+    },
+    e => console.error("products:", e)
+  ));
+
+  if (isRegistered()) {
+    storeUnsubs.push(onSnapshot(doc(db, "sellers", currentUser.uid),
+      snap => {
+        sellerState.active = snap.exists() && snap.data().active === true;
+        renderSellBox();
+      },
+      e => console.error("seller:", e)
+    ));
+
+    storeUnsubs.push(onSnapshot(
+      query(collection(db, "paymentRequests"),
+        where("uid", "==", currentUser.uid),
+        where("kind", "==", "store")),
+      snap => {
+        const st = snap.docs.map(d => d.data().status);
+        sellerState.pending = st.includes("pending");
+        sellerState.rejected = !sellerState.pending && st.includes("rejected");
+        renderSellBox();
+      },
+      e => console.error("store req:", e)
+    ));
+  }
+
+  renderProducts();
+  renderSellBox();
+}
+
+function renderProducts() {
+  const box = $("#productGrid");
+  if (!box) return;
+
+  box.innerHTML = products.length
+    ? products.map(p => {
+        const wa = p.phone
+          ? `https://wa.me/255${String(p.phone).replace(/^0/, "")}?text=${encodeURIComponent("Habari, nataka " + p.title)}`
+          : "";
+        return `
+          <article class="game-card">
+            <div class="cover-wrap">
+              ${p.images && p.images[0] ? `<img class="cover" alt="${esc(p.title)}" src="${p.images[0]}">` : ""}
+              <span class="badge paid">${money(p.price)}</span>
+            </div>
+            <div class="game-info">
+              <h3>${esc(p.title)}</h3>
+              <small class="date">Muuzaji: ${esc(p.sellerName || "")}</small>
+              <p>${esc(p.description || "")}</p>
+              ${wa ? `<a class="wa-btn" href="${wa}" target="_blank" rel="noopener">💬 WASILIANA</a>` : ""}
+            </div>
+          </article>`;
+      }).join("")
+    : '<div class="empty">Hakuna bidhaa bado.</div>';
+}
+
+function renderSellBox() {
+  const box = $("#sellBox");
+  if (!box) return;
+
+  if (!isRegistered()) {
+    box.innerHTML = `
+      <div class="pcard">
+        <p class="muted">Jisajili ili kuuza bidhaa yako kwenye duka.</p>
+        <button class="primary" id="sbAuth" type="button">INGIA / JISAJILI</button>
+      </div>`;
+    $("#sbAuth").onclick = () => openAuth("register");
+    return;
+  }
+
+  if (isAdmin()) {
+    box.innerHTML = '<div class="pcard"><p class="muted">Wewe ni Admin. Bidhaa zinasimamiwa kwenye ukurasa wa admin.</p></div>';
+    return;
+  }
+
+  if (sellerState.active) {
+    box.innerHTML = `
+      <div class="pcard">
+        <h3>UUZA BIDHAA YAKO</h3>
+        <label>Jina la bidhaa</label>
+        <input id="spTitle" placeholder="Mfano: PS4 Pro">
+        <label>Bei (TZS)</label>
+        <input id="spPrice" type="number" min="0">
+        <label>Maelezo</label>
+        <textarea id="spDesc" rows="3"></textarea>
+        <label>Namba ya simu ya kuwasiliana</label>
+        <input id="spPhone" placeholder="07XXXXXXXX" inputmode="tel">
+        <label>Picha (hadi 2)</label>
+        <input id="spImg1" type="file" accept="image/*">
+        <input id="spImg2" type="file" accept="image/*">
+        <button class="primary" id="spSend" type="button">WEKA BIDHAA</button>
+      </div>`;
+    $("#spSend").onclick = postProduct;
+    return;
+  }
+
+  if (sellerState.pending) {
+    box.innerHTML = '<div class="pcard"><p class="muted">Ada yako imetumwa. Admin anathibitisha; ukithibitishwa, fomu ya kuweka bidhaa itaonekana hapa.</p></div>';
+    return;
+  }
+
+  box.innerHTML = `
+    <div class="pcard">
+      ${sellerState.rejected ? '<p class="muted">Ombi lako la awali lilikataliwa. Tuma tena.</p>' : ""}
+      <h3>LIPIA ADA YA DUKA</h3>
+      <p class="muted">Lipia kiasi kilichoonyeshwa kisha tuma screenshot. Admin akithibitisha, utaweza kuweka bidhaa.</p>
+      <div class="paytable">
+        <div class="payrow"><span>Mtandao</span><b>${esc(PAY_INFO.network)}</b></div>
+        <div class="payrow"><span>Namba</span><b>${esc(PAY_INFO.number)}</b></div>
+        <div class="payrow"><span>Jina</span><b>${esc(PAY_INFO.name)}</b></div>
+        <div class="payrow"><span>Kiasi</span><b>TZS ${STORE_FEE}</b></div>
+      </div>
+      <label>Namba uliyotumia kutuma pesa</label>
+      <input id="sfPhone" placeholder="07XXXXXXXX" inputmode="tel">
+      <label>Picha ya muamala</label>
+      <input id="sfImg1" type="file" accept="image/*">
+      <button class="primary" id="sfSend" type="button">NIMELIPA ADA ✓</button>
+    </div>`;
+  $("#sfSend").onclick = submitStorePayment;
+}
+
+async function submitStorePayment() {
+  const phone = $("#sfPhone").value.trim();
+  const f1 = $("#sfImg1").files[0];
+
+  if (!/^0\d{9}$/.test(phone)) return toast("Weka namba sahihi, mfano 07XXXXXXXX.");
+  if (!f1) return toast("Pakia picha ya muamala.");
+
+  const btn = $("#sfSend");
+  btn.disabled = true;
+  btn.textContent = "INATUMA...";
+
+  try {
+    const img = await compressImage(f1, 800, 0.7);
+    if (img.length > 900000) throw new Error("Picha ni kubwa mno.");
+
+    await addDoc(collection(db, "paymentRequests"), {
+      uid: currentUser.uid,
+      kind: "store",
+      gameId: "store",
+      gameTitle: "ADA YA DUKA",
+      price: STORE_FEE,
+      payerName: (profile && profile.name) || "Mteja",
+      payerPhone: phone,
+      images: [img],
+      status: "pending",
+      createdAt: serverTimestamp()
+    });
+
+    toast("Ombi limetumwa. Admin atathibitisha.");
+  } catch (e) {
+    toast("KOSA: " + e.message);
+  } finally {
+    btn.disabled = false;
+    btn.textContent = "NIMELIPA ADA ✓";
+  }
+}
+
+async function postProduct() {
+  const title = $("#spTitle").value.trim();
+  const price = Number($("#spPrice").value || 0);
+  const desc = $("#spDesc").value.trim();
+  const phone = $("#spPhone").value.trim();
+  const f1 = $("#spImg1").files[0];
+  const f2 = $("#spImg2").files[0];
+
+  if (!title || price <= 0) return toast("Weka jina na bei sahihi.");
+  if (!/^0\d{9}$/.test(phone)) return toast("Weka namba sahihi ya simu, mfano 07XXXXXXXX.");
+
+  const btn = $("#spSend");
+  btn.disabled = true;
+  btn.textContent = "INAWEKA...";
+
+  try {
+    const images = [];
+    if (f1) images.push(await compressImage(f1, 800, 0.7));
+    if (f2) images.push(await compressImage(f2, 800, 0.7));
+
+    const total = images.reduce((n, x) => n + x.length, 0);
+    if (total > 900000) throw new Error("Picha ni kubwa mno.");
+
+    await addDoc(collection(db, "products"), {
+      sellerUid: currentUser.uid,
+      sellerName: (profile && profile.name) || "Mteja",
+      title,
+      price,
+      description: desc,
+      phone,
+      images,
+      status: "active",
+      createdAt: serverTimestamp()
+    });
+
+    toast("Bidhaa imewekwa.");
+    $("#spTitle").value = "";
+    $("#spPrice").value = "";
+    $("#spDesc").value = "";
+  } catch (e) {
+    toast("KOSA: " + e.message);
+  } finally {
+    btn.disabled = false;
+    btn.textContent = "WEKA BIDHAA";
+  }
+}
+
+/* ---------- Muonekano kulingana na nafasi (admin hana profile) ---------- */
+
+function applyRoleNav() {
+  const profileBtn = document.querySelector('.bnav [data-view="profile"]');
+  if (profileBtn) profileBtn.style.display = isAdmin() ? "none" : "";
+
+  const profileView = $("#view-profile");
+  if (isAdmin() && profileView && profileView.classList.contains("active")) {
+    showView("home");
+  }
+  renderToken();
+}
+
+
+/* ---------- Dai ya leo na balance ya admin ---------- */
+
+async function claimDaily() {
+  openDaily();
+}
+
+function startWallet() {
+  if (walletUnsub) return;
+  walletUnsub = onSnapshot(doc(db, "wallet", "admin"),
+    snap => {
+      const d = snap.exists() ? snap.data() : {};
+      walletBal = Number(d.balance || 0);
+      walletView = Number(d.viewEarn || 0);
+      walletSignup = Number(d.signupEarn || 0);
+      walletDaily = Number(d.dailyEarn || 0);
+      renderToken();
+    },
+    e => console.error("wallet:", e)
+  );
+}
+
+function stopWallet() {
+  if (walletUnsub) {
+    walletUnsub();
+    walletUnsub = null;
+  }
+}
+
+
+/* ---------- Kuhesabu mwonekano: pale kadi inapoonekana kwenye skrini ---------- */
+
+const seenViews = new Set();
+let viewIO = null;
+
+function markViewed(gameId) {
+  if (!gameId || seenViews.has(gameId)) return;
+  seenViews.add(gameId);
+  const g = games.find(x => x.id === gameId);
+  if (g) recordView(g);
+}
+
+function observeCards() {
+  if (!("IntersectionObserver" in window)) return;
+  if (viewIO) viewIO.disconnect();
+
+  viewIO = new IntersectionObserver(entries => {
+    entries.forEach(en => {
+      if (en.isIntersecting) markViewed(en.target.dataset.gid);
+    });
+  }, { threshold: 0.6 });
+
+  document.querySelectorAll("[data-gid]").forEach(el => viewIO.observe(el));
+}
+
+
+/* ---------- Balance ya admin: tukio moja = TZS 1000 ---------- */
+
+function todayKey() {
+  return new Date().toISOString().slice(0, 10);
+}
+
+async function creditAdmin(kind, amount) {
+  await setDoc(doc(db, "wallet", "admin"), {
+    balance: increment(amount),
+    viewEarn: increment(kind === "view" ? amount : 0),
+    signupEarn: increment(kind === "signup" ? amount : 0),
+    dailyEarn: increment(kind === "daily" ? amount : 0)
+  }, { merge: true });
+}
+
+let visitCredited = null;
+
+async function checkDailyVisit() {
+  if (!isRegistered() || isAdmin() || !currentUser) return;
+
+  const key = todayKey();
+  if (visitCredited === key) return;
+  if (profile && profile.lastVisit === key) {
+    visitCredited = key;
+    return;
+  }
+
+  visitCredited = key;
+  try {
+    await setDoc(doc(db, "users", currentUser.uid), { lastVisit: key }, { merge: true });
+  } catch (e) {
+    visitCredited = null;
+    console.error("daily visit:", e.code, e.message);
+  }
+}
+
+
+/* ---------- Takwimu za admin: taarifa halisi tu ---------- */
+
+async function loadStats() {
+  const box = $("#balanceCard");
+  if (!box || !isAdmin()) return;
+
+  box.innerHTML = "Inapakia takwimu...";
+
+  try {
+    const [usersSnap, gamesSnap, paySnap, cmSnap, adsSnap] = await Promise.all([
+      getDocs(collection(db, "users")),
+      getDocs(collection(db, "games")),
+      getDocs(query(collection(db, "paymentRequests"), where("status", "==", "approved"))),
+      getDocs(collection(db, "comments")),
+      getDocs(collection(db, "adsDaily"))
+    ]);
+
+    const today = todayKey();
+    let visitsToday = 0;
+    usersSnap.forEach(d => { if (d.data().lastVisit === today) visitsToday++; });
+
+    let views = 0;
+    let downloads = 0;
+    gamesSnap.forEach(d => {
+      views += Number(d.data().views || 0);
+      downloads += Number(d.data().downloads || 0);
+    });
+
+    let gameRev = 0;
+    let storeRev = 0;
+    paySnap.forEach(d => {
+      const r = d.data();
+      if (r.kind === "store") storeRev += Number(r.price || 0);
+      else gameRev += Number(r.price || 0);
+    });
+
+    const days = adsSnap.docs
+      .map(d => ({ date: d.id, earned: Number(d.data().earnedUsd || 0) }))
+      .sort((a, b) => (a.date < b.date ? 1 : -1));
+    const adsTotal = days.reduce((n, x) => n + x.earned, 0);
+    const recent = days.slice(0, 7).map(x =>
+      `<div class="bal-row"><span>${esc(x.date)}</span><b>$${x.earned.toFixed(3)}</b></div>`).join("")
+      || '<div class="muted">Bado hujaingiza mapato ya matangazo.</div>';
+
+    box.innerHTML = `
+      <div class="bal-row"><span>👤 Waliojisajili</span><b>${usersSnap.size}</b></div>
+      <div class="bal-row"><span>📅 Waliongia leo</span><b>${visitsToday}</b></div>
+      <div class="bal-row"><span>👁 Mionekano ya games</span><b>${views}</b></div>
+      <div class="bal-row"><span>⬇ Downloads</span><b>${downloads}</b></div>
+      <div class="bal-row"><span>💬 Maoni</span><b>${cmSnap.size}</b></div>
+
+      <div class="bal-total">Malipo yaliyothibitishwa (kwenye mfumo): TZS ${(gameRev + storeRev).toLocaleString()}</div>
+      <div class="bal-row"><span>🎮 Malipo ya games</span><b>TZS ${gameRev.toLocaleString()}</b></div>
+      <div class="bal-row"><span>🛒 Ada za duka</span><b>TZS ${storeRev.toLocaleString()}</b></div>
+      <button class="secondary" id="statsRefresh" type="button" style="width:100%;margin-top:8px">SASISHA TAKWIMU</button>
+    `;
+
+    $("#statsRefresh").onclick = loadStats;
+  } catch (e) {
+    box.innerHTML = "Imeshindikana kupakia takwimu (" + esc(e.code || "") + "): " + esc(e.message);
+  }
+}
+
+async function saveDailyAds() {
+  const date = $("#adsDate").value;
+  const v = Number($("#adsInput").value);
+  if (!date) return toast("Chagua tarehe.");
+  if (!isFinite(v) || v < 0) return toast("Weka kiasi sahihi.");
+  try {
+    await setDoc(doc(db, "adsDaily", date), {
+      earnedUsd: v,
+      date,
+      updatedAt: serverTimestamp()
+    }, { merge: true });
+    toast("Mapato ya " + date + " yamehifadhiwa.");
+    loadStats();
+  } catch (e) {
+    toast("KOSA (" + (e.code || "") + "): " + e.message);
+  }
+}
+
+/* ---------- Zawadi ya Kila Siku (mfululizo wa siku 7) ---------- */
+
+const DAILY_REWARDS = [10, 10, 15, 15, 20, 25, 50];
+let dailyShownFor = null;
+
+function yesterdayKey() {
+  const d = new Date();
+  d.setDate(d.getDate() - 1);
+  return d.toISOString().slice(0, 10);
+}
+
+function dailyState() {
+  const last = profile ? profile.lastDaily : null;
+
+  if (last === todayKey()) {
+    const s = Number((profile && profile.streak) || 1);
+    const idx = (s - 1) % 7;
+    return { claimedToday: true, idx, reward: DAILY_REWARDS[idx] };
+  }
+
+  const continuing = last === yesterdayKey();
+  const s = continuing ? Number((profile && profile.streak) || 0) : 0;
+  const idx = s % 7;
+  return { claimedToday: false, idx, reward: DAILY_REWARDS[idx] };
+}
+
+function renderDaily() {
+  const st = dailyState();
+  const grid = $("#dailyGrid");
+  if (grid) {
+    grid.innerHTML = DAILY_REWARDS.map((r, i) => {
+      const done = st.claimedToday ? i <= st.idx : i < st.idx;
+      const cur = !st.claimedToday && i === st.idx;
+      const cls = done ? "done" : (cur ? "cur" : "lock");
+      const icon = done ? "✅" : (cur ? "🎁" : "🔒");
+      return `<div class="dday ${cls}"><small>Siku ${i + 1}</small><b>${icon}</b><span>+${r}</span></div>`;
+    }).join("");
+  }
+
+  const btn = $("#dailyClaim");
+  if (btn) {
+    btn.disabled = st.claimedToday;
+    btn.textContent = st.claimedToday ? "Umeshadai leo — rudi kesho" : "✅ DAI +" + st.reward;
+  }
+}
+
+function openDaily() {
+  if (!isRegistered() || isAdmin()) {
+    toast("Ingia kwanza ili upate zawadi.");
+    return;
+  }
+  renderDaily();
+  $("#dailyModal").classList.remove("hidden");
+}
+
+async function claimDailyReward() {
+  if (!isRegistered() || isAdmin()) return;
+
+  const st = dailyState();
+  if (st.claimedToday) return;
+
+  const continuing = profile && profile.lastDaily === yesterdayKey();
+  const newStreak = (continuing ? Number(profile.streak || 0) : 0) + 1;
+
+  try {
+    await setDoc(doc(db, "users", currentUser.uid), {
+      tokens: increment(st.reward),
+      streak: newStreak,
+      lastDaily: todayKey()
+    }, { merge: true });
+    toast("+" + st.reward + " tokeni zimeongezwa!");
+    $("#dailyModal").classList.add("hidden");
+  } catch (e) {
+    toast("KOSA: " + e.message);
+  }
+}
+
+function autoDaily() {
+  if (!isRegistered() || isAdmin() || !profile) return;
+  const today = todayKey();
+  if (profile.lastDaily === today) return;
+  if (dailyShownFor === today) return;
+  dailyShownFor = today;
+  setTimeout(openDaily, 600);
+}
+
+function renderCoin() {
+  const ta = $("#topAuth");
+  if (ta) ta.classList.toggle("hidden", isRegistered());
+
+  const el = $("#coinBar");
+  if (!el) return;
+  if (!isRegistered() || isAdmin()) {
+    el.classList.add("hidden");
+    return;
+  }
+  el.classList.remove("hidden");
+  el.textContent = "🪙 " + Number((profile && profile.tokens) || 0).toLocaleString();
+}
+
+
+/* ---------- Taarifa (kengele) ---------- */
+
+let notifUnsub = null;
+let notifItems = [];
+let notifInitDone = false;
+
+function notifSeenAt() {
+  return Number(localStorage.getItem("medico-notif-seen") || 0);
+}
+
+function tsMs(t) {
+  return t && t.toMillis ? t.toMillis() : Date.now();
+}
+
+function dailyUnclaimed() {
+  return isRegistered() && !isAdmin() && !!profile && profile.lastDaily !== todayKey();
+}
+
+function startNotifications() {
+  if (notifUnsub) return;
+  notifUnsub = onSnapshot(
+    query(collection(db, "notifications"), orderBy("createdAt", "desc"), limit(30)),
+    snap => {
+      notifItems = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+      if (notifInitDone) {
+        snap.docChanges().forEach(c => {
+          if (c.type === "added" && !c.doc.metadata.hasPendingWrites) {
+            playPing();
+            toast("🔔 " + (c.doc.data().title || "Taarifa mpya"));
+          }
+        });
+      }
+      notifInitDone = true;
+      renderBell();
+      renderNotifPanel();
+      renderStories();
+    },
+    e => console.error("notifications:", e)
+  );
+}
+
+function stopNotifications() {
+  if (notifUnsub) {
+    notifUnsub();
+    notifUnsub = null;
+  }
+  notifItems = [];
+  notifInitDone = false;
+}
+
+function renderBell() {
+  const dot = $("#bellDot");
+  if (!dot) return;
+  if (!isRegistered()) {
+    dot.classList.add("hidden");
+    return;
+  }
+  const seen = notifSeenAt();
+  const unread = notifItems.filter(n => tsMs(n.createdAt) > seen).length + (dailyUnclaimed() ? 1 : 0);
+  dot.textContent = unread > 9 ? "9+" : String(unread);
+  dot.classList.toggle("hidden", unread === 0);
+  const bell = $("#bellBtn");
+  if (bell) bell.classList.toggle("ring", unread > 0);
+}
+
+function notifCardHTML(n) {
+  const gm = n.gameId ? games.find(g => g.id === n.gameId) : null;
+  return `
+    <div class="nitem">
+      ${n.image ? `<img class="nimg" src="${n.image}" alt="">` : ""}
+      <b>${esc(n.title || "Taarifa")}</b>
+      ${n.body ? `<small>${esc(n.body)}</small>` : ""}
+      ${gm ? `<button class="ngame" data-ogame="${esc(gm.id)}" type="button">🎮 Fungua: ${esc(gm.title)}</button>` : ""}
+      <small class="ntime">${esc(fmtDateTime(n.createdAt))}</small>
+      <div class="nact">
+        <button class="nlike" data-like="${esc(n.id)}" type="button">👍 <span>${Number(n.likeCount || 0)}</span></button>
+        <button class="ncom" data-com="${esc(n.id)}" type="button">💬 ${Number(n.commentCount || 0)}</button>
+      </div>
+      <div class="ncomments hidden" id="nc-${esc(n.id)}" data-open="0"></div>
+    </div>`;
+}
+
+function renderNotifPanel() {
+  const box = $("#notifBody");
+  if (!box) return;
+
+  let html = "";
+  if (dailyUnclaimed()) {
+    html += `<div class="nitem"><b>🎁 Zawadi ya Kila Siku</b><small>Umeingia leo. Dai zawadi yako.</small><button class="primary" id="nDaily" type="button">DAI SASA</button></div>`;
+  }
+  html += notifItems.length
+    ? notifItems.map(notifCardHTML).join("")
+    : '<div class="muted">Hakuna taarifa bado.</div>';
+  box.innerHTML = html;
+
+  const d = $("#nDaily");
+  if (d) d.onclick = () => {
+    $("#notifModal").classList.add("hidden");
+    openDaily();
+  };
+
+  box.querySelectorAll("[data-ogame]").forEach(b => {
+    b.onclick = () => {
+      $("#notifModal").classList.add("hidden");
+      showGame(b.dataset.ogame);
+    };
+  });
+  box.querySelectorAll("[data-like]").forEach(b => {
+    b.onclick = () => toggleNotifLike(b.dataset.like);
+  });
+  box.querySelectorAll("[data-com]").forEach(b => {
+    b.onclick = () => toggleNotifComments(b.dataset.com);
+  });
+
+  hydrateLikes();
+}
+
+async function hydrateLikes() {
+  if (!isRegistered()) return;
+  for (const n of notifItems) {
+    try {
+      const snap = await getDoc(doc(db, "notifications", n.id, "likes", currentUser.uid));
+      const b = document.querySelector(`[data-like="${n.id}"]`);
+      if (b) b.classList.toggle("on", snap.exists());
+    } catch (e) {
+      /* kimya: hakuna ruhusa */
+    }
+  }
+}
+
+async function toggleNotifLike(nid) {
+  if (!isRegistered()) return openAuth("register");
+  const likeRef = doc(db, "notifications", nid, "likes", currentUser.uid);
+  const nref = doc(db, "notifications", nid);
+  try {
+    const snap = await getDoc(likeRef);
+    if (snap.exists()) {
+      await deleteDoc(likeRef);
+      await updateDoc(nref, { likeCount: increment(-1) });
+    } else {
+      await setDoc(likeRef, { at: serverTimestamp() });
+      await updateDoc(nref, { likeCount: increment(1) });
+    }
+  } catch (e) {
+    toast("KOSA: " + e.message);
+  }
+}
+
+async function toggleNotifComments(nid) {
+  const box = $("#nc-" + nid);
+  if (!box) return;
+  if (box.dataset.open === "1") {
+    box.classList.add("hidden");
+    box.dataset.open = "0";
+    return;
+  }
+  box.classList.remove("hidden");
+  box.dataset.open = "1";
+  await loadNotifComments(nid);
+}
+
+async function loadNotifComments(nid) {
+  const box = $("#nc-" + nid);
+  if (!box) return;
+
+  let items = [];
+  try {
+    const snap = await getDocs(query(collection(db, "notifications", nid, "comments"), orderBy("createdAt", "asc"), limit(50)));
+    items = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+  } catch (e) {
+    box.innerHTML = '<div class="muted">Kosa: ' + esc(e.message) + "</div>";
+    return;
+  }
+
+  const listHtml = items.map(c => {
+    const canDel = isRegistered() && (c.uid === currentUser.uid || isAdmin());
+    return `<div class="ncitem"><b>${esc(c.name || "Mteja")}</b> ${esc(c.text || "")}
+      ${canDel ? `<button class="ncdel" data-ncdel="${esc(c.id)}" data-nid="${esc(nid)}" type="button">✕</button>` : ""}</div>`;
+  }).join("");
+
+  const form = isRegistered()
+    ? `<div class="ncform"><input id="nci-${esc(nid)}" placeholder="Andika maoni..." maxlength="300"><button class="ncsend" data-ncsend="${esc(nid)}" type="button">TUMA</button></div>`
+    : '<div class="muted">Jisajili ili kutoa maoni.</div>';
+
+  box.innerHTML = (listHtml || '<div class="muted">Bado hakuna maoni.</div>') + form;
+
+  box.querySelectorAll("[data-ncsend]").forEach(b => {
+    b.onclick = () => sendNotifComment(b.dataset.ncsend);
+  });
+  box.querySelectorAll("[data-ncdel]").forEach(b => {
+    b.onclick = () => deleteNotifComment(b.dataset.nid, b.dataset.ncdel);
+  });
+}
+
+async function sendNotifComment(nid) {
+  const inp = $("#nci-" + nid);
+  const text = inp ? inp.value.trim() : "";
+  if (!text) return;
+  if (!isRegistered()) return openAuth("register");
+
+  try {
+    await addDoc(collection(db, "notifications", nid, "comments"), {
+      uid: currentUser.uid,
+      name: (profile && profile.name) || "Mteja",
+      text,
+      createdAt: serverTimestamp()
+    });
+    await updateDoc(doc(db, "notifications", nid), { commentCount: increment(1) });
+    inp.value = "";
+    await loadNotifComments(nid);
+  } catch (e) {
+    toast("KOSA: " + e.message);
+  }
+}
+
+async function deleteNotifComment(nid, cid) {
+  try {
+    await deleteDoc(doc(db, "notifications", nid, "comments", cid));
+    await updateDoc(doc(db, "notifications", nid), { commentCount: increment(-1) });
+    await loadNotifComments(nid);
+  } catch (e) {
+    toast("KOSA: " + e.message);
+  }
+}
+
+function openNotifs() {
+  if (!isRegistered()) {
+    openAuth("register");
+    return;
+  }
+  renderNotifPanel();
+  $("#notifModal").classList.remove("hidden");
+  localStorage.setItem("medico-notif-seen", String(Date.now()));
+  renderBell();
+}
+
+/* ---------- Admin: kutuma taarifa ---------- */
+
+function adminNotices() {
+  stopAdminListeners();
+
+  const opts = games.map(g => `<option value="${esc(g.id)}">${esc(g.title)}</option>`).join("");
+  $("#adminContent").innerHTML = `
+    <h3>TUMA TAARIFA KWA WATEJA</h3>
+    <label>Kichwa</label>
+    <input id="nTitle" placeholder="Mfano: Game mpya imetoka">
+    <label>Maelezo</label>
+    <textarea id="nBody" placeholder="Andika maelezo..."></textarea>
+    <label>Game inayohusiana (si lazima)</label>
+    <select id="nGame"><option value="">— Hakuna —</option>${opts}</select>
+    <label>Picha (si lazima)</label>
+    <input id="nImg" type="file" accept="image/*">
+    <img id="nPrev" alt="" style="display:none;max-width:100%;border-radius:10px;margin-top:8px">
+    <button class="primary" id="nPost" type="button">TUMA TAARIFA</button>
+    <h3>ZILIZOTUMWA</h3>
+    <div id="nList"></div>
+  `;
+
+  $("#nImg").onchange = async () => {
+    const f = $("#nImg").files[0];
+    const p = $("#nPrev");
+    if (!f) { p.style.display = "none"; return; }
+    try {
+      p.src = await compressImage(f, 800, 0.7);
+      p.style.display = "block";
+    } catch (e) {
+      toast(e.message);
+    }
+  };
+
+  $("#nPost").onclick = postNotice;
+
+  const unsub = onSnapshot(
+    query(collection(db, "notifications"), orderBy("createdAt", "desc"), limit(30)),
+    snap => {
+      const box = $("#nList");
+      if (!box) return;
+      box.innerHTML = snap.docs.length
+        ? snap.docs.map(d => {
+            const n = d.data();
+            return `
+              <div class="admin-list">
+                <strong>${esc(n.title || "")}</strong>
+                <small>${esc(n.body || "")}</small>
+                <small>👍 ${Number(n.likeCount || 0)} • 💬 ${Number(n.commentCount || 0)}</small>
+                <button class="danger" data-ndel="${esc(d.id)}" type="button">FUTA</button>
+              </div>`;
+          }).join("")
+        : '<div class="muted">Hakuna taarifa.</div>';
+
+      box.querySelectorAll("[data-ndel]").forEach(b => {
+        b.onclick = async () => {
+          try {
+            await deleteDoc(doc(db, "notifications", b.dataset.ndel));
+            toast("Taarifa imefutwa.");
+          } catch (e) {
+            toast("KOSA: " + e.message);
+          }
+        };
+      });
+    }
+  );
+  adminUnsubs.push(unsub);
+}
+
+async function postNotice() {
+  const title = $("#nTitle").value.trim();
+  const body = $("#nBody").value.trim();
+  const gameId = $("#nGame") ? $("#nGame").value : "";
+  const f = $("#nImg") ? $("#nImg").files[0] : null;
+
+  if (!title) return toast("Weka kichwa cha taarifa.");
+  if (!isAdmin()) return toast("Hujaingia kama Admin. Toka kisha ingia tena.");
+
+  const btn = $("#nPost");
+  btn.disabled = true;
+  btn.textContent = "INATUMA...";
+
+  try {
+    let image = "";
+    if (f) {
+      image = await compressImage(f, 800, 0.7);
+      if (image.length > 900000) throw new Error("Picha ni kubwa mno. Tumia picha ndogo.");
+    }
+
+    await addDoc(collection(db, "notifications"), {
+      title,
+      body,
+      image,
+      gameId: gameId || "",
+      kind: "admin",
+      likeCount: 0,
+      commentCount: 0,
+      createdAt: serverTimestamp()
+    });
+
+    $("#nTitle").value = "";
+    $("#nBody").value = "";
+    if ($("#nImg")) $("#nImg").value = "";
+    if ($("#nPrev")) $("#nPrev").style.display = "none";
+    toast("Taarifa imetumwa.");
+  } catch (e) {
+    console.error("postNotice:", e.code, e.message);
+    toast("KOSA (" + (e.code || "") + "): " + e.message);
+  } finally {
+    btn.disabled = false;
+    btn.textContent = "TUMA TAARIFA";
+  }
+}
+
+
+/* ---------- Mtandaoni sasa: mapigo ya moyo kila dakika ---------- */
+
+let heartbeatTimer = null;
+
+function beatOnline() {
+  if (!isRegistered() || !currentUser) return;
+  setDoc(doc(db, "users", currentUser.uid), { lastSeen: serverTimestamp() }, { merge: true })
+    .catch(e => console.error("heartbeat:", e.code, e.message));
+}
+
+function startHeartbeat() {
+  if (heartbeatTimer) return;
+  beatOnline();
+  heartbeatTimer = setInterval(beatOnline, 60000);
+}
+
+function stopHeartbeat() {
+  if (heartbeatTimer) {
+    clearInterval(heartbeatTimer);
+    heartbeatTimer = null;
+  }
+}
+
+function fmtDateTime(ts) {
+  try {
+    return ts.toDate().toLocaleString("en-GB", {
+      day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit"
+    });
+  } catch (e) {
+    return "";
+  }
+}
+
+/* ---------- Admin: orodha ya watumiaji waliojisajili ---------- */
+
+let usersFilter = "all";
+let lastUsers = [];
+
+function renderUsersNow() {
+  const now = Date.now();
+  const today = todayKey();
+  const yest = yesterdayKey();
+  const tsOf = t => (t && t.toMillis) ? t.toMillis() : 0;
+  const dayOf = u => tsOf(u.createdAt) ? new Date(tsOf(u.createdAt)).toISOString().slice(0, 10) : "";
+  const isOnline = u => tsOf(u.lastSeen) > now - 120000;
+
+  const rows = [...lastUsers].sort((a, b) => tsOf(b.createdAt) - tsOf(a.createdAt));
+  const shown = usersFilter === "today" ? rows.filter(u => dayOf(u) === today)
+              : usersFilter === "yesterday" ? rows.filter(u => dayOf(u) === yest)
+              : rows;
+
+  if ($("#uTotal")) {
+    $("#uTotal").textContent = rows.length;
+    $("#uOnline").textContent = rows.filter(isOnline).length;
+    $("#uToday").textContent = rows.filter(u => dayOf(u) === today).length;
+    $("#uYest").textContent = rows.filter(u => dayOf(u) === yest).length;
+  }
+  document.querySelectorAll("[data-uf]").forEach(b => b.classList.toggle("on", b.dataset.uf === usersFilter));
+
+  const list = $("#uList");
+  if (!list) return;
+  list.innerHTML = shown.length
+    ? shown.map((u, i) => `
+        <div class="admin-list">
+          <strong>${i + 1}. ${esc(u.name || "Bila jina")} ${isOnline(u) ? "🟢" : ""}</strong>
+          <small>${esc(u.email || "")}</small>
+          <small>Amejiunga: ${esc(fmtDate(u.createdAt) || "—")} • Mara ya mwisho: ${esc(tsOf(u.lastSeen) ? fmtDateTime(u.lastSeen) : "—")}</small>
+        </div>`).join("")
+    : '<div class="muted">Hakuna aliyejisajili kwenye kipindi hiki.</div>';
+}
+
+function adminUsers() {
+  stopAdminListeners();
+
+  $("#adminContent").innerHTML = `
+    <h3>WATEJA WALIOJISAJILI</h3>
+    <div class="bal-row"><span>👤 Jumla</span><b id="uTotal">0</b></div>
+    <div class="bal-row"><span>🟢 Mtandaoni sasa</span><b id="uOnline">0</b></div>
+    <div class="bal-row"><span>🆕 Leo</span><b id="uToday">0</b></div>
+    <div class="bal-row"><span>📅 Jana</span><b id="uYest">0</b></div>
+    <div class="tabs" style="margin-top:10px">
+      <button class="secondary" data-uf="today" type="button">LEO</button>
+      <button class="secondary" data-uf="yesterday" type="button">JANA</button>
+      <button class="secondary" data-uf="all" type="button">WOTE</button>
+    </div>
+    <div id="uList" style="margin-top:10px"></div>
+  `;
+
+  document.querySelectorAll("[data-uf]").forEach(b => {
+    b.onclick = () => {
+      usersFilter = b.dataset.uf;
+      renderUsersNow();
+    };
+  });
+
+  const unsub = onSnapshot(collection(db, "users"),
+    snap => {
+      lastUsers = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+      renderUsersNow();
+    },
+    e => {
+      console.error("users list:", e.code, e.message);
+      const list = $("#uList");
+      if (list) list.innerHTML = "Imeshindikana kupakia watumiaji (" + esc(e.code || "") + "): " + esc(e.message);
+    }
+  );
+  adminUnsubs.push(unsub);
+}
+
+/* ---------- Profile: tarehe na ombi la game ---------- */
+
+function fmtMonthYear(ts) {
+  try {
+    return ts.toDate().toLocaleDateString("en-US", { month: "short", year: "numeric" });
+  } catch (e) {
+    return "—";
+  }
+}
+
+async function sendGameRequest() {
+  const input = $("#omName");
+  const text = input.value.trim();
+  if (!text) return toast("Andika jina la game.");
+  if (!isRegistered()) return openAuth("register");
+
+  try {
+    await addDoc(collection(db, "gameRequests"), {
+      uid: currentUser.uid,
+      name: (profile && profile.name) || "Mteja",
+      game: text,
+      createdAt: serverTimestamp()
+    });
+    input.value = "";
+    toast("Ombi limetumwa. Asante!");
+  } catch (e) {
+    toast("KOSA: " + e.message);
+  }
+}
+
+
+/* ---------- Download: tangazo kwanza, kisha download unaanza akirudi ---------- */
+
+let pendingDl = null;
+
+function startDownload(gameId, idx = 0) {
+  if (!canDownloadGame(games.find(x => x.id === gameId))) { openMemPay(); return; }
+  if (!isRegistered()) {
+    toast("Jisajili au ingia kwanza ili upakue.");
+    openAuth("register");
+    return;
+  }
+  const game = games.find(g => g.id === gameId);
+  if (game && !canDownloadGame(game)) {
+    openMemberWall();
+    return;
+  }
+  if (!AD_DIRECT_URL) {
+    return download(gameId, idx);
+  }
+  pendingDl = { id: gameId, idx };
+  window.open(AD_DIRECT_URL, "_blank");
+  toast("Tangazo linafunguka. Rudi hapa upakuaji utaanza.");
+}
+
+async function finishDownload(gameId, idx = 0) {
+  const game = games.find(g => g.id === gameId);
+  if (!game) return toast("Game haipatikani.");
+  if (!canDownloadGame(game)) {
+    toast("Gemu hii ni ya kulipia. Lipia kwanza ili upakue.");
+    return;
+  }
+
+  let urls = [];
+  try {
+    urls = await fetchLinks(gameId);
+  } catch (e) {
+    return toast("Huruhusiwi kupakua: " + (e.code || e.message));
+  }
+  const url = urls[idx] || urls[0] || "";
+  if (!url) return toast("Link ya download haipatikani.");
+
+  if (isRegistered() && !isAdmin()) {
+    try { await recordView(game); } catch (e) { console.error("view:", e.code, e.message); }
+  }
+  dlPending = { id: gameId, t: Date.now() };
+  window.location.href = url;
+}
+
+
+
+/* ---------- Ukuta wa kujisajili: mgeni hawezi kufanya chochote ---------- */
+
+let wallMode = "register";
+
+function showWall() {
+  document.body.classList.add("locked");
+}
+
+function hideWall() {
+  document.body.classList.remove("locked");
+}
+
+function setWallMode(mode) {
+  wallMode = mode;
+  const isReg = mode === "register";
+  $("#wNameRow").style.display = isReg ? "block" : "none";
+  $("#wTabLogin").classList.toggle("on", !isReg);
+  $("#wTabReg").classList.toggle("on", isReg);
+  $("#wGo").textContent = isReg ? "JISAJILI NA UENDELEE" : "INGIA NA UENDELEE";
+  $("#wMsg").textContent = "";
+}
+
+
+
+
+
+function initWall() {
+  if (!$("#wGo")) return;
+  setWallMode("register");
+  $("#wTabLogin").onclick = () => setWallMode("login");
+  $("#wTabReg").onclick = () => setWallMode("register");
+  $("#wGo").onclick = () => (wallMode === "register" ? wallRegister() : wallLogin());
+  $("#wPass").onkeydown = e => { if (e.key === "Enter") $("#wGo").click(); };
+}
+
+
+/* ---------- Usajili: ujumbe wa makosa kwa kila sehemu ---------- */
+
+function hideAuthModal() {
+  const m = $("#authModal");
+  if (m) m.classList.add("hidden");
+}
+
+function validateSignup(name, email, pass) {
+  if (!name || name.length < 2) {
+    return "Umesahau kuandika jina lako. Andika jina kamili, mfano: Hemed Mwana.";
+  }
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    return "Email haionekani sahihi. Hakikisha ina @ na nukta, mfano: jina@gmail.com.";
+  }
+  if (!pass || pass.length < 6) {
+    return "Nenosiri ni fupi. Liwe na herufi 6 au zaidi.";
+  }
+  return "";
+}
+
+async function registerAccount(name, email, pass, msgEl, btnEl) {
+  const err = validateSignup(name, email, pass);
+  if (err) {
+    msgEl.textContent = "❌ " + err;
+    return;
+  }
+
+  msgEl.textContent = "⏳ Subiri, unajisajili...";
+  if (btnEl) btnEl.disabled = true;
+
+  try {
+    const cred = await createUserWithEmailAndPassword(auth, email, pass);
+    await updateProfile(cred.user, { displayName: name });
+    await setDoc(doc(db, "users", cred.user.uid), {
+      name,
+      email,
+      tokens: TOKEN_SIGNUP,
+      lastDaily: null,
+      lastVisit: todayKey(),
+      createdAt: serverTimestamp()
+    });
+    msgEl.textContent = "✅ Umesajiliwa kikamilifu. Karibu " + name + "!";
+    hideAuthModal();
+    toast("Karibu " + name + "! Umepata " + TOKEN_SIGNUP + " tokeni.");
+  } catch (e) {
+    console.error("register:", e.code, e.message);
+    msgEl.textContent = "❌ " + authErrorText(e);
+    toast("Usajili umeshindikana: " + authErrorText(e));
+  } finally {
+    if (btnEl) btnEl.disabled = false;
+  }
+}
+
+async function loginAccount(email, pass, msgEl, btnEl) {
+  if (!email) {
+    msgEl.textContent = "❌ Andika email yako.";
+    return;
+  }
+  if (!pass) {
+    msgEl.textContent = "❌ Andika nenosiri lako.";
+    return;
+  }
+
+  msgEl.textContent = "⏳ Subiri, unaingia...";
+  if (btnEl) btnEl.disabled = true;
+
+  try {
+    await signInWithEmailAndPassword(auth, email, pass);
+    msgEl.textContent = "✅ Umeingia.";
+    hideAuthModal();
+    toast("Umeingia.");
+  } catch (e) {
+    console.error("login:", e.code, e.message);
+    msgEl.textContent = "❌ " + authErrorText(e);
+  } finally {
+    if (btnEl) btnEl.disabled = false;
+  }
+}
+
+async function wallRegister() {
+  await registerAccount($("#wName").value.trim(), $("#wEmail").value.trim(), $("#wPass").value, $("#wMsg"), $("#wGo"));
+}
+
+async function wallLogin() {
+  await loginAccount($("#wEmail").value.trim(), $("#wPass").value, $("#wMsg"), $("#wGo"));
+}
+
+async function doRegister() {
+  await registerAccount($("#aName").value.trim(), $("#aEmail").value.trim(), $("#aPass").value, $("#aMsg"), $("#aGo"));
+}
+
+async function doLogin() {
+  await loginAccount($("#aEmail").value.trim(), $("#aPass").value, $("#aMsg"), $("#aGo"));
+}
+
+
+/* ---------- Hakikisha kila aliyeingia ana taarifa kwenye Firestore ---------- */
+
+async function ensureUserDoc() {
+  if (!isRegistered() || isAdmin() || !currentUser) return;
+
+  try {
+    const ref = doc(db, "users", currentUser.uid);
+    const snap = await getDoc(ref);
+    if (!snap.exists()) {
+      await setDoc(ref, {
+        name: currentUser.displayName || (currentUser.email || "").split("@")[0] || "Mteja",
+        email: currentUser.email || "",
+        tokens: TOKEN_SIGNUP,
+        lastDaily: null,
+        lastVisit: todayKey(),
+        createdAt: serverTimestamp()
+      });
+    }
+  } catch (e) {
+    console.error("ensureUserDoc:", e.code, e.message);
+  }
+}
+
+
+/* ---------- Admin: maombi ya games kutoka kwa wateja ---------- */
+
+function adminRequests() {
+  stopAdminListeners();
+
+  $("#adminContent").innerHTML = `
+    <h3>OMBI LA GAMES KUTOKA KWA WATEJA</h3>
+    <div id="rList"></div>
+  `;
+
+  const unsub = onSnapshot(
+    query(collection(db, "gameRequests"), orderBy("createdAt", "desc"), limit(100)),
+    snap => {
+      const box = $("#rList");
+      if (!box) return;
+      box.innerHTML = snap.docs.length
+        ? snap.docs.map(d => {
+            const r = d.data();
+            return `
+              <div class="admin-list">
+                <strong>🎮 ${esc(r.game || "")}</strong>
+                <small>Ameomba: ${esc(r.name || "Mteja")} • ${esc(fmtDateTime(r.createdAt) || "")}</small>
+                ${r.reply ? `<small>✅ Jibu lako: ${esc(r.reply)}</small>` : ""}
+                <textarea id="rep-${esc(d.id)}" placeholder="Andika jibu kwa mteja..." style="min-height:60px">${esc(r.reply || "")}</textarea>
+                <button class="primary" data-reply="${esc(d.id)}" type="button">JIBU</button>
+                <button class="danger" data-rdel="${esc(d.id)}" type="button">FUTA</button>
+              </div>`;
+          }).join("")
+        : '<div class="muted">Hakuna ombi bado.</div>';
+
+      box.querySelectorAll("[data-reply]").forEach(b => {
+        b.onclick = async () => {
+          const id = b.dataset.reply;
+          const txt = ($("#rep-" + id).value || "").trim();
+          if (!txt) return toast("Andika jibu kwanza.");
+          try {
+            await updateDoc(doc(db, "gameRequests", id), { reply: txt, replyAt: serverTimestamp() });
+            toast("Jibu limetumwa kwa mteja.");
+          } catch (e) {
+            toast("KOSA (" + (e.code || "") + "): " + e.message);
+          }
+        };
+      });
+
+      box.querySelectorAll("[data-rdel]").forEach(b => {
+        b.onclick = async () => {
+          try {
+            await deleteDoc(doc(db, "gameRequests", b.dataset.rdel));
+            toast("Ombi limefutwa.");
+          } catch (e) {
+            toast("KOSA: " + e.message);
+          }
+        };
+      });
+    },
+    e => {
+      const box = $("#rList");
+      if (box) box.innerHTML = "Imeshindikana: " + esc(e.message);
+    }
+  );
+  adminUnsubs.push(unsub);
+}
+
+
+/* ---------- Vipendwa, walioongoza, tathmini ya nyota, mapendekezo ya utafutaji ---------- */
+
+let favSet = new Set();
+let favUnsub = null;
+const WA_GROUP_URL = "https://chat.whatsapp.com/";
+
+function startFavs() {
+  if (favUnsub || !isRegistered()) return;
+  favUnsub = onSnapshot(collection(db, "users", currentUser.uid, "favs"),
+    snap => {
+      favSet = new Set(snap.docs.map(d => d.id));
+      renderGames();
+      if ($("#favBox")) loadFavs();
+    },
+    e => console.error("favs:", e)
+  );
+}
+
+function stopFavs() {
+  if (favUnsub) {
+    favUnsub();
+    favUnsub = null;
+  }
+  favSet = new Set();
+}
+
+async function toggleFav(gameId) {
+  if (!isRegistered()) return openAuth("register");
+  const g = games.find(x => x.id === gameId);
+  if (!g) return;
+  const ref = doc(db, "users", currentUser.uid, "favs", gameId);
+  try {
+    if (favSet.has(gameId)) {
+      await deleteDoc(ref);
+      toast("Imeondolewa kwenye vipendwa.");
+    } else {
+      await setDoc(ref, { title: g.title, imageUrl: g.imageUrl || "", at: serverTimestamp() });
+      toast("Imeongezwa kwenye vipendwa ❤️");
+    }
+  } catch (e) {
+    toast("KOSA: " + e.message);
+  }
+}
+
+async function loadFavs() {
+  const box = $("#favBox");
+  if (!box || !isRegistered()) return;
+  try {
+    const snap = await getDocs(collection(db, "users", currentUser.uid, "favs"));
+    box.innerHTML = snap.docs.length
+      ? snap.docs.map(d => `<div class="vw-row fav-row" data-open="${esc(d.id)}">❤️ ${esc(d.data().title || "Game")}</div>`).join("")
+      : '<div class="muted">Bado huna vipendwa. Bonyeza ♡ kwenye game.</div>';
+    box.querySelectorAll("[data-open]").forEach(r => {
+      r.onclick = () => showGame(r.dataset.open);
+    });
+  } catch (e) {
+    box.innerHTML = "Imeshindikana: " + esc(e.message);
+  }
+}
+
+async function syncBoard() {
+  if (!isRegistered() || isAdmin() || !profile) return;
+  try {
+    await setDoc(doc(db, "board", currentUser.uid), {
+      name: profile.name || "Mteja",
+      tokens: Number(profile.tokens || 0)
+    }, { merge: true });
+  } catch (e) {
+    console.error("board:", e.code, e.message);
+  }
+}
+
+async function loadBoard() {
+  const box = $("#boardBox");
+  if (!box) return;
+  try {
+    const snap = await getDocs(query(collection(db, "board"), orderBy("tokens", "desc"), limit(10)));
+    box.innerHTML = snap.docs.length
+      ? snap.docs.map((d, i) => {
+          const b = d.data();
+          const me = isRegistered() && d.id === currentUser.uid;
+          return `<div class="brow ${me ? "me" : ""}"><b>${i + 1}</b><span>${esc(b.name || "Mteja")}</span><em>🪙 ${Number(b.tokens || 0).toLocaleString()}</em></div>`;
+        }).join("")
+      : '<div class="muted">Bado hakuna walioongoza.</div>';
+  } catch (e) {
+    box.innerHTML = "Imeshindikana: " + esc(e.message);
+  }
+}
+
+async function loadRating(g) {
+  const box = $("#gameDetails");
+  if (!box) return;
+  const old = $("#ratingBox");
+  if (old) old.remove();
+
+  let avg = 0;
+  let count = 0;
+  let mine = 0;
+  try {
+    const snap = await getDocs(query(collection(db, "ratings"), where("gameId", "==", g.id)));
+    let sum = 0;
+    snap.forEach(d => {
+      const r = d.data();
+      sum += Number(r.stars || 0);
+      count++;
+      if (isRegistered() && r.uid === currentUser.uid) mine = Number(r.stars || 0);
+    });
+    avg = count ? sum / count : 0;
+  } catch (e) {
+    console.error("ratings:", e.code, e.message);
+  }
+
+  const stars = [1, 2, 3, 4, 5].map(n =>
+    `<button class="star ${n <= mine ? "on" : ""}" data-star="${n}" type="button">★</button>`).join("");
+
+  box.insertAdjacentHTML("beforeend", `
+    <div id="ratingBox" class="ratebox">
+      <div class="rb-top">⭐ ${avg ? avg.toFixed(1) : "—"} <small>(${count} tathmini)</small></div>
+      <div class="stars">${stars}</div>
+      <small class="muted">${isRegistered() ? "Bonyeza nyota kutoa tathmini yako" : "Jisajili ili kutoa tathmini"}</small>
+    </div>`);
+
+  box.querySelectorAll("[data-star]").forEach(b => {
+    b.onclick = async () => {
+      if (!isRegistered()) return openAuth("register");
+      try {
+        await setDoc(doc(db, "ratings", `${g.id}_${currentUser.uid}`), {
+          gameId: g.id,
+          uid: currentUser.uid,
+          stars: Number(b.dataset.star),
+          createdAt: serverTimestamp()
+        });
+        toast("Asante kwa tathmini yako!");
+        loadRating(g);
+      } catch (e) {
+        toast("KOSA: " + e.message);
+      }
+    };
+  });
+}
+
+function updateSuggest() {
+  const box = $("#sugBox");
+  if (!box || !$("#search")) return;
+  const term = ($("#search").value || "").trim().toLowerCase();
+  if (!term) {
+    box.innerHTML = "";
+    box.classList.remove("show");
+    return;
+  }
+  const hits = games.filter(g => (g.title || "").toLowerCase().includes(term)).slice(0, 6);
+  box.innerHTML = hits.length
+    ? hits.map(g => `<div class="sug-item" data-sug="${esc(g.id)}">🎮 ${esc(g.title)} <small>${g.paid ? money(g.price) : "BURE"}</small></div>`).join("")
+    : '<div class="sug-item muted">Hakuna game inayolingana.</div>';
+  box.classList.add("show");
+  box.querySelectorAll("[data-sug]").forEach(el => {
+    el.onclick = () => {
+      box.innerHTML = "";
+      box.classList.remove("show");
+      $("#search").value = "";
+      renderGames();
+      showGame(el.dataset.sug);
+    };
+  });
+}
+
+
+/* ---------- Idadi ya waliojisajili: inajisasisha yenyewe kwenye admin ---------- */
+
+let regUnsub = null;
+
+function startRegCount() {
+  if (regUnsub) regUnsub();
+  regUnsub = onSnapshot(collection(db, "users"),
+    snap => {
+      const el = $("#regCount");
+      if (el) el.textContent = snap.size.toLocaleString();
+    },
+    e => {
+      console.error("reg count:", e.code, e.message);
+      const el = $("#regCount");
+      if (el) el.textContent = "Kosa: " + (e.code || "haijulikani");
+    }
+  );
+}
+
+function stopRegCount() {
+  if (regUnsub) {
+    regUnsub();
+    regUnsub = null;
+  }
+}
+
+
+/* ---------- Uchunguzi wa admin: ruhusa za kusoma na kuandika ---------- */
+
+async function runAdminDiag() {
+  const out = $("#diag");
+  if (!out) return;
+  const lines = [];
+  lines.push("Akaunti: " + (currentUser ? currentUser.uid : "hujaingia"));
+  try {
+    const snap = await getDocs(collection(db, "users"));
+    lines.push("✅ Kusoma wateja: " + snap.size);
+  } catch (e) {
+    lines.push("❌ Kusoma wateja: " + (e.code || "") + " " + e.message);
+  }
+  try {
+    await setDoc(doc(db, "settings", "diag"), { at: serverTimestamp() }, { merge: true });
+    lines.push("✅ Kuandika (settings): sawa");
+  } catch (e) {
+    lines.push("❌ Kuandika (settings): " + (e.code || "") + " " + e.message);
+  }
+  out.innerHTML = lines.map(l => `<div>${esc(l)}</div>`).join("");
+}
+
+
+/* ---------- Chat ya faragha: mteja na Admin ---------- */
+let adminThreadUid = null;
+let threadListUnsub = null;
+let adminMsgUnsub = null;
+
+
+/* ---------- Sauti, mtetemo, na alama ya MPYA ---------- */
+
+let audioCtx = null;
+let gamesInit = false;
+let groupInit = false;
+
+function unlockAudio() {
+  try {
+    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    if (audioCtx.state === "suspended") audioCtx.resume();
+  } catch (e) {
+    /* kivinjari hakiruhusu sauti */
+  }
+}
+
+function playPing() {
+  /* Sauti imezimwa kwa ombi la mmiliki: ni nukta nyekundu tu. */
+}
+
+function markChatNew() {
+  const v = document.querySelector(".view.active");
+  if (v && v.id === "view-chat") return;
+  const b = document.querySelector('.bnav [data-view="chat"]');
+  if (b) b.classList.add("newdot");
+}
+
+function clearChatNew() {
+  const b = document.querySelector('.bnav [data-view="chat"]');
+  if (b) b.classList.remove("newdot");
+}
+
+function isNewGame(g) {
+  const t = g && g.createdAt && g.createdAt.toMillis ? g.createdAt.toMillis() : 0;
+  return t > 0 && t > Date.now() - 48 * 60 * 60 * 1000;
+}
+
+document.addEventListener("pointerdown", unlockAudio);
+
+
+function chatSeenAt() {
+  return Number(localStorage.getItem("medico-chat-seen") || 0);
+}
+
+function setChatSeen() {
+  localStorage.setItem("medico-chat-seen", String(Date.now()));
+}
+
+
+/* ---------- Links nyingi za download na video ya kuseti ---------- */
+
+function gameLinks(g) {
+  if (Array.isArray(g.driveUrls) && g.driveUrls.length) return g.driveUrls;
+  return g.driveUrl ? [g.driveUrl] : [];
+}
+
+function linkAt(g, idx) {
+  const arr = gameLinks(g);
+  return arr[idx] || arr[0] || "";
+}
+
+function gameLinksHTML(g) {
+  const n = Number(g.linkCount || gameLinks(g).length || 0);
+  const btns = n
+    ? Array.from({ length: n }, (_, i) =>
+        `<button class="primary dl-link" data-link="${i}" type="button">⬇ DOWNLOAD${n > 1 ? " " + (i + 1) : ""}</button>`).join("")
+    : '<div class="muted">Link ya download bado haijawekwa.</div>';
+  const vid = g.setupVideo
+    ? `<button class="secondary" id="setupVid" type="button">📺 JINSI YA KUSETI (VIDEO)</button><div id="vidBox"></div>`
+    : "";
+  return `<div class="dl-list">${btns}</div>${vid}`;
+}
+
+function bindGameActions(g) {
+  document.querySelectorAll(".dl-link").forEach(b => {
+    b.onclick = () => startDownload(g.id, Number(b.dataset.link));
+  });
+  const sv = $("#setupVid");
+  if (sv) sv.onclick = () => showSetupVideo(g);
+}
+
+function ytEmbed(url) {
+  const m = String(url).match(/(?:youtu\.be\/|v=|embed\/|shorts\/)([A-Za-z0-9_-]{6,})/);
+  return m ? "https://www.youtube.com/embed/" + m[1] : "";
+}
+
+function showSetupVideo(g) {
+  const box = $("#vidBox");
+  if (!box) return;
+  const src = ytEmbed(g.setupVideo);
+  box.innerHTML = src
+    ? `<div class="vidwrap"><iframe src="${src}" allowfullscreen title="Jinsi ya kuseti"></iframe></div>`
+    : `<a class="wa" href="${esc(g.setupVideo)}" target="_blank" rel="noopener">▶ Fungua video</a>`;
+}
+
+
+/* ---------- Games alizolipia mtu (kwa upakuaji wa kulipia) ---------- */
+
+let ownedGames = new Set();
+let ownUnsub = null;
+
+function startOwned() {
+  if (ownUnsub || !isRegistered()) return;
+  ownUnsub = onSnapshot(
+    query(collection(db, "entitlements"), where("uid", "==", currentUser.uid)),
+    snap => {
+      ownedGames = new Set(snap.docs.map(d => d.data().gameId));
+    },
+    e => console.error("owned:", e.code, e.message)
+  );
+}
+
+function stopOwned() {
+  if (ownUnsub) {
+    ownUnsub();
+    ownUnsub = null;
+  }
+  ownedGames = new Set();
+}
+
+function canDownloadGame(g) {
+  return isMemberNow() || isAdmin();
+}
+
+
+/* ---------- Links za download: zinasomwa kutoka sehemu salama ---------- */
+
+async function fetchLinks(gameId) {
+  const snap = await getDoc(doc(db, "gameLinks", gameId));
+  if (!snap.exists()) return [];
+  return Array.isArray(snap.data().urls) ? snap.data().urls : [];
+}
+
+async function migrateLinks() {
+  if (!isAdmin()) return toast("Admin pekee.");
+  if (!confirm("Hamisha links zote za games za zamani kwenye sehemu salama?")) return;
+  let n = 0;
+  try {
+    for (const g of games) {
+      const urls = gameLinks(g);
+      if (!urls.length) continue;
+      await setDoc(doc(db, "gameLinks", g.id), { urls });
+      await updateDoc(doc(db, "games", g.id), {
+        driveUrl: deleteField(),
+        driveUrls: deleteField(),
+        linkCount: urls.length
+      });
+      n++;
+    }
+    toast("Imekamilika: games " + n + " zimehamishwa.");
+  } catch (e) {
+    toast("KOSA: " + (e.code || "") + " " + e.message);
+  }
+}
+
+
+/* ---------- Waliodownload: wanahesabiwa tu baada ya kwenda kwenye upakuaji ---------- */
+
+let dlPending = null;
+
+async function commitDownload(gameId) {
+  if (!isRegistered() || isAdmin()) return;
+  try {
+    await setDoc(doc(db, "games", gameId, "viewers", currentUser.uid), {
+      name: (profile && profile.name) || "Mteja",
+      downloaded: true,
+      viewed: true,
+      at: serverTimestamp()
+    }, { merge: true });
+    await updateDoc(doc(db, "games", gameId), { downloads: increment(1) });
+  } catch (e) {
+    console.error("commit download:", e.code, e.message);
+  }
+}
+
+function armDownloadTracking(gameId) {
+  const t = Date.now();
+  dlPending = { id: gameId, t };
+  setTimeout(() => {
+    if (dlPending && dlPending.t === t) dlPending = null;
+  }, 4000);
+}
+
+function onLeavingPage() {
+  if (dlPending) {
+    const p = dlPending;
+    dlPending = null;
+    commitDownload(p.id);
+  }
+}
+
+document.addEventListener("visibilitychange", () => {
+  if (document.visibilityState === "hidden") {
+    onLeavingPage();
+    return;
+  }
+  if (document.visibilityState === "visible" && pendingDl) {
+    const p = pendingDl;
+    pendingDl = null;
+    setTimeout(() => finishDownload(p.id, p.idx), 400);
+  }
+});
+window.addEventListener("pagehide", onLeavingPage);
+
+
+/* ---------- Stories: taarifa zenye picha juu ya ukurasa wa nyumbani ---------- */
+
+function renderStories() {
+  const bar = $("#storyBar");
+  if (!bar) return;
+  const items = notifItems.filter(n => n.image).slice(0, 12);
+  bar.innerHTML = items.map(n => `
+    <button class="story" data-story="${esc(n.id)}" type="button">
+      <img src="${n.image}" alt="">
+      <span>${esc((n.title || "").slice(0, 14))}</span>
+    </button>`).join("");
+  bar.querySelectorAll("[data-story]").forEach(b => {
+    b.onclick = () => openStory(b.dataset.story);
+  });
+}
+
+function openStory(nid) {
+  const n = notifItems.find(x => x.id === nid);
+  const body = $("#storyBody");
+  const modal = $("#storyModal");
+  if (!n || !body || !modal) return;
+  const gm = n.gameId ? games.find(g => g.id === n.gameId) : null;
+  body.innerHTML = `
+    <img class="story-full" src="${n.image}" alt="">
+    <h2>${esc(n.title || "Taarifa")}</h2>
+    ${n.body ? `<p>${esc(n.body)}</p>` : ""}
+    <small class="ntime">${esc(fmtDateTime(n.createdAt))}</small>
+    ${gm ? `<button class="primary" id="storyGame" type="button">🎮 Fungua: ${esc(gm.title)}</button>` : ""}`;
+  modal.classList.remove("hidden");
+  const sg = $("#storyGame");
+  if (sg) sg.onclick = () => {
+    modal.classList.add("hidden");
+    showGame(gm.id);
+  };
+}
+
+
+/* ---------- Historia yangu: games alizolipia na maombi ya malipo ---------- */
+
+async function loadHistory() {
+  const box = $("#histBox");
+  if (!box || !isRegistered()) return;
+
+  try {
+    const [ent, reqs, asks] = await Promise.all([
+      getDocs(query(collection(db, "entitlements"), where("uid", "==", currentUser.uid))),
+      getDocs(query(collection(db, "paymentRequests"), where("uid", "==", currentUser.uid))),
+      getDocs(query(collection(db, "gameRequests"), where("uid", "==", currentUser.uid)))
+    ]);
+
+    const titleOf = id => {
+      const g = games.find(x => x.id === id);
+      return g ? g.title : id;
+    };
+    const tsOf = t => (t && t.toMillis) ? t.toMillis() : 0;
+
+    const owned = ent.docs.map(d => d.data()).sort((a, b) => tsOf(b.approvedAt) - tsOf(a.approvedAt));
+    const requests = reqs.docs.map(d => d.data()).sort((a, b) => tsOf(b.createdAt) - tsOf(a.createdAt));
+    const asked = asks.docs.map(d => d.data()).sort((a, b) => tsOf(b.createdAt) - tsOf(a.createdAt));
+
+    box.innerHTML = `
+      <b>🎮 Games ulizolipia (${owned.length})</b>
+      ${owned.length
+        ? owned.map(o => `<div class="vw-row">${esc(titleOf(o.gameId))} <small>${esc(fmtDate(o.approvedAt))}${o.viaTokens ? " • tokeni" : ""}</small></div>`).join("")
+        : '<div class="muted">Bado hujalipia game.</div>'}
+      <b style="display:block;margin-top:12px">🧾 Maombi ya malipo (${requests.length})</b>
+      ${requests.length
+        ? requests.map(r => `<div class="vw-row">${esc(r.gameTitle || "")} — ${money(r.price)}
+            <small>${esc(PAY_STATUS_TXT[r.status] || r.status)} • ${esc(fmtDate(r.createdAt))}</small></div>`).join("")
+        : '<div class="muted">Hakuna ombi la malipo.</div>'}
+      <b style="display:block;margin-top:12px">💬 Majibu ya maombi yako (${asked.length})</b>
+      ${asked.length
+        ? asked.map(a => `<div class="vw-row">🎮 ${esc(a.game || "")}
+            <small>${a.reply ? "✅ Jibu: " + esc(a.reply) : "⏳ Bado hajajibiwa"}</small></div>`).join("")
+        : '<div class="muted">Bado hujaomba game.</div>'}
+    `;
+  } catch (e) {
+    box.innerHTML = '<div class="muted">Imeshindikana kupakia historia: ' + esc(e.message) + "</div>";
+  }
+}
+
+/* ---------- Kubatilisha uthibitisho wa malipo ---------- */
+
+async function undoPayment(id) {
+  if (!isAdmin()) return toast("Admin pekee.");
+  if (!confirm("Batilisha uthibitisho? Mteja atapoteza ufikiaji wa game hii mpaka uthibitishe tena.")) return;
+  try {
+    const r = await getDoc(doc(db, "paymentRequests", id));
+    if (!r.exists()) return toast("Ombi halipo.");
+    const data = r.data();
+
+    await deleteDoc(doc(db, "entitlements", data.uid + "_" + data.gameId));
+    await updateDoc(doc(db, "paymentRequests", id), {
+      status: "pending",
+      reviewedAt: serverTimestamp()
+    });
+    toast("Uthibitisho umebatilishwa. Ombi liko kwenye yanayosubiri.");
+  } catch (e) {
+    console.error("undo:", e.code, e.message);
+    toast("KOSA (" + (e.code || "") + "): " + e.message);
+  }
+}
+
+/* ---------- Kuangalia picha ya muamala: lazima ionyeshe namba aliyoandika ---------- */
+
+let ocrPromise = null;
+
+function loadOCR() {
+  if (window.Tesseract) return Promise.resolve(window.Tesseract);
+  if (!ocrPromise) {
+    ocrPromise = new Promise((resolve, reject) => {
+      const sc = document.createElement("script");
+      sc.src = "https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js";
+      sc.onload = () => resolve(window.Tesseract);
+      sc.onerror = () => reject(new Error("Imeshindikana kupakia msomaji wa picha."));
+      document.head.appendChild(sc);
+    });
+  }
+  return ocrPromise;
+}
+
+async function picShowsPayment(file, txn, name) {
+  const T = await loadOCR();
+  const { data } = await T.recognize(file, "eng");
+  const clean = x => String(x || "").toUpperCase().replace(/[^A-Z0-9]/g, "");
+  const text = clean(data.text);
+
+  const txnOk = text.includes(clean(txn));
+
+  const words = String(name || "").toUpperCase().split(/\s+/).map(clean).filter(w => w.length >= 3);
+  const nameOk = words.length > 0 && words.every(w => text.includes(w));
+
+  return { txnOk, nameOk };
+}
+
+/* ---------- Kuanzisha kurasa ---------- */
+
+injectStyles();
+injectStyles2();
+
+initWall();
+
+window.showAdmin = showAdmin;
+
+if ($("#isAdminPage")) {
+  showAdmin();
+}
+
+if ($("#search")) {
+  $("#search").oninput = () => { renderGames(); updateSuggest(); };
+}
+
+document.querySelectorAll(".categories button").forEach(b => {
+  b.onclick = () => {
+    activeFilter = b.dataset.filter;
+    renderGames();
+  };
+});
+
+document.querySelectorAll(".bnav [data-view]").forEach(b => {
+  b.onclick = () => {
+    const v = b.dataset.view;
+    if ((v === "chat" || v === "profile") && !isRegistered()) {
+      toast("Jisajili kwanza.");
+      openAuth("register");
+      return;
+    }
+    showView(v);
+  };
+});
+
+if ($("#chatSend")) {
+  $("#chatSend").onclick = sendUserMessage;
+  $("#chatInput").onkeydown = e => { if (e.key === "Enter") sendUserMessage(); };
+}
+
+document.querySelectorAll("[data-chat]").forEach(b => {
+  b.onclick = () => {
+    if (!isRegistered()) {
+      openAuth("register");
+      return;
+    }
+    setChatMode(b.dataset.chat);
+  };
+});
+
+if ($("#dailyClaim")) {
+  $("#dailyClaim").onclick = claimDailyReward;
+}
+
+if ($("#topAuth")) {
+  $("#topAuth").onclick = () => openAuth("register");
+}
+
+if ($("#bellBtn")) {
+  $("#bellBtn").onclick = openNotifs;
+}
+
+if ($("#view-home")) {
+  showView("home");
+}
+
+document.querySelectorAll("[data-close]").forEach(b => {
+  b.onclick = () => {
+    const id = b.dataset.close;
+    if (id === "gameModal") {
+      closeGameModal();
+      return;
+    }
+    $("#" + id).classList.add("hidden");
+    if (id === "commentsModal" && cmUnsub) { cmUnsub(); cmUnsub = null; }
+    if (id === "viewersModal" && vwUnsub) { vwUnsub(); vwUnsub = null; }
+  };
+});
+
+</script>
+<script>
+// Kuonyesha kategoria iliyochaguliwa
+document.querySelectorAll(".categories button").forEach(function(b){
+  b.addEventListener("click",function(){
+    document.querySelectorAll(".categories button").forEach(function(x){x.classList.remove("on")});
+    b.classList.add("on");
+  });
+});
+</script>
+<script>
+// Service worker: ukurasa kufunguka hata bila mtandao
+/* service worker imezimwa kwa SAM */
+</script>
+<script>
+// Install bar: inaonekana juu mara browser inaporuhusu usakinishaji
+(function(){
+  var bar=document.getElementById("installBar");
+  var btn=document.getElementById("ibBtn");
+  var hint=document.getElementById("ibHint");
+  if (hint) hint.textContent = location.host;
+  var deferred=null;
+  var standalone = window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
+  if (standalone) return;
+
+  function show(){ bar.classList.remove("hidden"); document.documentElement.style.setProperty("--ib","58px"); }
+  function hide(){ bar.classList.add("hidden"); document.documentElement.style.setProperty("--ib","0px"); }
+
+  window.addEventListener("beforeinstallprompt", function(e){
+    e.preventDefault();
+    deferred=e;
+    btn.textContent="INSTALL";
+    show();
+  });
+  window.addEventListener("appinstalled", hide);
+
+  btn.addEventListener("click", function(){
+    if (deferred) {
+      deferred.prompt();
+      deferred.userChoice.then(function(){ deferred=null; hide(); });
+    } else {
+      hint.textContent="Bonyeza ⋮ juu kulia kisha chagua Install app";
+    }
+  });
+  document.getElementById("ibClose").addEventListener("click", hide);
+
+  // Browser isipotoa prompt (Android Chrome), onyesha maelekezo
+  setTimeout(function(){
+    if (!deferred && /Android/i.test(navigator.userAgent) && !standalone) show();
+  }, 4000);
+})();
+</script>
+<script>
+// Splash, kisha kisanduku cha tangazo kinajifunua baada ya kuingia (mara moja kwa kila kikao)
+(function(){
+  var splash=document.getElementById("splash");
+  var gate=document.getElementById("adGate");
+  var btn=document.getElementById("agGo");
+
+  function showAd(){
+    var seen=false;
+    try { seen = sessionStorage.getItem("medico-ad") === "1"; } catch(e) {}
+    if (seen) return;
+    try { sessionStorage.setItem("medico-ad","1"); } catch(e) {}
+
+    gate.classList.add("show");
+    var holder = document.getElementById("adHolder");
+    if (holder && !holder.dataset.loaded) {
+      holder.dataset.loaded = "1";
+      var s1 = document.createElement("script");
+      s1.text = "atOptions = {'key':'4917ace2bebaa12d4155635de8a5f7ef','format':'iframe','height':90,'width':728,'params':{}};";
+      holder.appendChild(s1);
+      var s2 = document.createElement("script");
+      s2.setAttribute("data-cfasync","false");
+      s2.src = "https://bicea.org/22/4917ace2bebaa12d4155635de8a5f7ef";
+      holder.appendChild(s2);
+    }
+    var left=5;
+    btn.disabled=true;
+    btn.textContent="FUNGA ("+left+")";
+    var t=setInterval(function(){
+      left--;
+      if (left>0) { btn.textContent="FUNGA ("+left+")"; }
+      else { clearInterval(t); btn.disabled=false; btn.textContent="FUNGA ×"; }
+    },1000);
+    btn.addEventListener("click", function(){
+      gate.classList.remove("show");
+    });
+  }
+
+  window.medicoShowAd = showAd;
+  setTimeout(function(){
+    splash.classList.add("hide");
+  }, 5000);
+})();
+</script>
+<script>
+// Mandhari (Giza/Mwanga) na kitufe cha mipangilio
+(function(){
+  function applyTheme(t){
+    document.body.classList.toggle("light", t === "light");
+    try { localStorage.setItem("medico-theme", t); } catch(e) {}
+  }
+  var saved = "dark";
+  try { saved = localStorage.getItem("medico-theme") || "dark"; } catch(e) {}
+  applyTheme(saved);
+
+  var menu = document.getElementById("menuBtn");
+  if (menu) menu.addEventListener("click", function(){
+    document.getElementById("settingsModal").classList.remove("hidden");
+  });
+  var d = document.getElementById("thDark");
+  var l = document.getElementById("thLight");
+  if (d) d.addEventListener("click", function(){ applyTheme("dark"); });
+  if (l) l.addEventListener("click", function(){ applyTheme("light"); });
+})();
+
+/* ---------- Uanachama: ukaguzi, ombi la malipo, na admin ---------- */
+function isMemberNow(){ return !!(profile && Number(profile.membershipUntil||0) > Date.now()); }
+function updateMemberGate(){
+  const st = document.getElementById("memStatus");
+  if (st && currentUser) {
+    const until = Number((profile && profile.membershipUntil) || 0);
+    st.textContent = until > 0 ? "Uanachama wako uliisha. Jiunge tena ili upakue." : "Ili kupakua au kufungua game hii, lazima ulipie uanachama.";
+  }
+}
+function openMemberWall(){ const w=document.getElementById("memWall"); if(w){ w.classList.add("open"); updateMemberGate(); window.scrollTo(0,0); } }
+function closeMemberWall(){ const w=document.getElementById("memWall"); if(w) w.classList.remove("open"); }
+document.getElementById("memClose") && (document.getElementById("memClose").onclick = closeMemberWall);
+
+async function submitMembership(){
+  const weeks = Number(document.getElementById("memWeeks").value || 1);
+  const name = document.getElementById("memName").value.trim();
+  const phone = document.getElementById("memPhone").value.trim();
+  const txn = document.getElementById("memTxn").value.trim();
+  const f = document.getElementById("memImg").files[0];
+  const msg = document.getElementById("memMsg");
+  const btn = document.getElementById("memSend");
+  msg.textContent = "";
+  if (!currentUser || currentUser.isAnonymous) { msg.textContent = "Ingia kwanza."; return; }
+  if (name.length < 3) { msg.textContent = "Andika jina lako kama lilivyo kwenye muamala."; return; }
+  if (!/^0\d{9}$/.test(phone)) { msg.textContent = "Namba ya simu sahihi, mfano 07XXXXXXXX."; return; }
+  if (txn.length < 6) { msg.textContent = "Andika namba ya muamala."; return; }
+  if (!f) { msg.textContent = "Pakia picha ya muamala."; return; }
+  btn.disabled = true; btn.textContent = "INAHAKIKI PICHA...";
+  try {
+    let res;
+    try { res = await picShowsPayment(f, txn, name); }
+    catch(e){ throw new Error("Imeshindikana kusoma picha. Jaribu tena."); }
+    if (!res.txnOk) throw new Error("Picha haionyeshi namba ya muamala uliyoandika.");
+    if (!res.nameOk) throw new Error("Picha haionyeshi jina ulilioandika.");
+    const img = await compressImage(f, 800, 0.7);
+    if (img.length > 900000) throw new Error("Picha ni kubwa mno. Tumia screenshot ndogo.");
+    await addDoc(collection(db, "paymentRequests"), {
+      uid: currentUser.uid, kind: "member", weeks, price: weeks * WEEK_PRICE,
+      payerName: name, payerPhone: phone, txn, images: [img],
+      status: "pending", createdAt: serverTimestamp()
+    });
+    msg.style.color = "#8ff0c0";
+    msg.textContent = "✅ Ombi limetumwa. Admin atathibitisha hivi karibuni.";
+    document.getElementById("memTxn").value = ""; document.getElementById("memImg").value = "";
+  } catch(e){
+    msg.style.color = "#ff8a9a";
+    msg.textContent = "⚠️ " + (e.message || e.code);
+  } finally { btn.disabled = false; btn.textContent = "NIMELIPA ✓"; }
+}
+document.getElementById("memSend") && (document.getElementById("memSend").onclick = submitMembership);
+
+async function approveMember(id, p){
+  const u = await getDoc(doc(db, "users", p.uid));
+  const cur = Number((u.exists() && u.data().membershipUntil) || 0);
+  const base = Math.max(Date.now(), cur);
+  const startAt = cur > Date.now() ? Number((u.exists() && u.data().membershipStart) || Date.now()) : Date.now();
+  await updateDoc(doc(db, "users", p.uid), { membershipUntil: base + Number(p.weeks || 1) * 7 * 86400000, membershipStart: startAt });
+  await updateDoc(doc(db, "paymentRequests", id), { status: "approved", reviewedAt: serverTimestamp() });
+  toast("Uanachama umewekwa.");
+}
+async function reviewAny(id, approve){
+  const r = await getDoc(doc(db, "paymentRequests", id));
+  if (!r.exists()) return toast("Ombi halipo.");
+  const p = r.data();
+  if (p.kind === "member") {
+    if (approve) return approveMember(id, p);
+    await updateDoc(doc(db, "paymentRequests", id), { status: "rejected", reviewedAt: serverTimestamp() });
+    return toast("Ombi limekataliwa.");
+  }
+  return reviewPayment(id, approve);
+}
+
+async function adminMembers(){
+  stopAdminListeners();
+  $("#adminContent").innerHTML = '<h3>MAOMBI YA UANACHAMA</h3><div id="pList">Inapakia...</div><h3 style="margin-top:14px">WANACHAMA</h3><div id="mList">Inapakia...</div>';
+
+  const u1 = onSnapshot(query(collection(db, "paymentRequests"), where("kind", "==", "member")), snap => {
+    const box = $("#pList"); if (!box) return;
+    const pend = snap.docs.map(d => ({ id: d.id, ...d.data() }))
+      .filter(p => p.status === "pending")
+      .sort((a, b) => ((b.createdAt?.toMillis?.()) || 0) - ((a.createdAt?.toMillis?.()) || 0));
+    box.innerHTML = pend.length ? pend.map(p => `
+      <div class="admin-list">
+        <strong>${esc(p.payerName || "")}</strong> — ${p.weeks} wiki • TZS ${Number(p.price || 0).toLocaleString()}
+        <small>Simu: ${esc(p.payerPhone || "")} • Muamala: ${esc(p.txn || "")}</small>
+        <div class="shots">${(p.images || []).map(s => `<img src="${s}" alt="">`).join("")}</div>
+        <button class="primary" data-ap="${esc(p.id)}" type="button">THIBITISHA</button>
+        <button class="danger" data-rj="${esc(p.id)}" type="button">KATAA</button>
+      </div>`).join("") : '<div class="muted">Hakuna ombi jipya.</div>';
+    box.querySelectorAll("[data-ap]").forEach(b => b.onclick = () => reviewAny(b.dataset.ap, true));
+    box.querySelectorAll("[data-rj]").forEach(b => b.onclick = () => reviewAny(b.dataset.rj, false));
+  });
+  adminUnsubs.push(u1);
+
+  const u2 = onSnapshot(collection(db, "users"), snap => {
+    const now = Date.now();
+    const rows = snap.docs.map(d => ({ id: d.id, ...d.data() }))
+      .sort((a, b) => Number(b.membershipUntil || 0) - Number(a.membershipUntil || 0));
+    const box = $("#mList"); if (!box) return;
+    box.innerHTML = rows.length ? rows.map(u => {
+      const until = Number(u.membershipUntil || 0);
+      const active = until > now;
+      const days = Math.max(0, Math.ceil((until - now) / 86400000));
+      const joined = Number(u.membershipStart || 0);
+      const label = active ? "✅ MWANACHAMA" : (until > 0 ? "⌛ MUDA UMEISHA — MFUTE" : "⭕ HAJAJIUNGA");
+      return `<div class="admin-list">
+        <strong>${esc(u.name || "Bila jina")}</strong> <small>${label}</small>
+        <small>${esc(u.email || "")}</small>
+        <small>Alijiunga: ${joined ? new Date(joined).toLocaleDateString("en-GB") : "—"}</small>
+        <small>Siku zilizobaki: ${active ? days : 0}</small>
+        <button class="primary" data-addw="${esc(u.id)}" type="button">+1 WIKI</button>
+        <button class="danger" data-rmm="${esc(u.id)}" type="button">FUTA UANACHAMA</button>
+      </div>`;
+    }).join("") : '<div class="muted">Hakuna mtumiaji bado.</div>';
+    box.querySelectorAll("[data-addw]").forEach(b => b.onclick = async () => {
+      const u = rows.find(x => x.id === b.dataset.addw);
+      const base = Math.max(now, Number((u && u.membershipUntil) || 0));
+      await updateDoc(doc(db, "users", b.dataset.addw), { membershipUntil: base + 7 * 86400000 });
+      toast("Imeongezwa wiki 1.");
+    });
+    box.querySelectorAll("[data-rmm]").forEach(b => b.onclick = async () => {
+      if (!confirm("Ondoa uanachama wa mtumiaji huyu?")) return;
+      await updateDoc(doc(db, "users", b.dataset.rmm), { membershipUntil: 0 });
+      toast("Uanachama umeondolewa.");
+    });
+  });
+  adminUnsubs.push(u2);
+}
+
+
+function openMemPay(){
+  openMemberWall(); return;
+  const w=document.getElementById("memWall");
+  if (w) w.classList.add("show");
+  const st=document.getElementById("memStatus");
+  if (st) st.textContent = "Lipia uanachama ili kufungua mods, maps, na games zote, na ku-download.";
+}
+document.addEventListener("click", e => {
+  if (e.target && e.target.id === "memClose") document.getElementById("memWall").classList.remove("show");
+});
+function isMemberNow2(){ return !!(profile && Number(profile.membershipUntil||0) > Date.now()); }
+
+</script>
+
+<div id="memWall">
+  <div class="mem-card"><button id="memClose" type="button" style="float:right;background:none;border:0;color:#8f9bc4;font-size:20px">✕</button>
+    <h2>Jiunge ili uendelee</h2>
+    <p id="memStatus">Ili kupakua au kufungua game hii, lazima ulipie uanachama.</p>
+    <div class="mem-steps">
+      <b>Ada: TZS 3,500 kwa wiki</b><br>
+      1. Tuma <b>TZS 3,500</b> kwa wiki (au zaidi) kwenda namba <b>0623855367</b>, jina <b>Dominick Kabaga</b>.<br>
+      2. Subiri SMS ya muamala. Itakuwa na <b>namba ya muamala</b>, <b>jina lako</b>, na <b>kiasi</b>.<br>
+      3. Chagua idadi ya wiki hapa chini, andika jina lako, namba yako ya simu, na namba ya muamala.<br>
+      4. Piga picha ya SMS, ihakikishe inaonyesha jina, namba ya muamala, na kiasi.<br>
+      5. Bonyeza <b>NIMELIPA</b>. Admin atathibitisha, kisha utaweza kutumia kila kitu.
+    </div>
+    <label>Idadi ya wiki</label>
+    <select id="memWeeks"><option value="1">Wiki 1 — TZS 3,500</option><option value="2">Wiki 2 — TZS 7,000</option><option value="4">Wiki 4 — TZS 10,000</option></select>
+    <label>Jina lako kama lilivyo kwenye muamala</label><input id="memName" placeholder="Mfano: Abdul Salai">
+    <label>Namba yako ya simu</label><input id="memPhone" placeholder="07XXXXXXXX" inputmode="tel">
+    <label>Namba ya muamala</label><input id="memTxn" placeholder="Transaction ID">
+    <label>Picha ya muamala</label><input id="memImg" type="file" accept="image/*">
+    <button class="mem-btn" id="memSend" type="button">NIMELIPA ✓</button>
+    <button class="mem-btn" id="memClose" type="button" style="background:#161e42;border:1px solid #2a3566;color:#e9efff">FUNGA</button>
+    <div class="mem-msg" id="memMsg"></div>
+  </div>
+</div>
+</body>
+</html>
